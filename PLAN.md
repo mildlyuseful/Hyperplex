@@ -14,10 +14,9 @@ The first thread ran out of quota just after `design.py` was written. To continu
 1. Read this file completely, then `.backplane/intent.md` and the build plan PDF:
    `C:/Users/dylan/AppData/Roaming/Backplane/hub/attachments/t1794616244-163/5a6d2650-Crossplex_keychain_20___5_LED_panel__build_plan_.pdf`
    (the other attachment there, the "4-digit 14-segment display" plan, is **not** the one being built).
-2. Work in this worktree: `C:/KiCadProjects/Hyperplex/.backplane/worktrees/backplane-6ddff801`
-   (branch `backplane/6ddff801`). `PLAN.md` and `scripts/` are committed on that branch; a thread in
-   another worktree should check out or merge `backplane/6ddff801`. `.backplane/intent.md` is excluded from git
-   by Backplane, so recreate it from the Goal/Parts/Notes in this file if it is missing.
+2. Work in your own thread's worktree. Everything here is on `main`, and Backplane makes each new
+   thread's worktree from `main`, so a new thread already has it. Follow the rules in "How threads share
+   work" below.
 3. Check that the data still holds: `cd scripts && py -3.11 design.py`. Expected output:
    `nets: 570  pins: 2282` and `gate inputs per opto output: [5, 9, 10]` (the outputs feeding group 7
    and the dropped partner have 9 or 5 loads, all others 10).
@@ -35,16 +34,32 @@ What exists on disk:
 | `scripts/sexpr.py` | Minimal KiCad s-expression parser/writer (`parse`, `dump`, `find`, `findall`, `Sym` for bare tokens). |
 | `scripts/kilib.py` | Loads symbols from the stock KiCad 9 libraries (`get_symbol(lib, name, newname)` flattens `extends`). `py -3.11 kilib.py Lib:Name ...` prints a symbol's pins. |
 | `scripts/design.py` | The whole netlist as data: `PARTNERS`, `group_cells`, `PIXEL`, `CHANNELS`, `OPTO`, `OPTO_PINS`, `MCU_PIN`, `group_caps`, `PARTS` (value, footprint `Hyperplex:<name>`, MPN, manufacturer, order code, description), `netlist()` → {net: [(ref, pin)]}, `unconnected_pins()`, `check()`. Runs and passes. |
-| `.build/venv` | Python 3.11 venv with PyMuPDF (render SVG/PDF to PNG). Scratch, not committed. |
-| `.build/ds/` | Datasheets of the extended parts (`<order code>.pdf`) and page renders of the switch and clip. |
-| `.backplane/intent.md` | Goal, parts and notes for the project card. |
+| `.backplane/intent.md` | Goal, parts and notes for the project card. Committed. |
+| `.build/` | Scratch, ignored by git and local to each worktree: rebuild it when needed. Venv: `py -3.11 -m venv .build/venv && .build/venv/Scripts/python -m pip install pymupdf`. Datasheets: `curl -sL -o .build/ds/<code>.pdf https://pcbparts.dev/mcp/datasheet/<code>` for C110293, C2902345, C295467, C3010981, C48615, C25503345. |
 
 The canonical `Hyperplex.kicad_sch` and `Hyperplex.kicad_pcb` are still the blank files from the first
 commit. No footprint library, symbol library or firmware exists yet.
 
+## How threads share work
+
+Backplane gives every thread its own git worktree under `.backplane/worktrees/<name>`, on a branch
+`backplane/<name>` made from `main`. A thread sees only what is on `main` when it starts, plus its own
+commits. So:
+
+- **`main` is the shared state.** At every milestone (and before running out of quota), commit in your
+  worktree and bring `main` up to it: `git -C C:/KiCadProjects/Hyperplex merge --ff-only <your branch>`
+  (the main checkout must be clean; if `main` has moved on, rebase your branch onto `main` first).
+- **Starting a thread on an old branch:** run `git merge main` (or rebase) before you work, so you have
+  the latest state.
+- **One writer at a time** for `Hyperplex.kicad_sch` and `Hyperplex.kicad_pcb`. Generated files come from
+  `scripts/`, so a conflict is fixed by running the generator again, never by hand-merging s-expressions.
+- `.backplane/intent.md` is tracked. Only `.backplane/worktrees/` is excluded, through the local
+  `.git/info/exclude`, because Backplane stores the worktrees inside the repository folder.
+- Never commit `.build/`, `*.kicad_prl` or backups (see `.gitignore`).
+
 ## Status
 
-Last updated: 13 Nov 2026, handoff after `design.py`.
+Last updated: 13 Nov 2026, handoff after `design.py`; work merged to `main`.
 
 | Step | State |
 |---|---|
