@@ -64,7 +64,7 @@ commits. So:
 
 ## Status
 
-Last updated: 13 Nov 2026, schematic and footprints done; board architecture chosen (see "Board plan"); work merged to `main`.
+Last updated: 14 Nov 2026. Schematic and footprints done and verified. Board: architecture written down (see "Board plan"), nothing generated yet: `Hyperplex.kicad_pcb` is still blank and `scripts/gen_board.py` does not exist. Waiting on the person's answer about board size before building it. Work merged to `main`.
 
 | Step | State |
 |---|---|
@@ -75,7 +75,7 @@ Last updated: 13 Nov 2026, schematic and footprints done; board architecture cho
 | `scripts/gen_schematic.py` (writes root + group sheets + project symbol library) | done |
 | Verify schematic: netlist export vs `design.py`, ERC, look at plots | done: netlist matches pin for pin, ERC has no errors (only "footprint library missing" warnings until `Hyperplex.pretty` exists), every block looked at |
 | Project footprint library `Hyperplex.pretty` | done: `scripts/gen_footprints.py`; 10 stock footprints copied, clip and UPDI pads drawn from datasheets and looked at |
-| Board: outline, placement, routing (scripted, regular structure) | **next**: write `scripts/gen_board.py` per "Board plan", stage 1 first |
+| Board: outline, placement, routing (scripted, regular structure) | **next, blocked on the size question**: then write `scripts/gen_board.py` and `scripts/check_board.py` per "Board plan", stage 1 first. Also still to do there: set the project's design rules and net class (clearance 0.125, track 0.127, via 0.45 / 0.3, copper to edge 0.3) in `Hyperplex.kicad_pro`, which still has KiCad's defaults |
 | DRC against the fab's limits, fab file `Hyperplex.fab.json` | todo |
 | Firmware (playlist, clock, crossplex driver, pixel table) | todo, not started |
 | Mechanical (window, grid mask, back shell in `mech/`) | todo, not started |
@@ -228,7 +228,7 @@ Verification (do all three after every regeneration):
 3. `kicad-cli sch export svg`, convert to PNG with PyMuPDF, look at each block for overlaps.
 Then `viewer_show` the root schematic.
 
-## Board plan (architecture revised 14 Nov 2026; generator in progress)
+## Board plan (architecture revised 14 Nov 2026; generator not started)
 
 Constraints: assembled parts on the front only; six clips, the UPDI holes and nothing else on the back;
 4 layers, 1.6 mm; tracks and gaps 0.127 mm; vias 0.3 mm hole in 0.45 mm pad (no extra cost); copper
