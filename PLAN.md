@@ -228,7 +228,7 @@ Verification (do all three after every regeneration):
 3. `kicad-cli sch export svg`, convert to PNG with PyMuPDF, look at each block for overlaps.
 Then `viewer_show` the root schematic.
 
-## Board plan (architecture chosen 13 Nov 2026, generator not written yet)
+## Board plan (architecture revised 14 Nov 2026; generator in progress)
 
 Constraints: assembled parts on the front only; six clips, the UPDI holes and nothing else on the back;
 4 layers, 1.6 mm; tracks and gaps 0.127 mm; vias 0.3 mm hole in 0.45 mm pad (no extra cost); copper
@@ -247,7 +247,7 @@ Arrangements worked through:
 
 | Arrangement | Size | Verdict |
 |---|---|---|
-| **S: seven vertical strips** (chosen, below) | about 96 x 65 mm | regular, every track position is a formula, can be generated and checked |
+| **S: seven vertical strips** (chosen, below) | about 96 x 70 mm | regular, every track position is a formula, can be generated and checked |
 | T: triangle clusters (the earlier idea: 2 H + 2 V bus tracks per cell, cell 4.4 x 4.6 mm) | maybe 97 x 50 mm | densest cell field, but each bus is an L whose corner falls on the other triangle's cell, the joins and the K7 wiring between rectangles are irregular, and LED feeds get only 3 to 5 lanes per column. Not worked out to the end |
 | Horizontal 2-row blocks either side of a central spine | 88 x 57 mm on paper | the 90 LED feeds have no way through the spine (through vias) |
 | Blocks above and below the panel | 53 x 92 or 67 x 70 mm | wrong shape, optos do not fit |
@@ -281,50 +281,100 @@ row, v towards the bus bundle, origin at the package centre:
   each ending in a via on its bundle track.
 - cell pitch along the row 3.9 mm.
 
-### Arrangement S
+### Arrangement S, revised 14 Nov 2026 (this replaces the first version; read all of it)
 
-- **Group block** = two facing rows of cells (8 + 7; group 7: 5 + 5) with the group's 12 bus tracks
-  between them on In1.Cu, 0.42 mm pitch: six O tracks next to the first row (first at v = 1.96), a
-  0.58 mm gap, then six I tracks; the second row's package centres are at v = 8.70 and those cells are
-  turned 180 degrees and shifted +0.1 mm along the row. With that shift every via and stub column is
-  at least 0.4 mm from every other (columns per 3.9 mm: first row 0, 0.5 (short stubs), 2.3, 2.9 (long
-  stubs); second row 3.5, 0.1 (short), 1.1, 1.7 (long)), whatever net sits on whatever track.
-- **Polarity:** first-row cells take O lines on pins 4, 5 (short stubs to the O tracks) and I lines on
-  pins 1, 2. Second-row cells are *swapped*: I lines on pins 4, 5 (short stubs to the I tracks), O lines
-  on pins 1, 2, so for them the I address lights the LED. `design.swapped(X, cell)` = second half of the
-  cells of each group; `design.led_on_lines()` is what the firmware table must use.
-- Power per row on In1.Cu: VBAT track through the VBAT vias (v = -1.3), LGND track through the LGND vias
-  (v = +0.75), 0.2 mm wide; 100 nF at the row ends.
-- **LED feeds** on B.Cu along each row, under the packages: lanes at v = -0.254, 0, 0.254, 1.2, 1.45
-  (inside) and -1.75, -2.0, -2.26 (outside). Cells count from the far end; the cell furthest from the
-  exit takes the lane furthest from its Q via on each side, so no feed crosses another:
-  cells 1..3 -> -2.26, -2.0, -1.75; cells 4..8 -> 1.45, 1.2, 0.254, 0, -0.254 (the two beyond the LGND
-  via row jog down at u = 1.0).
-- **Floorplan** (about 96 x 65 mm): seven blocks stood on end side by side (strip pitch 13.6 mm, strips
-  31.2 mm tall), rows running vertically, feeds leaving at the top. Above the strips: a B.Cu fan-in band
-  (about 8 mm) that gathers the 100 feeds to 5 per panel column, then the 100 resistors, then the
-  40 x 10 mm panel, centred. Below the strips: the spine, where each strip's 12 In1 tracks meet
-  horizontal In2 tracks (one per bus net, left-edge packed: at most 24 rows at 0.42 mm = 10.1 mm), joined
-  by vias that only ever sit under a bundle. Optos stand between the bundles over the spine (six fit) and
-  beside the panel (the other five, wired to the tops of the bundles). MCU, crystal, button, FETs beside
-  the panel on the other side. Clips on the back under the opto and panel-side areas.
-- **Panel:** LEDs vertical on the 2.0 mm grid. Each cathode has its own via just left of the LED to an
-  LED_K pour on In1 under the panel. Five feeds per column arrive from below on B.Cu: two stop below the
-  panel (rows 4, 5, anode down, F.Cu tracks up between the LEDs), three run on under the panel between
-  the cathode-via columns to vias beside rows 1 to 3.
-- `design.PIXEL` (which cell drives which LED) is free: assign it so the feeds arrive in panel order
-  and never cross.
+The first version left two things without a place: the six battery clips (each needs a 6 mm pad and
+three leg pads on B.Cu with no foreign via in them) and the 42 pull-downs. Working those in changed the
+layers and the floorplan. Board is about **96 x 70 mm**. Units mm, origin at the board's top-left
+corner, y down.
 
-### How it will be built
+**Layers.** F.Cu: parts, latch-internal tracks, input stubs, LED wiring in the panel, opto escapes.
+In1.Cu: the bus bundles and the VBAT / LGND rail of every row. In2.Cu: LED feeds (strip lanes and
+fan-in) and the spine rows. B.Cu: battery clips and their wiring (top band), power buses along the strip
+tops, the X1..X7 bus. No zones are required.
+
+**Rules.** Clearance 0.125, tracks 0.127 (0.12 only inside the panel and the resistor block), vias
+0.3 / 0.45 through. A via next to a track on the neighbouring lane needs 0.42 centre to centre.
+
+**Strips.** As before: a group block is two facing rows of cells with the group's 12 bus tracks between
+them on In1 (six O tracks next to the first row from v = 1.96 at 0.42 pitch, 0.58 gap, six I tracks;
+second row at v = 8.70, turned 180 degrees, shifted 0.1 along the row). Changes:
+- cell pitch along the row is **4.0** (not 3.9): 0.3 mm between the pads of neighbouring packages. The
+  gate footprint's courtyard is redrawn 0.1 mm outside the pads (IPC least-density), so courtyards do
+  not overlap.
+- LED feeds run on **In2** (same lanes as planned: v = -0.254, 0, 0.254, 1.2, 1.45 and -1.75, -2.0,
+  -2.26), so B.Cu stays free.
+- the 7-cell row leaves one cell position free in every 15-pixel strip: it holds the strip's
+  **pull-downs** (one per O track, wired to the bundle like the cell inputs; strip 6 also carries the
+  one for L76) with their LGND side on the row's LGND rail. Strip 7 (5 + 5 cells) is 12 mm shorter and
+  is aligned to the bottom; its pull-downs and the MCU group go in the space above it.
+- strip pitch 13.6, seven strips side by side, group X in strip X, rows vertical, feeds leave upwards.
+- 100 nF caps (four per strip) on F.Cu in the 2 mm zone above the strip tops, across the row rails.
+  VBAT and LGND buses run horizontally on B.Cu in the same zone, one via per row rail.
+
+**Panel and resistor block** (centred, x 28..68): LEDs vertical on the 2.0 grid, cathode up, rows at
+y = 2, 4, 6, 8, 10. No vias in the panel: every column gap (1.36 mm between lands) carries, on F.Cu,
+up to four anode feeds for the column on its right (coming up from the resistors, the one that ends
+lowest nearest that column) and the cathode trunk of the column on its left, which comes down from a
+cathode bus running through the top row's cathode pads. Five tracks only fit at 0.12 wide on a
+0.2467 pitch. Under the panel the 100 resistors stand in five rows (R row 1 straight under LED row 5,
+row pitch 2.26, y = 11.76 .. 20.80), each with its feed via directly below its lower pad; a resistor's
+upper pad track steps left into the gap and climbs to its LED, moving one lane outwards each time a
+resistor above adds a track. Resistor row k drives LED row 6 - k.
+- Feeds from strips 3, 4, 5 arrive from below on In2 (columns 1, 3, 5, 8, 10, 12, 14, 16, 18, shifts
+  of a few mm in the 2 mm zone above the strips). Feeds from strips 1, 2 (left) and 6, 7 (right) climb
+  through the side areas, run sideways **under the panel** on In2 (y 2.5 .. 10.1) and drop into the
+  other columns (left: 0, 2, 4, 6, 7, 9; right: 11, 13, 15, 17, 19) from above. In a column slot the
+  vias sit at x = column, the passing In2 tracks at +-0.42 and +-0.67.
+- `design.PIXEL` gets assigned from this routing (no feed ever crosses another).
+
+**Battery clips** on B.Cu behind the panel band: six in a row, 15 mm pitch (x = 10.1 + 15 k), centre
+at y = 7.45, open side towards the top edge (cells slide in from the top). The third leg lands at
+y = 14.0, between the via rows of resistor rows 1 and 2. Nothing else on B.Cu above y = 15; no via may
+sit inside a clip pad, which constrains vias in the side areas (centre circle radius 3.43, legs).
+Clips pair up left to right (BT1 BT2, BT3 BT4, BT5 BT6); VBAT and GND buses on B.Cu at y 15 .. 21.
+
+**Optos.** A pair's two channels need the same two bundles, so an opto is wired either to one bundle
+end (both its pairs share a strip) or to spine rows passing under it.
+- Top left, upright side by side at y 1.5 .. 12.4: A, B on bundle 1 (pairs 1-2, 1-3, 1-4, 1-5), C on
+  bundle 2 (2-3, 2-4). Top right: D, E on bundle 6 (6-7, 6-5, 6-4, 6-3). Bundle tracks continue up on
+  In1 above the strip; each has a via in a staircase (0.42 rows) and a horizontal F.Cu track to its
+  emitter. Collectors: comb on the outside to a VBAT via.
+- Bottom band: six optos, one in each gap between bundle via columns (pad span 8.0 in an 8.37 gap):
+  gap 1: 1-6, 1-7; gap 2: 2-5, 2-6; gap 3: 3-4, 3-5; gap 4: 4-5, 2-7; gap 5: 3-7, 4-7; gap 6: 5-7 and
+  the spare half. Under each body: a VBAT trunk fed from the row rail above (In1, 1.15 mm from the gap
+  centre) joins the four collector pads; each emitter has its via between pad and trunk, which must sit
+  within 0.79 mm of the pad's y: the spine row of that net has to pass there (a constraint for the row
+  assignment; the opto may shift along y and its pairs may swap). Anode / cathode pins escape inwards
+  and down to vias on the X rows.
+- `design.OPTO` changes to this assignment (then regenerate and re-check the schematic).
+
+**Spine** (bottom band, 13 mm): one horizontal In2 row per L net between its two bundles, rows 0.42
+apart, 24 rows after left-edge packing; below them seven X rows on B.Cu (X1..X7 across the board).
+Bundle tracks come down on In1 and end in a via on their row. 31 rows = 13.0 mm.
+
+**MCU group** above strip 7 at the right edge (x 82 .. 95.6, y about 12.6 .. 35): MCU, crystal, button
+on the right edge, FETs, UPDI holes. X1..X7 go down strip 7's outer row on B.Cu lanes to the X rows,
+up to D and E directly, and to A, B, C on In1 under the panel.
+
+**Heights:** panel rows 2 .. 10; resistor rows to 20.8, vias to 21.9; fan and cap zone to 24.3; cells
+at y = 26.3 + 4 k (k 0..7), pads to 56.2; bottom band 56.4 .. 69.4; edge about 70.
+
+Ways to shrink later (not done): share levels between X rows and free spine levels (-2.9 mm), the
+options in the table above.
+
+### How it is built
 
 `scripts/gen_board.py` writes `Hyperplex.kicad_pcb` from `design.py` (footprints from `Hyperplex.pretty`,
 nets from `design.netlist()`), in stages that each save the canonical board: 1 outline + placement,
-2 cell-internal routing and bundles, 3 feeds and panel, 4 spine and optos, 5 MCU and power.
-`kicad-cli pcb drc --schematic-parity` after every stage; look at layer renders.
+2 cell-internal routing, bundles, rails, pull-downs, 3 panel, resistor block and feeds, 4 spine and
+bottom optos, 5 top optos, MCU group, power, clips. `scripts/check_board.py` runs
+`kicad-cli pcb drc --schematic-parity` and renders layers to PNG. After every stage: DRC, look at the
+renders, commit.
 
 ## Open questions for the person
 
-- **Board size.** Arrangement S comes out near 96 x 65 mm, not 80 x 46. Accept that, or pay for one of
+- **Board size.** Arrangement S comes out near 96 x 70 mm (with room for the clips and pull-downs), not 80 x 46. Accept that, or pay for one of
   the shrinking options (smaller vias, 6 layers, parts on both sides), or spend more design time on the
   triangle arrangement (maybe 97 x 50)?
 - OK to use 0402 LEDs (+$3 fee) to keep the 2.0 mm pitch, or prefer basic 0603 LEDs on a larger panel?
