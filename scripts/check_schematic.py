@@ -19,7 +19,7 @@ BUILD = os.path.join(ROOT, '.build')
 SCH = os.path.join(ROOT, 'Hyperplex.kicad_sch')
 CLI = next(p for p in (r'C:/Users/dylan/AppData/Local/Backplane/kicad/10.99.0-bp.6/bin/kicad-cli.exe',
                        r'C:/Program Files/KiCad/9.0/bin/kicad-cli.exe') if os.path.isfile(p))
-NAMED = ('VBAT', 'GND', 'LGND', 'LED_K', 'UPDI', 'BTN', 'TOSC1', 'TOSC2', 'PWR_EN', 'LED_EN')
+NAMED = ('VBAT', 'GND', 'VLOGIC', 'LED_K', 'UPDI', 'BTN', 'TOSC1', 'TOSC2', 'nPWR_EN', 'LED_EN')
 
 
 def run(*args):

@@ -79,36 +79,36 @@ def build_lib():
         L[s[1]] = s
         return s
 
-    for nm in ('R_Small_US', 'C_Small', 'LED_Small', 'Crystal_Small', 'Battery_Cell'):
+    for nm in ('R_Small_US', 'C_Small', 'LED_Small', 'Crystal_Small', 'Battery_Cell', 'R_Pack04_Split'):
         stock('Device', nm)
-    stock('Isolator', 'LTV-247')
     stock('Transistor_FET', 'AO3400A')
+    stock('Transistor_FET', 'AO3401A')
     stock('power', 'GND')
     stock('power', 'PWR_FLAG')
     s = stock('power', 'VDD', 'VBAT')
     _setprop(s, 'Value', 'VBAT')
     _setprop(s, 'Description', 'Power symbol creates a global label with name "VBAT"')
-    s = stock('power', 'GND', 'LGND')
-    _setprop(s, 'Value', 'LGND')
-    _setprop(s, 'Description', 'Power symbol creates a global label with name "LGND" (switched logic ground)')
+    s = stock('power', 'VDD', 'VLOGIC')
+    _setprop(s, 'Value', 'VLOGIC')
+    _setprop(s, 'Description', 'Power symbol creates a global label with name "VLOGIC" (switched logic supply)')
 
-    # 74HC00BQ: one body style only, exposed pad as pin 15 next to pin 7
-    g = stock('74xx', '74HC00', '74HC00BQ')
-    g[:] = [c for c in g if not (isinstance(c, list) and c[0] == 'symbol' and c[1].endswith('_2'))]
-    _setprop(g, 'Value', '74HC00BQ')
-    _setprop(g, 'Datasheet', 'https://assets.nexperia.com/documents/data-sheet/74HC_HCT00.pdf')
-    for sub in findall(g, 'symbol'):
-        if sub[1] == '74HC00BQ_5_0':
-            p7 = [p for p in findall(sub, 'pin') if find(p, 'number')[1] == '7'][0]
-            find(p7, 'at')[1] = -2.54
-            ep = copy.deepcopy(p7)
-            find(ep, 'at')[1] = 2.54
-            find(ep, 'name')[1] = 'EP'
-            find(ep, 'number')[1] = '15'
-            ep[1] = Sym('passive')
-            find(ep, 'at')[2] = -10.16          # shorter, so its end stays clear of the LGND rail
-            find(ep, 'length')[1] = 2.54
-            sub.append(ep)
+    # 74LVC2G00: gate 1 = pins 1, 2 -> 7; gate 2 = pins 5, 6 -> 3; power unit 8, 4
+    g = stock('74xGxx', '74LVC2G00')
+    _setprop(g, 'Datasheet', 'https://www.diodes.com/assets/Datasheets/74LVC2G00.pdf')
+    assert {p[1]: p[0] for p in kilib.pins(g)} == {'1': 1, '2': 1, '7': 1, '5': 2, '6': 2, '3': 2, '8': 3, '4': 3}
+
+    # MMDT3946: unit 1 = NPN (pads 1 E, 2 B, 6 C), unit 2 = PNP (pads 4 E, 5 B, 3 C).  The stock
+    # symbol numbers the transistors the other way round from the Diodes datasheet, so name the
+    # pins plainly.
+    q = stock('Transistor_BJT', 'MMDT3946')
+    _setprop(q, 'Datasheet', 'https://www.diodes.com/assets/Datasheets/ds30123.pdf')
+    want = dict(list({D.NPN[k]: (1, k) for k in 'EBC'}.items()) + list({D.PNP[k]: (2, k) for k in 'EBC'}.items()))
+    for sub in findall(q, 'symbol'):
+        for p in findall(sub, 'pin'):
+            num = find(p, 'number')[1]
+            unit, role = want[num]
+            assert sub[1] == 'MMDT3946_%d_1' % unit and find(p, 'name')[1][0] == role, (sub[1], num)
+            find(p, 'name')[1] = role
 
     # MCU: pins rearranged for wiring; numbers, names and types taken from the stock symbol
     st = kilib.get_symbol('MCU_Microchip_ATtiny', 'ATtiny1616-M')
@@ -170,10 +170,16 @@ class Sheet:
 
     # symbols
     def sym(self, lib, x, y, refs, value='', part=None, rot=0, unit=1, ref=None, val=None,
-            in_bom=True, power=False):
-        """refs: one reference per sheet instance. ref / val: (dx, dy, justify) or None to hide."""
+            in_bom=True, power=False, mirror=None):
+        """refs: one reference per sheet instance. ref / val: (dx, dy, justify) or None to hide.
+        unit: one unit, or one per sheet instance (the units of a part must then share one shape;
+        the pin positions returned are keyed by the first instance's pin numbers).
+        mirror: 'x' flips the symbol top to bottom (only with rot 0)."""
         if isinstance(refs, str):
             refs = [refs] * len(self.paths)
+        units = list(unit) if isinstance(unit, (list, tuple)) else [unit] * len(self.paths)
+        unit = units[0]
+        assert mirror in (None, 'x') and not (mirror and rot)
         self.used.add(lib)
         fa = 90 if rot in (90, 270) else 0
         fields = {}
@@ -193,20 +199,21 @@ class Sheet:
             return '\t\t(property "%s" "%s" (at %s %s %d) (effects (font (size 1.27 1.27))%s))' % (
                 name, v, n(x + dx), n(y + dy), fa, j)
 
-        o = ['\t(symbol (lib_id "%s:%s") (at %s %s %d) (unit %d) (exclude_from_sim no) (in_bom %s) (on_board yes) '
-             '(dnp no) (uuid "%s")' % (LIB, lib, n(x), n(y), rot, unit, 'yes' if in_bom else 'no', self.u('sym')),
+        o = ['\t(symbol (lib_id "%s:%s") (at %s %s %d)%s (unit %d) (exclude_from_sim no) (in_bom %s) (on_board yes) '
+             '(dnp no) (uuid "%s")' % (LIB, lib, n(x), n(y), rot, ' (mirror x)' if mirror else '', unit,
+                                       'yes' if in_bom else 'no', self.u('sym')),
              prop('Reference', refs[0], ref), prop('Value', value, val)]
         for k, v in fields:
             o.append(prop(k, v, None))
         o.append('\t\t(instances (project "%s"' % PROJECT)
-        for path, r in zip(self.paths, refs):
-            o.append('\t\t\t(path "%s" (reference "%s") (unit %d))' % (path, r, unit))
+        for path, r, un in zip(self.paths, refs, units):
+            o.append('\t\t\t(path "%s" (reference "%s") (unit %d))' % (path, r, un))
         o.append('\t\t))\n\t)')
         self.items.append('\n'.join(o))
         res = {}
         for num, (pu, px, py) in PINS[lib].items():
             if pu in (0, unit):
-                dx, dy = xform(px, py, rot)
+                dx, dy = (px, py) if mirror else xform(px, py, rot)
                 res[num] = pt(x + dx, y + dy)
                 self.pinpts.add(res[num])
         return res
@@ -341,90 +348,99 @@ class Sheet:
             f.write('\n'.join(o))
 
 
-# ---- pixel group sheets --------------------------------------------------------------------
+# ---- pixel group sheet ---------------------------------------------------------------------
 def pixel_sheet(fname, groups, sheet_uuids, title):
     """One sheet shared by the given groups (all with the same number of partners)."""
     paths = ['/%s/%s' % (ROOT_UUID, sheet_uuids[X]) for X in groups]
-    sh = Sheet(fname, 'A3', title, paths,
+    sh = Sheet(fname, 'A2', title, paths,
                'Generated by scripts/gen_schematic.py from scripts/design.py; do not edit by hand')
     cells = D.group_cells(groups[0])
     COLS = 5
     rows = (len(cells) + COLS - 1) // COLS
-    X0, Y0, PX, PY = 27.94, 38.1, 73.66, 38.1
-    sh.box(15.24, 20.32, 396.24, Y0 + rows * PY - 7.62, 'Latch pixels: one 74HC00BQ each; pins 4+5 high light the LED, '
-           'pins 1+2 high clear it', (120, 60, 160))
+    X0, Y0, PX, PY = 27.94, 45.72, 104.14, 40.64
+    XR = X0 + (COLS - 1) * PX + 101.6
+    VIO = (120, 60, 160)
+    sh.box(15.24, 20.32, XR, Y0 + rows * PY - 5.08, 'Latch pixels: decoder (nS, nR) and latch (Q, nQ), one 74LVC2G00 each; '
+           'LED resistors are elements of the 1 kOhm x4 arrays RN1..RN15', VIO)
     rail_bottom = {}
     for c, a, b in cells:
         col, row = (c - 1) % COLS, (c - 1) // COLS
         cx, cy = X0 + col * PX, Y0 + row * PY
-        U = ['U%d' % D.PIXEL[(X, c)] for X in groups]
-        R = ['R%d' % D.PIXEL[(X, c)] for X in groups]
-        Dr = ['D%d' % D.PIXEL[(X, c)] for X in groups]
-        sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if D.swapped(groups[0], c) else ''),
-                cx + 7.62, cy - 7.62, 1.27, False, (120, 60, 160))
-        # gate 2 (4, 5 -> 6) = nS feeds gate 3 (9, 10 -> 8) = Q; gate 1 (1, 2 -> 3) = nR feeds
-        # gate 4 (12, 13 -> 11) = nQ.  This pin choice lets nS and nR run under the package.
-        A = sh.sym('74HC00BQ', cx + 15.24, cy, U, part='gate', unit=2, ref=(0, -5.08, 'c'))
-        B = sh.sym('74HC00BQ', cx + 38.1, cy + 2.54, U, part='gate', unit=3, ref=(0, -5.08, 'c'))
-        C = sh.sym('74HC00BQ', cx + 38.1, cy + 15.24, U, part='gate', unit=4, ref=(0, 5.08, 'c'))
-        Dg = sh.sym('74HC00BQ', cx + 15.24, cy + 17.78, U, part='gate', unit=1, ref=(0, 5.08, 'c'))
-        on, off = ('I', 'O') if D.swapped(groups[0], c) else ('O', 'I')
-        sh.hlabel('%s%d' % (on, a), *A['4'])
-        sh.hlabel('%s%d' % (on, b), *A['5'])
-        sh.hlabel('%s%d' % (off, a), *Dg['1'])
-        sh.hlabel('%s%d' % (off, b), *Dg['2'])
-        sh.wire(A['6'], B['9'])
-        sh.wire(Dg['3'], C['13'])
-        qx = B['8'][0] + 2.54
-        # Q: gate 3 output -> gate 4 input, and on to the LED
-        sh.wire(B['8'], (qx, B['8'][1]), (qx, cy + 7.62), (C['12'][0] - 2.54, cy + 7.62),
-                (C['12'][0] - 2.54, C['12'][1]), C['12'])
-        # nQ: gate 4 output -> gate 3 input
-        sh.wire(C['11'], (qx, C['11'][1]), (qx, cy + 10.16), (B['10'][0] - 5.08, cy + 10.16),
-                (B['10'][0] - 5.08, B['10'][1]), B['10'])
-        r = sh.sym('R_Small_US', cx + 53.34, cy + 2.54, R, part='r1k', rot=90, ref=(0, -2.03, 'c'), val=(0, 2.03, 'c'))
-        d = sh.sym('LED_Small', cx + 60.96, cy + 2.54, Dr, part='led', rot=180, ref=(0, -2.54, 'c'), val=(0, 2.54, 'c'))
-        sh.wire((qx, B['8'][1]), r['1'])
-        sh.wire(r['2'], d['2'])
-        rx = cx + 66.04
+        px = [D.PIXEL[(X, c)] for X in groups]
+        UD = [D.dec_ref(p) for p in px]
+        UL = [D.latch_ref(p) for p in px]
+        RN = [D.LED_RES[p][0] for p in px]
+        RU = [D.LED_RES[p][1] for p in px]
+        Dr = ['D%d' % p for p in px]
+        sw = D.swapped(groups[0], c)
+        sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if sw else ''),
+                cx + 7.62, cy - 8.89, 1.27, False, VIO)
+        # decoder package: gate 1 (1, 2 -> 7) = nS, gate 2 (5, 6 -> 3) = nR
+        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part='gate', unit=1, ref=(0, -5.08, 'c'))
+        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part='gate', unit=2, ref=(0, 5.08, 'c'))
+        # latch package: gate 1 (1, 2 -> 7) = Q = NAND(nS, nQ), gate 2 (5, 6 -> 3) = nQ = NAND(nR, Q).
+        # Gate 2 is drawn flipped so that Q enters from above; on the board 7-6 and 3-2 are neighbours.
+        Q = sh.sym('74LVC2G00', cx + 55.88, cy + 2.54, UL, part='gate', unit=1, ref=(0, -5.08, 'c'))
+        NQ = sh.sym('74LVC2G00', cx + 55.88, cy + 15.24, UL, part='gate', unit=2, ref=(0, 5.08, 'c'), mirror='x')
+        on, off = ('I', 'O') if sw else ('O', 'I')
+        sh.hlabel('%s%d' % (on, a), *A[D.G1[0]])
+        sh.hlabel('%s%d' % (on, b), *A[D.G1[1]])
+        sh.hlabel('%s%d' % (off, a), *B[D.G2[0]])
+        sh.hlabel('%s%d' % (off, b), *B[D.G2[1]])
+        sh.wire(A[D.G1[2]], Q[D.G1[0]])                 # nS
+        sh.wire(B[D.G2[2]], NQ[D.G2[0]])                # nR
+        qo, nqo = Q[D.G1[2]], NQ[D.G2[2]]
+        qx = qo[0] + 2.54
+        qin, nqin = NQ[D.G2[1]], Q[D.G1[1]]
+        # Q: latch gate 1 output -> gate 2 input, and on to the LED
+        sh.wire(qo, (qx, qo[1]), (qx, cy + 7.62), (qin[0] - 2.54, cy + 7.62), (qin[0] - 2.54, qin[1]), qin)
+        # nQ: latch gate 2 output -> gate 1 input
+        sh.wire(nqo, (qx, nqo[1]), (qx, cy + 10.16), (nqin[0] - 5.08, cy + 10.16), (nqin[0] - 5.08, nqin[1]), nqin)
+        ra, rb = D.arr(RU[0])
+        r = sh.sym('R_Pack04_Split', qx + 7.62, qo[1], RN, part='rn1k', rot=270, unit=RU, ref=(0, -2.54, 'c'))
+        d = sh.sym('LED_Small', qx + 16.51, qo[1], Dr, part='led', rot=180, ref=(0, -2.54, 'c'), val=(0, 2.54, 'c'))
+        sh.wire((qx, qo[1]), r[ra])
+        sh.wire(r[rb], d['2'])
+        rx = qx + 21.59
         sh.wire(d['1'], (rx, d['1'][1]))
         if row > 0:
             sh.wire((rx, d['1'][1] - PY), (rx, d['1'][1]))
         rail_bottom[col] = (rx, d['1'][1])
     for col, (rx, ry) in rail_bottom.items():
-        sh.wire((rx, ry), (rx, ry + 20.32))
-        sh.glabel('LED_K', rx, ry + 20.32, 270)
+        sh.wire((rx, ry), (rx, ry + 25.4))
+        sh.glabel('LED_K', rx, ry + 25.4, 270)
 
     # supply bank: power units and decoupling between two rails
-    by = Y0 + rows * PY + 25.4
-    sh.box(15.24, by - 27.94, 396.24, by + 22.86, 'Gate supply and decoupling, VBAT to switched logic ground (gates: 74HC00BQ,115; exposed pads on floating lands)',
-           (160, 60, 60))
+    by = Y0 + rows * PY + 33.02
+    sh.box(15.24, by - 25.4, XR, by + 22.86, 'Gate supply and decoupling, switched VLOGIC to GND '
+           '(gates: 74LVC2G00HD4-7; one 100 nF per four packages)', (160, 60, 60))
+    yt, yb = by - 10.16, by + 10.16
     xs = []
     for c, a, b in cells:
-        x = 30.48 + (c - 1) * 17.78
-        U = ['U%d' % D.PIXEL[(X, c)] for X in groups]
-        p = sh.sym('74HC00BQ', x, by, U, part='gate', unit=5, ref=(1.27, -10.16, 'l'))
-        assert abs(p['14'][1] - (by - 12.7)) < 1e-6 and abs(p['7'][1] - (by + 12.7)) < 1e-6
-        xs += [p['14'][0], p['7'][0]]
-        sh.nc(p['15'])
+        for k, fn in enumerate((D.dec_ref, D.latch_ref)):
+            x = 30.48 + (2 * (c - 1) + k) * 12.7
+            U = [fn(D.PIXEL[(X, c)]) for X in groups]
+            p = sh.sym('74LVC2G00', x, by, U, part='gate', unit=3, ref=(1.27, -7.62, 'l'))
+            assert abs(p['8'][1] - yt) < 1e-6 and abs(p['4'][1] - yb) < 1e-6
+            xs.append(x)
     caps = [D.group_caps(X) for X in groups]
-    x = 30.48 + len(cells) * 17.78
+    x0 = 30.48 + 2 * len(cells) * 12.7
     for i in range(len(caps[0])):
-        cxx = x + i * 12.7
+        cxx = x0 + i * 12.7
         p = sh.sym('C_Small', cxx, by, [cc[i] for cc in caps], part='c100n', ref=(1.78, -1.27, 'l'), val=(1.78, 1.27, 'l'))
-        sh.wire(p['1'], (cxx, by - 12.7))
-        sh.wire(p['2'], (cxx, by + 12.7))
+        sh.wire(p['1'], (cxx, yt))
+        sh.wire(p['2'], (cxx, yb))
         xs.append(cxx)
-    sh.wire((22.86, by - 12.7), (max(xs), by - 12.7))
-    sh.wire((22.86, by + 12.7), (max(xs), by + 12.7))
-    sh.power('VBAT', 22.86, by - 12.7)
-    sh.power('LGND', 22.86, by + 12.7)
+    sh.wire((22.86, yt), (max(xs), yt))
+    sh.wire((22.86, yb), (max(xs), yb))
+    sh.power('VLOGIC', 22.86, yt)
+    sh.power('GND', 22.86, yb)
     sh.write()
 
 
 # ---- root sheet ----------------------------------------------------------------------------
 def root_sheet():
-    sh = Sheet('Hyperplex.kicad_sch', 'A2', 'Hyperplex: 20 x 5 latched LED panel on a 7-pin crossplex',
+    sh = Sheet('Hyperplex.kicad_sch', 'A2', 'Hyperplex: four 3 x 5 digits, 60 latched LEDs on a 6-pin crossplex',
                ['/' + ROOT_UUID],
                'Generated by scripts/gen_schematic.py from scripts/design.py; do not edit by hand')
     RL, RR = (-1.78, -1.27, 'r'), (1.78, -1.27, 'l')        # passive text left / right of a vertical part
@@ -438,23 +454,31 @@ def root_sheet():
     sh.out('UPDI', P['PA0'][0], P['PA0'][1], P['PA0'][0] + 2.54)
     for X in D.PINS:
         p = P['PA%d' % X]
-        r = sh.sym('R_Small_US', p[0] + 7.62, p[1], D.PIN_RES_REF[X], part='r220', rot=90,
-                   ref=(-2.79, -1.78, 'c'), val=(2.79, -1.78, 'c'))
-        sh.wire(p, r['1'])
-        sh.out('X%d' % X, r['2'][0], p[1], r['2'][0] + 5.08, col=COL_X)
-    for key, net, col in (('PB0', 'LED_EN', COL_CTL), ('PB1', 'PWR_EN', COL_CTL), ('PB2', 'TOSC2', None),
+        rn, e = D.PIN_RES[X]
+        ra, rb = D.arr(e)
+        r = sh.sym('R_Pack04_Split', p[0] + 8.89, p[1], rn, part='rn1k', rot=270, unit=e, ref=(0, -2.03, 'c'))
+        sh.wire(p, r[ra])
+        sh.out('X%d' % X, r[rb][0], p[1], r[rb][0] + 5.08, col=COL_X)
+    sh.text('RN16, RN17: 1 kOhm x4,', 124.46, 60.96, 1.27)
+    sh.text('pin resistors', 124.46, 63.5, 1.27)
+    sh.text('Spare elements', 127.0, 83.82, 1.27)
+    for i, (rn, e) in enumerate(D.PIN_RES_SPARE):
+        r = sh.sym('R_Pack04_Split', 132.08 + 10.16 * i, 91.44, rn, part='rn1k', unit=e, ref=(1.78, 0, 'l'))
+        for q in D.arr(e):
+            sh.nc(r[q])
+    for key, net, col in (('PB0', 'LED_EN', COL_CTL), ('PB1', 'nPWR_EN', COL_CTL), ('PB2', 'TOSC2', None),
                           ('PB3', 'TOSC1', None), ('PC2', 'BTN', None)):
         p = P[key]
         sh.stub(net, p[0] - 10.16, p[1], p[0], p[1], col=col)
-    for key in ('PB4', 'PB5', 'PC0', 'PC1', 'PC3'):
+    for key in D.MCU_SPARE:
         sh.nc(P[key])
     yv = my - 35.56
     sh.wire(P['VCC'], (mx, yv), (mx + 20.32, yv))
     sh.power('VBAT', mx, yv)
-    c29 = sh.sym('C_Small', mx + 10.16, yv + 2.54, 'C29', part='c100n', ref=RR, val=VR)
-    c30 = sh.sym('C_Small', mx + 20.32, yv + 2.54, 'C30', part='c10u', ref=RR, val=VR)
-    sh.wire(c29['2'], c30['2'])
-    sh.power('GND', *c30['2'])
+    c1 = sh.sym('C_Small', mx + 10.16, yv + 2.54, D.C_MCU, part='c100n', ref=RR, val=VR)
+    c2 = sh.sym('C_Small', mx + 20.32, yv + 2.54, D.C_VBAT, part='c10u', ref=RR, val=VR)
+    sh.wire(c1['2'], c2['2'])
+    sh.power('GND', *c2['2'])
     sh.wire(P['GND'], P['EP'])
     sh.power('GND', *P['GND'])
     # crystal
@@ -462,11 +486,11 @@ def root_sheet():
     y1 = sh.sym('Crystal_Small', X, Y, 'Y1', part='xtal', ref=(0, -5.08, 'c'), val=(0, -2.79, 'c'))
     sh.stub('TOSC1', X - 15.24, Y, y1['1'][0], Y)
     sh.out('TOSC2', y1['2'][0], Y, X + 7.62)
-    c32 = sh.sym('C_Small', X - 5.08, Y + 5.08, 'C32', part='c10p', ref=RL, val=VL)
-    c33 = sh.sym('C_Small', X + 5.08, Y + 5.08, 'C33', part='c10p', ref=RR, val=VR)
-    sh.wire((X - 5.08, Y), c32['1'])
-    sh.wire((X + 5.08, Y), c33['1'])
-    sh.wire(c32['2'], (X, Y + 7.62), c33['2'])
+    ca = sh.sym('C_Small', X - 5.08, Y + 5.08, D.C_XTAL[0], part='c10p', ref=RL, val=VL)
+    cb = sh.sym('C_Small', X + 5.08, Y + 5.08, D.C_XTAL[1], part='c10p', ref=RR, val=VR)
+    sh.wire((X - 5.08, Y), ca['1'])
+    sh.wire((X + 5.08, Y), cb['1'])
+    sh.wire(ca['2'], (X, Y + 7.62), cb['2'])
     sh.power('GND', X, Y + 7.62)
     # button
     bx, by = 86.36, 132.08
@@ -483,7 +507,7 @@ def root_sheet():
     sh.text('Holes on a 2.54 mm pitch, not populated', 101.6, 147.32, 1.27)
 
     # ---------------- power ----------------
-    sh.box(20.32, 160.02, 149.86, 284.48, 'Power: 3 x 2 LR44, logic and LED ground switches', (170, 60, 40))
+    sh.box(20.32, 160.02, 149.86, 284.48, 'Power: 2S3P SR44, logic and LED switches', (170, 60, 40))
     yt, yb = 180.34, 200.66
     for s in range(3):
         x = 35.56 + 12.7 * s
@@ -497,77 +521,94 @@ def root_sheet():
     sh.power('PWR_FLAG', 86.36, yt)
     sh.power('GND', 73.66, yb)
     sh.power('PWR_FLAG', 86.36, yb)
-    # Q1: logic ground switch with soft start
-    y = 236.22
-    sh.stub('PWR_EN', 27.94, y, 43.18, y, col=COL_CTL)
-    r150 = sh.sym('R_Small_US', 38.1, y + 5.08, 'R150', part='r100k', ref=RL, val=VL)
-    sh.wire((38.1, y), r150['1'])
-    sh.power('GND', *r150['2'])
-    r152 = sh.sym('R_Small_US', 45.72, y, 'R152', part='r100k', rot=90, ref=(0, -2.03, 'c'), val=(0, 2.03, 'c'))
-    q1 = sh.sym('AO3400A', 63.5, y, 'Q1', part='fet', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
-    sh.wire(r152['2'], q1['1'])
-    c28 = sh.sym('C_Small', 53.34, y + 5.08, 'C28', part='c100n', ref=RR, val=VR)
-    sh.wire((53.34, y), c28['1'])
-    sh.power('GND', *c28['2'])
-    sh.wire(q1['2'], (q1['2'][0], y + 7.62))
-    sh.power('GND', q1['2'][0], y + 7.62)
-    yd = y - 10.16
+    # Q31: high-side VLOGIC switch (P-FET, source up), active-low enable, soft start
+    y = 229.87
+    yr = y - 7.62
+    sh.stub('nPWR_EN', 27.94, y, 43.18, y, col=COL_CTL)
+    rpu = sh.sym('R_Small_US', 38.1, y - 5.08, D.R_PWR_PU, part='r100k', rot=180, ref=RL, val=VL)
+    sh.wire((38.1, y), rpu['1'])
+    rg = sh.sym('R_Small_US', 45.72, y, D.R_GATE, part='r100k', rot=90, ref=(0, 2.03, 'c'), val=(0, 4.06, 'c'))
+    q1 = sh.sym('AO3401A', 63.5, y, D.Q_PWR, part='pfet', mirror='x', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
+    sh.wire(rg['2'], q1['1'])
+    cg = sh.sym('C_Small', 53.34, y - 5.08, D.C_GATE, part='c100n', rot=180, ref=RR, val=VR)
+    sh.wire((53.34, y), cg['1'])
+    sh.wire(rpu['2'], cg['2'], (q1['2'][0], yr), q1['2'])
+    sh.power('VBAT', 45.72, yr)
+    yd = y + 10.16
     sh.wire(q1['3'], (q1['3'][0], yd), (99.06, yd))
-    c31 = sh.sym('C_Small', 76.2, yd - 5.08, 'C31', part='c10u', ref=RR, val=VR)
-    sh.wire(c31['2'], (76.2, yd))
-    sh.power('VBAT', *c31['1'])
-    sh.wire((88.9, yd), (88.9, yd + 2.54))
-    sh.power('LGND', 88.9, yd + 2.54)
+    cl = sh.sym('C_Small', 76.2, yd + 5.08, D.C_VLOGIC, part='c10u', ref=RR, val=VR)
+    sh.wire((76.2, yd), cl['1'])
+    sh.power('GND', *cl['2'])
+    sh.power('VLOGIC', 88.9, yd)
     sh.power('PWR_FLAG', 99.06, yd)
-    sh.text('Soft start: R152 x C28 = 10 ms, so the logic rail charges without dipping VBAT', 27.94, 209.55, 1.27)
-    # Q2: LED return switch
-    y = 264.16
-    q2 = sh.sym('AO3400A', 63.5, y, 'Q2', part='fet', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
+    sh.text('nPWR_EN low switches the logic supply on; R1 holds it off while the MCU is in reset.', 27.94, 209.55, 1.27)
+    sh.text('Soft start: R3 x C31 = 10 ms, so VLOGIC charges without dipping VBAT.', 27.94, 212.09, 1.27)
+    # Q32: LED return switch
+    y = 266.7
+    q2 = sh.sym('AO3400A', 63.5, y, D.Q_LED, part='nfet', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
     sh.stub('LED_EN', 27.94, y, q2['1'][0], y, col=COL_CTL)
-    r151 = sh.sym('R_Small_US', 38.1, y + 5.08, 'R151', part='r100k', ref=RL, val=VL)
-    sh.wire((38.1, y), r151['1'])
-    sh.power('GND', *r151['2'])
+    rpd = sh.sym('R_Small_US', 38.1, y + 5.08, D.R_LED_PD, part='r100k', ref=RL, val=VL)
+    sh.wire((38.1, y), rpd['1'])
+    sh.power('GND', *rpd['2'])
     sh.wire(q2['2'], (q2['2'][0], y + 7.62))
     sh.power('GND', q2['2'][0], y + 7.62)
     sh.wire(q2['3'], (q2['3'][0], y - 7.62), (76.2, y - 7.62))
     sh.glabel('LED_K', 76.2, y - 7.62, 0)
-    sh.text('LED_K: all 100 LED cathodes, PWM dimmed', 91.44, y - 6.99, 1.27)
+    sh.text('LED_K: all 60 LED cathodes, PWM dimmed', 91.44, y - 6.99, 1.27)
 
-    # ---------------- crossplex opto network ----------------
-    OX, OY, PXo, PYo = 187.96, 55.88, 50.8, 30.48
-    sh.box(157.48, 27.94, 482.6, 284.48, 'Crossplex opto network: 42 channels, anode Xx, cathode Xy, output Lxy '
-           '(U101..U111: LTV-247-G)', (0, 80, 160))
+    # ---------------- crossplex detectors ----------------
+    OX, OY, PXo, PYo = 187.96, 71.12, 60.96, 40.64
+    sh.box(157.48, 27.94, 482.6, 297.18, 'Crossplex detectors: 30 channels, base on Xx, emitter on Xy, output Lxy', (0, 80, 160))
+    sh.text('Each channel: Q<n> = MMDT3946-7-F (A: NPN, B: PNP) and RN<n+17> = 10 kOhm x4 (A and B in parallel: collector to base; '
+            'C: base to VLOGIC; D: pull-down).', 160.02, 39.37, 1.27)
+    sh.text('Current from Xx to Xy through the NPN base-emitter junction turns the PNP on and drives Lxy high.',
+            160.02, 41.91, 1.27)
     for x in D.PINS:
         uy = OY + (x - 1) * PYo
+        yv, yg, yb = uy - 20.32, uy + 12.7, uy - 7.62
         partners = [y for y in D.PINS if y != x]
         for i, y in enumerate(partners):
             ux = OX + i * PXo
-            ref, unit = D.OPTO[(x, y)]
-            p = sh.sym('LTV-247', ux, uy, ref, part='opto', unit=unit, ref=(0, -6.35, 'c'))
-            a, k, c, e = (p[q] for q in D.OPTO_PINS[unit])
-            sh.stub('X%d' % x, ux - 17.78, a[1], a[0], a[1], col=COL_X)
-            sh.stub('X%d' % y, ux - 17.78, k[1], k[0], k[1], col=COL_X)
-            sh.wire(c, (ux + 10.16, c[1]), (ux + 10.16, uy - 10.16))
-            sh.wire(e, (ux + 12.7, e[1]))
-            sh.out(D.net_L(x, y), ux + 12.7, e[1], ux + 15.24, col=COL_L)
-            r = sh.sym('R_Small_US', ux + 12.7, uy + 7.62, D.PULLDOWN_REF[(x, y)], part='r10k', ref=RR, val=VR)
-            sh.wire((ux + 12.7, e[1]), r['1'])
-            sh.wire(r['2'], (ux + 12.7, uy + 12.7))
-        x_last = OX + 5 * PXo
-        sh.wire((165.1, uy - 10.16), (x_last + 10.16, uy - 10.16))
-        sh.power('VBAT', 165.1, uy - 10.16)
-        sh.wire((OX + 12.7, uy + 12.7), (x_last + 27.94, uy + 12.7))
-        sh.power('LGND', x_last + 27.94, uy + 12.7)
-    # spares
-    uy = OY + 7 * PYo - 2.54
-    sh.text('Spare channels (not connected)', OX - 17.78, uy - 8.89, 1.27)
-    for i, (ref, unit) in enumerate(D.OPTO_SPARE):
-        p = sh.sym('LTV-247', OX + i * PXo, uy, ref, part='opto', unit=unit, ref=(0, -6.35, 'c'))
-        for q in D.OPTO_PINS[unit]:
-            sh.nc(p[q])
+            ch = (x, y)
+            q, rn = D.DET_Q[ch], D.DET_RN[ch]
+            t1 = sh.sym('MMDT3946', ux, uy, q, part='det', unit=1, ref=(-1.27, -5.08, 'r'))
+            t2 = sh.sym('MMDT3946', ux + 30.48, yb, q, part='det', unit=2, mirror='x', ref=(6.35, 0, 'l'))
+            nb, nc_, ne = (t1[D.NPN[k]] for k in 'BCE')
+            pb, pc, pe = (t2[D.PNP[k]] for k in 'BCE')
+            assert abs(pb[1] - yb) < 1e-6 and pe[1] < pc[1]
+            sh.stub('X%d' % x, ux - 17.78, uy, nb[0], uy, col=COL_X)
+            sh.wire(ne, (ne[0], uy + 7.62))
+            sh.stub('X%d' % y, ux - 17.78, uy + 7.62, ne[0], uy + 7.62, col=COL_X)
+            # collector -> two array elements in parallel -> PNP base
+            e1, e2 = D.DET_RC
+            r1 = sh.sym('R_Pack04_Split', ux + 12.7, yb, rn, part='rn10k', rot=270, unit=e1, ref=(0, -2.03, 'c'))
+            r2 = sh.sym('R_Pack04_Split', ux + 12.7, yb - 5.08, rn, part='rn10k', rot=270, unit=e2, ref=(0, -2.03, 'c'))
+            (a1, b1), (a2, b2) = D.arr(e1), D.arr(e2)
+            sh.wire(nc_, (nc_[0], yb), r1[a1])
+            sh.wire((ux + 5.08, yb), (ux + 5.08, yb - 5.08), r2[a2])
+            sh.wire(r1[b1], pb)
+            sh.wire(r2[b2], (ux + 20.32, yb - 5.08), (ux + 20.32, yb))
+            # base -> VLOGIC
+            a3, b3 = D.arr(D.DET_RBE)
+            r3 = sh.sym('R_Pack04_Split', ux + 22.86, yb - 7.62, rn, part='rn10k', unit=D.DET_RBE, ref=(1.78, 0, 'l'))
+            sh.wire(r3[a3], (ux + 22.86, yb))
+            sh.wire(r3[b3], (ux + 22.86, yv))
+            sh.wire(pe, (pe[0], yv))
+            # output and its pull-down
+            sh.wire(pc, (pc[0], uy))
+            sh.out(D.net_L(x, y), pc[0], uy, pc[0] + 5.08, col=COL_L)
+            a4, b4 = D.arr(D.DET_RPD)
+            r4 = sh.sym('R_Pack04_Split', pc[0], uy + 5.08, rn, part='rn10k', rot=180, unit=D.DET_RPD, ref=(1.78, 0, 'l'))
+            sh.wire((pc[0], uy), r4[a4])
+            sh.wire(r4[b4], (pc[0], yg))
+        x_last = OX + (len(partners) - 1) * PXo
+        sh.wire((165.1, yv), (x_last + 33.02, yv))
+        sh.power('VLOGIC', 165.1, yv)
+        sh.wire((OX + 33.02, yg), (x_last + 40.64, yg))
+        sh.power('GND', x_last + 40.64, yg)
 
     # ---------------- pixel groups ----------------
-    sh.box(490.22, 27.94, 574.04, 368.3, 'Pixel groups', (120, 60, 160))
+    sh.box(490.22, 27.94, 574.04, 312.42, 'Pixel groups', (120, 60, 160))
     uuids = {}
     for X in D.PINS:
         nidx = len(D.PARTNERS[X])
@@ -576,7 +617,7 @@ def root_sheet():
         px = sorted(D.PIXEL[(X, c)] for c, _, _ in D.group_cells(X))
         su, pp = sh.sheet(523.24, sy, 33.02, 2.54 * (len(pins) + 1),
                           'Group %d (pixels %d to %d)' % (X, px[0], px[-1]),
-                          'pixels15.kicad_sch' if nidx == 6 else 'pixels10.kicad_sch', pins, X + 1, 'group%d' % X)
+                          'pixels10.kicad_sch', pins, X + 1, 'group%d' % X)
         uuids[X] = su
         for k in range(1, nidx + 1):
             pa = D.PARTNERS[X][k - 1]
@@ -604,6 +645,7 @@ if __name__ == '__main__':
     D.check()
     write_library()
     uuids = root_sheet()
-    pixel_sheet('pixels15.kicad_sch', [1, 2, 3, 4, 5, 6], uuids, 'Hyperplex pixel group (15 pixels), groups 1 to 6')
-    pixel_sheet('pixels10.kicad_sch', [7], uuids, 'Hyperplex pixel group (10 pixels), group 7')
-    print('wrote Hyperplex.kicad_sch, pixels15.kicad_sch, pixels10.kicad_sch, Hyperplex.kicad_sym, sym-lib-table')
+    pixel_sheet('pixels10.kicad_sch', D.PINS, uuids, 'Hyperplex pixel group (10 pixels), groups 1 to 6')
+    print('wrote Hyperplex.kicad_sch, pixels10.kicad_sch, Hyperplex.kicad_sym, sym-lib-table')
+
+
