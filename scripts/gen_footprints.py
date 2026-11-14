@@ -1,10 +1,11 @@
 """Build the project footprint library Hyperplex.pretty (and Hyperplex.3dshapes, fp-lib-table).
 
 Stock footprints are copied unchanged from the KiCad 9 libraries (with their 3D models, so the project
-is self-contained).  Two footprints are drawn here from the datasheets:
+is self-contained).  Three footprints are drawn here from the datasheets:
 
-  BatteryClip_MY-LR44-02   MYOUNG MY-LR44-02 clip (drawing MY-CP-0245, "PCB Layout Diagram")
-  UPDI_Pads_1x03_P2.54mm   three plated holes for programming
+  BatteryClip_MY-LR44-02     MYOUNG MY-LR44-02 clip (drawing MY-CP-0245, "PCB Layout Diagram")
+  UPDI_Pads_1x03_P2.54mm     three plated holes for programming
+  X2-DFN2010-8_2x1mm_P0.5mm  Diodes 74LVC2G00HD4-7 (DS37926, suggested pad layout)
 
 Run:  py -3.11 gen_footprints.py
 """
@@ -20,12 +21,12 @@ PRETTY = os.path.join(ROOT, 'Hyperplex.pretty')
 SHAPES = os.path.join(ROOT, 'Hyperplex.3dshapes')
 
 STOCK = {
-    'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm': 'Package_DFN_QFN',
     'VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm': 'Package_DFN_QFN',
-    'SOP-16_4.4x10.4mm_P1.27mm': 'Package_SO',
+    'SOT-363_SC-70-6': 'Package_TO_SOT_SMD',
+    'R_Array_Convex_4x0402': 'Resistor_SMD',
     'Crystal_SMD_3215-2Pin_3.2x1.5mm': 'Crystal',
     'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010': 'Button_Switch_SMD',
-    'LED_0402_1005Metric': 'LED_SMD',
+    'LED_0603_1608Metric': 'LED_SMD',
     'R_0402_1005Metric': 'Resistor_SMD',
     'C_0402_1005Metric': 'Capacitor_SMD',
     'C_0603_1608Metric': 'Capacitor_SMD',
@@ -123,26 +124,44 @@ def updi_pads():
     return n, '\n'.join(o)
 
 
-def trim_dhvqfn(s):
-    """Shorten the exposed-pad land from 1.5 to 1.15 mm (and its paste from 1.21 to 0.9 mm).
+def x2dfn2010():
+    """Diodes X2-DFN2010-8 (74LVC2G00HD4-7), 2.0 x 1.0 x 0.4 mm, 0.5 mm pitch, no exposed pad.
 
-    That opens a 0.44 mm channel at each end, between the land and the end pads (1/14 and 7/8), wide
-    enough for one 0.127 mm track with 0.127 mm clearance.  The latch nets nS (6-9) and nR (3-13) run
-    there, under the package.  Nexperia: the exposed pad need not be soldered; if it is, the land must
-    float or be grounded.  Here it floats."""
-    old, new = 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm', 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm'
-    for a, b in (('(size 1 1.5)', '(size 1 1.15)'), ('(size 0.81 1.21)', '(size 0.81 0.9)')):
-        assert s.count(a) == 1, a
-        s = s.replace(a, b)
-    return new, s.replace(old, new)
+    Lands from the datasheet's suggested pad layout (DS37926): 0.3 x 0.6 mm, pitch C = 0.5, overall
+    X1 = 1.8 and Y1 = 1.4, so the rows are centred 0.4 mm from the middle with 0.2 mm between them
+    (nothing routes under the package).  Pad 1 is bottom-left seen from the top; 1..4 run along the
+    bottom, 5..8 back along the top.  Courtyard 0.1 mm outside the lands, for tight rows."""
+    n = 'X2-DFN2010-8_2x1mm_P0.5mm'
+    o = header(n, 'Diodes X2-DFN2010-8, 2.0x1.0x0.4mm, 0.5mm pitch, lands per DS37926 suggested pad layout',
+               'X2-DFN2010-8 DFN 8 0.5 74LVC2G', 'smd', -1.7, 1.7)
+    o[6] = o[6].replace('(size 1 1) (thickness 0.15)', '(size 0.5 0.5) (thickness 0.08)')
+    o[7] = o[7].replace('(size 1 1) (thickness 0.15)', '(size 0.5 0.5) (thickness 0.08)')
+    for i in range(4):
+        x = -0.75 + 0.5 * i
+        for num, y in ((1 + i, 0.4), (8 - i, -0.4)):
+            o.append('\t(pad "%d" smd rect (at %g %g) (size 0.3 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, y))
+    # pin 1 mark: a dot beyond the bottom-left land, and the two end lines of the body
+    o.append('\t(fp_circle (center -1.25 0.85) (end -1.2 0.85) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))')
+    o.append(line(-1.0, -0.5, 1.0, -0.5, 'F.Fab', 0.05))
+    o.append(line(1.0, -0.5, 1.0, 0.5, 'F.Fab', 0.05))
+    o.append(line(1.0, 0.5, -0.75, 0.5, 'F.Fab', 0.05))
+    o.append(line(-0.75, 0.5, -1.0, 0.25, 'F.Fab', 0.05))
+    o.append(line(-1.0, 0.25, -1.0, -0.5, 'F.Fab', 0.05))
+    o.append(text('${REFERENCE}', 0, 0, 'F.Fab', 0.4))
+    o.append(rect(-1.1, -0.8, 1.1, 0.8, 'F.CrtYd', 0.05))
+    o.append('\t(embedded_fonts no)\n)\n')
+    return n, '\n'.join(o)
 
 
-TRIM = {'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm': trim_dhvqfn}
+TRIM = {}
 
 
 def main():
     os.makedirs(PRETTY, exist_ok=True)
     os.makedirs(SHAPES, exist_ok=True)
+    for d in (PRETTY, SHAPES):                # both folders are generated: start clean
+        for f in os.listdir(d):
+            os.remove(os.path.join(d, f))
     made = set()
     for name, lib in STOCK.items():
         src = os.path.join(SHARE, 'footprints', lib + '.pretty', name + '.kicad_mod')
@@ -163,7 +182,7 @@ def main():
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(s)
         made.add(name)
-    for name, s in (battery_clip(), updi_pads()):
+    for name, s in (battery_clip(), updi_pads(), x2dfn2010()):
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(s)
         made.add(name)
