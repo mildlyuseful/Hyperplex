@@ -1,4 +1,4 @@
-(footprint "DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm"
+(footprint "DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm"
 	(version 20241229)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm"
+	(property "Value" "DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm"
 		(at 0 2.8 0)
 		(layer "F.Fab")
 		(effects
@@ -317,7 +317,7 @@
 	)
 	(pad "" smd roundrect
 		(at 0 0)
-		(size 0.81 1.21)
+		(size 0.81 0.9)
 		(layers "F.Paste")
 		(roundrect_rratio 0.25)
 	)
@@ -407,13 +407,13 @@
 	)
 	(pad "15" smd rect
 		(at 0 0)
-		(size 1 1.5)
+		(size 1 1.15)
 		(property pad_prop_heatsink)
 		(layers "F.Cu" "F.Mask")
 		(zone_connect 2)
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/Hyperplex.3dshapes/DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm.step"
+	(model "${KIPRJMOD}/Hyperplex.3dshapes/DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

@@ -53,6 +53,23 @@ assert _n == 100
 
 COLS, ROWS = 20, 5
 
+# Latch polarity.  Every latch has two addresses: (X high, p and q low) drives its "O" lines and
+# (X low, p and q high) its "I" lines.  In a normal cell the O lines go to the gate that turns the
+# LED on and the I lines to the gate that turns it off.  In a swapped cell it is the other way
+# round (the board needs this for the row of cells on the far side of each bus bundle, see PLAN.md).
+# Nothing else changes: the firmware table lists which address lights each pixel.
+# Cells are swapped by cell number, the same in every group, because groups share a sheet.
+
+
+def swapped(X, cell):
+    n = len(group_cells(X))
+    return cell > (n + 1) // 2          # second half of the cells: the lower row of the block
+
+
+def led_on_lines(X, cell):
+    """'O' or 'I': which pair of lines lights the LED of this cell."""
+    return 'I' if swapped(X, cell) else 'O'
+
 
 def pixel_rc(p):
     """(row, col), both from 0, of pixel p."""
@@ -106,7 +123,7 @@ def group_caps(X):
 # key: (value, footprint, MPN, manufacturer, order code, description)
 FP = 'Hyperplex:'
 PARTS = {
-    'gate':   ('74HC00BQ', FP + 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm', '74HC00BQ,115', 'Nexperia', 'C295467',
+    'gate':   ('74HC00BQ', FP + 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm', '74HC00BQ,115', 'Nexperia', 'C295467',
                'Quad 2-input NAND, DHVQFN-14'),
     'opto':   ('LTV-247', FP + 'SOP-16_4.4x10.4mm_P1.27mm', 'LTV-247-G', 'Lite-On', 'C3010981',
                'Quad phototransistor optocoupler, SOP-16'),
@@ -205,16 +222,20 @@ def netlist():
             n = PIXEL[(X, c)]
             u, r, d = 'U%d' % n, 'R%d' % n, 'D%d' % n
             pa, pb = PARTNERS[X][a - 1], PARTNERS[X][b - 1]
-            add(net_L(X, pa), u, 1)
-            add(net_L(X, pb), u, 2)
-            add(u + '.nS', u, 3); add(u + '.nS', u, 4)
-            add(u + '.nQ', u, 5); add(u + '.nQ', u, 8)
-            add(u + '.Q', u, 6); add(u + '.Q', u, 9); add(u + '.Q', r, 1)
-            add(u + '.nR', u, 11); add(u + '.nR', u, 10)
-            add(net_L(pa, X), u, 12)
-            add(net_L(pb, X), u, 13)
+            on = (net_L(X, pa), net_L(X, pb))          # O lines
+            off = (net_L(pa, X), net_L(pb, X))         # I lines
+            if swapped(X, c):
+                on, off = off, on
+            # gate 2 (4, 5 -> 6) = nS, gate 1 (1, 2 -> 3) = nR,
+            # gate 3 (9, 10 -> 8) = Q = NAND(nS, nQ), gate 4 (12, 13 -> 11) = nQ = NAND(Q, nR)
+            add(on[0], u, 4); add(on[1], u, 5)
+            add(off[0], u, 1); add(off[1], u, 2)
+            add(u + '.nS', u, 6); add(u + '.nS', u, 9)
+            add(u + '.nR', u, 3); add(u + '.nR', u, 13)
+            add(u + '.Q', u, 8); add(u + '.Q', u, 12); add(u + '.Q', r, 1)
+            add(u + '.nQ', u, 11); add(u + '.nQ', u, 10)
             add('VBAT', u, 14)
-            add('LGND', u, 7); add('LGND', u, 15)
+            add('LGND', u, 7)
             add(d + '.A', r, 2); add(d + '.A', d, 2)
             add('LED_K', d, 1)
         for cref in group_caps(X):
@@ -227,6 +248,9 @@ def unconnected_pins():
     res = [(MCU_REF, MCU_PIN[p]) for p in ('PB4', 'PB5', 'PC0', 'PC1', 'PC3')]
     for ref, u in OPTO_SPARE:
         res += [(ref, p) for p in OPTO_PINS[u]]
+    # exposed pad of every gate: soldered to a floating land (allowed by the datasheet), so that the
+    # latch feedback can run under the package
+    res += [('U%d' % n, '15') for n in range(1, 101)]
     return res
 
 

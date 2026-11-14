@@ -105,6 +105,9 @@ def build_lib():
             find(ep, 'at')[1] = 2.54
             find(ep, 'name')[1] = 'EP'
             find(ep, 'number')[1] = '15'
+            ep[1] = Sym('passive')
+            find(ep, 'at')[2] = -10.16          # shorter, so its end stays clear of the LGND rail
+            find(ep, 'length')[1] = 2.54
             sub.append(ep)
 
     # MCU: pins rearranged for wiring; numbers, names and types taken from the stock symbol
@@ -348,8 +351,8 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
     COLS = 5
     rows = (len(cells) + COLS - 1) // COLS
     X0, Y0, PX, PY = 27.94, 38.1, 73.66, 38.1
-    sh.box(15.24, 20.32, 396.24, Y0 + rows * PY - 7.62, 'Latch pixels: S-R latch from one 74HC00BQ, set by O_a+O_b, '
-           'cleared by I_a+I_b; Q drives the LED', (120, 60, 160))
+    sh.box(15.24, 20.32, 396.24, Y0 + rows * PY - 7.62, 'Latch pixels: one 74HC00BQ each; pins 4+5 high light the LED, '
+           'pins 1+2 high clear it', (120, 60, 160))
     rail_bottom = {}
     for c, a, b in cells:
         col, row = (c - 1) % COLS, (c - 1) // COLS
@@ -357,27 +360,31 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
         U = ['U%d' % D.PIXEL[(X, c)] for X in groups]
         R = ['R%d' % D.PIXEL[(X, c)] for X in groups]
         Dr = ['D%d' % D.PIXEL[(X, c)] for X in groups]
-        sh.text('cell %d: partners %d, %d' % (c, a, b), cx + 7.62, cy - 7.62, 1.27, False, (120, 60, 160))
-        A = sh.sym('74HC00BQ', cx + 15.24, cy, U, part='gate', unit=1, ref=(0, -5.08, 'c'))
-        B = sh.sym('74HC00BQ', cx + 38.1, cy + 2.54, U, part='gate', unit=2, ref=(0, -5.08, 'c'))
-        C = sh.sym('74HC00BQ', cx + 38.1, cy + 15.24, U, part='gate', unit=3, ref=(0, 5.08, 'c'))
-        Dg = sh.sym('74HC00BQ', cx + 15.24, cy + 17.78, U, part='gate', unit=4, ref=(0, 5.08, 'c'))
-        sh.hlabel('O%d' % a, *A['1'])
-        sh.hlabel('O%d' % b, *A['2'])
-        sh.hlabel('I%d' % a, *Dg['12'])
-        sh.hlabel('I%d' % b, *Dg['13'])
-        sh.wire(A['3'], B['4'])
-        sh.wire(Dg['11'], C['10'])
-        qx = B['6'][0] + 2.54
-        # Q: gate 2 output -> gate 3 input, and on to the LED
-        sh.wire(B['6'], (qx, B['6'][1]), (qx, cy + 7.62), (C['9'][0] - 2.54, cy + 7.62),
-                (C['9'][0] - 2.54, C['9'][1]), C['9'])
-        # nQ: gate 3 output -> gate 2 input
-        sh.wire(C['8'], (qx, C['8'][1]), (qx, cy + 10.16), (B['5'][0] - 5.08, cy + 10.16),
-                (B['5'][0] - 5.08, B['5'][1]), B['5'])
+        sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if D.swapped(groups[0], c) else ''),
+                cx + 7.62, cy - 7.62, 1.27, False, (120, 60, 160))
+        # gate 2 (4, 5 -> 6) = nS feeds gate 3 (9, 10 -> 8) = Q; gate 1 (1, 2 -> 3) = nR feeds
+        # gate 4 (12, 13 -> 11) = nQ.  This pin choice lets nS and nR run under the package.
+        A = sh.sym('74HC00BQ', cx + 15.24, cy, U, part='gate', unit=2, ref=(0, -5.08, 'c'))
+        B = sh.sym('74HC00BQ', cx + 38.1, cy + 2.54, U, part='gate', unit=3, ref=(0, -5.08, 'c'))
+        C = sh.sym('74HC00BQ', cx + 38.1, cy + 15.24, U, part='gate', unit=4, ref=(0, 5.08, 'c'))
+        Dg = sh.sym('74HC00BQ', cx + 15.24, cy + 17.78, U, part='gate', unit=1, ref=(0, 5.08, 'c'))
+        on, off = ('I', 'O') if D.swapped(groups[0], c) else ('O', 'I')
+        sh.hlabel('%s%d' % (on, a), *A['4'])
+        sh.hlabel('%s%d' % (on, b), *A['5'])
+        sh.hlabel('%s%d' % (off, a), *Dg['1'])
+        sh.hlabel('%s%d' % (off, b), *Dg['2'])
+        sh.wire(A['6'], B['9'])
+        sh.wire(Dg['3'], C['13'])
+        qx = B['8'][0] + 2.54
+        # Q: gate 3 output -> gate 4 input, and on to the LED
+        sh.wire(B['8'], (qx, B['8'][1]), (qx, cy + 7.62), (C['12'][0] - 2.54, cy + 7.62),
+                (C['12'][0] - 2.54, C['12'][1]), C['12'])
+        # nQ: gate 4 output -> gate 3 input
+        sh.wire(C['11'], (qx, C['11'][1]), (qx, cy + 10.16), (B['10'][0] - 5.08, cy + 10.16),
+                (B['10'][0] - 5.08, B['10'][1]), B['10'])
         r = sh.sym('R_Small_US', cx + 53.34, cy + 2.54, R, part='r1k', rot=90, ref=(0, -2.03, 'c'), val=(0, 2.03, 'c'))
         d = sh.sym('LED_Small', cx + 60.96, cy + 2.54, Dr, part='led', rot=180, ref=(0, -2.54, 'c'), val=(0, 2.54, 'c'))
-        sh.wire((qx, B['6'][1]), r['1'])
+        sh.wire((qx, B['8'][1]), r['1'])
         sh.wire(r['2'], d['2'])
         rx = cx + 66.04
         sh.wire(d['1'], (rx, d['1'][1]))
@@ -390,7 +397,7 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
 
     # supply bank: power units and decoupling between two rails
     by = Y0 + rows * PY + 25.4
-    sh.box(15.24, by - 27.94, 396.24, by + 22.86, 'Gate supply and decoupling, VBAT to switched logic ground (all gates: 74HC00BQ,115)',
+    sh.box(15.24, by - 27.94, 396.24, by + 22.86, 'Gate supply and decoupling, VBAT to switched logic ground (gates: 74HC00BQ,115; exposed pads on floating lands)',
            (160, 60, 60))
     xs = []
     for c, a, b in cells:
@@ -398,7 +405,8 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
         U = ['U%d' % D.PIXEL[(X, c)] for X in groups]
         p = sh.sym('74HC00BQ', x, by, U, part='gate', unit=5, ref=(1.27, -10.16, 'l'))
         assert abs(p['14'][1] - (by - 12.7)) < 1e-6 and abs(p['7'][1] - (by + 12.7)) < 1e-6
-        xs += [p['14'][0], p['7'][0], p['15'][0]]
+        xs += [p['14'][0], p['7'][0]]
+        sh.nc(p['15'])
     caps = [D.group_caps(X) for X in groups]
     x = 30.48 + len(cells) * 17.78
     for i in range(len(caps[0])):

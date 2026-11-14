@@ -18,8 +18,8 @@ The schematic is generated, checked and on `main`. To continue in a new thread:
    the rules in "How threads share work" below.
 3. Check that the data and schematic still hold:
    `cd scripts && py -3.11 design.py && py -3.11 gen_schematic.py && py -3.11 check_schematic.py`.
-   Expected: `nets: 570  pins: 2280`, then `netlist: 583 nets, 408 components, MATCHES design.py`
-   (583 = 570 + 13 deliberately open pins) and `ERC: clean`. `py -3.11 gen_footprints.py` rebuilds
+   Expected: `nets: 570  pins: 2180`, then `netlist: 683 nets, 408 components, MATCHES design.py`
+   (683 = 570 + 113 deliberately open pins, 100 of them the gates' floating exposed pads) and `ERC: clean`. `py -3.11 gen_footprints.py` rebuilds
    `Hyperplex.pretty` if it is ever missing.
 4. Next job: see the first "todo" row of the Status table.
 5. Load the KiStack skills before each stage: `kistack:schematic` for the schematic, `kistack:footprint`
@@ -64,7 +64,7 @@ commits. So:
 
 ## Status
 
-Last updated: 13 Nov 2026, schematic and footprint library done and verified; work merged to `main`.
+Last updated: 13 Nov 2026, schematic and footprints done; board architecture chosen (see "Board plan"); work merged to `main`.
 
 | Step | State |
 |---|---|
@@ -75,7 +75,7 @@ Last updated: 13 Nov 2026, schematic and footprint library done and verified; wo
 | `scripts/gen_schematic.py` (writes root + group sheets + project symbol library) | done |
 | Verify schematic: netlist export vs `design.py`, ERC, look at plots | done: netlist matches pin for pin, ERC has no errors (only "footprint library missing" warnings until `Hyperplex.pretty` exists), every block looked at |
 | Project footprint library `Hyperplex.pretty` | done: `scripts/gen_footprints.py`; 10 stock footprints copied, clip and UPDI pads drawn from datasheets and looked at |
-| Board: outline, placement, routing (scripted, regular structure) | **next** |
+| Board: outline, placement, routing (scripted, regular structure) | **next**: write `scripts/gen_board.py` per "Board plan", stage 1 first |
 | DRC against the fab's limits, fab file `Hyperplex.fab.json` | todo |
 | Firmware (playlist, clock, crossplex driver, pixel table) | todo, not started |
 | Mechanical (window, grid mask, back shell in `mech/`) | todo, not started |
@@ -156,10 +156,11 @@ emitter with anode on Xx and cathode on Xy, 42 nets), `PWR_EN`, `LED_EN`, `UPDI`
   phototransistor has the collector on VBAT and the emitter on Lxy with 10 kΩ to LGND. 11 × LTV-247-G
   (U101..U111), 44 channels, 2 spare (U111 units C and D, unconnected). Channels xy and yx share a
   package half (pins A, K, A, K come out as X, Y, Y, X, which routes as a simple U).
-- **Pixel** (one 74HC00BQ each): gate 1 (pins 1, 2 → 3) = S̅ = NAND(O_a, O_b); pin 3 ties to pin 4.
-  Gate 2 (4, 5 → 6) = Q = NAND(S̅, Q̅). Gate 4 (12, 13 → 11) = R̅ = NAND(I_a, I_b); pin 11 ties to pin 10.
-  Gate 3 (9, 10 → 8) = Q̅ = NAND(Q, R̅). Q → 1 kΩ → LED anode; cathode to LED_K. VCC = VBAT, GND and the
-  exposed pad = LGND. For group X and partner pin p: O = Lxp (X drives p), I = Lpx.
+- **Pixel** (one 74HC00BQ each): gate 2 (4, 5 -> 6) = nS, gate 1 (1, 2 -> 3) = nR, gate 3 (9, 10 -> 8) =
+  Q = NAND(nS, nQ), gate 4 (12, 13 -> 11) = nQ = NAND(Q, nR). Q -> 1 kOhm -> LED anode; cathode to LED_K.
+  VCC = VBAT, pin 7 = LGND, exposed pad (15) not connected. For group X and partner p: O = Lxp (X drives
+  p), I = Lpx. Normal cells: O lines on pins 4, 5 (light the LED), I lines on 1, 2. Swapped cells (second
+  half of each group's cells): I lines on 4, 5, O lines on 1, 2. See "Board plan" for why.
 - **Groups**: group X (X = 1..7) holds the elements (X; a, b) over its partner pins. Groups 1 to 6 have 15
   pixels (all pairs of 6 partners) and share one sheet file instantiated six times. Group 7 has 10 pixels:
   the pairs among five partners (one partner dropped; the five unused addresses are the spares). Which
@@ -227,33 +228,105 @@ Verification (do all three after every regeneration):
 3. `kicad-cli sch export svg`, convert to PNG with PyMuPDF, look at each block for overlaps.
 Then `viewer_show` the root schematic.
 
-## Board plan (not started)
+## Board plan (architecture chosen 13 Nov 2026, generator not written yet)
 
 Constraints: assembled parts on the front only; six clips, the UPDI holes and nothing else on the back;
-4 layers, 1.6 mm; tracks and gaps 0.127 mm or more; vias 0.3 mm hole in 0.45 mm pad (no extra cost);
-copper 0.3 mm from the edge; 4 mm keyring hole in a corner with 2 mm copper keep-out; target about
-80 × 46 mm or smaller (plan estimate 86 × 48 mm).
+4 layers, 1.6 mm; tracks and gaps 0.127 mm; vias 0.3 mm hole in 0.45 mm pad (no extra cost); copper
+0.3 mm from the edge; 4 mm keyring hole in a corner with 2 mm copper keep-out.
 
-Ideas worked out so far:
+### Size: the 80 x 46 mm target is not reachable (tell the person, ask before a second attempt)
 
-- **Panel**: 0402 LEDs on a 2.0 mm grid, all cathodes common. 100 anode nets enter from the long edges.
-- **Each pair of pins {x, y} is a two-wire bus** (Lxy, Lyx) that must reach its opto half-package, group
-  x and group y. A pixel sits where two buses that share a pin cross.
-- **Cluster as a triangle**: put group X's cell (a, b), a < b, at row a, column b. Bus a runs along row a
-  and bus b down column b, so every cell sees two wires horizontally (one inner layer) and two vertically
-  (another layer), and bus k is an L: down column k, then along row k. Two triangles interlock into a
-  6 × 5 rectangle of cells, so groups 1 to 6 make three rectangles; group 7 is a 4 × 4 triangle. One
-  cluster's buses leave on the top and right, the other's on the bottom and left; partner order per group
-  can be chosen so buses line up between neighbouring rectangles.
-- **Cell**: gate package with the 1 kΩ at the Q end; inputs (pins 1, 2, 12, 13) and VCC (14) are all at
-  the pin-1 end, the latch at the other end. Estimated cell about 3.4 × 4.8 mm.
-- **Optos** can sit over the inter-cluster bus channel, since the buses run on inner layers.
-- **Back**: clips in two rows of three with open sides facing the long edges.
-- Generate placement and routing from `design.py` with a script (the structure is regular), then run
-  DRC with the Backplane KiCad CLI. Save the canonical board at each milestone and show it in the viewer.
+What sets the size is vias, not parts. Each latch needs 4 bus taps + VBAT + LGND + its LED feed = 7
+through vias; a via on a track needs the neighbouring tracks 0.42 mm away (0.225 + 0.127 + 0.064), so a
+bundle of 12 bus tracks with taps is 5.3 mm wide instead of 3 mm. On top of that the 100 LED feeds and
+the 42 bus nets between groups need corridors that the vias do not block. Area budget, best case:
+cells 2,100 to 2,700 mm2, eleven SOP-16 optos 1,020, panel + 100 resistors 700, bus spine 500 to 900,
+MCU and power 200: 4,500 to 5,500 mm2 before packing losses (80 x 46 = 3,680).
+
+Arrangements worked through:
+
+| Arrangement | Size | Verdict |
+|---|---|---|
+| **S: seven vertical strips** (chosen, below) | about 96 x 65 mm | regular, every track position is a formula, can be generated and checked |
+| T: triangle clusters (the earlier idea: 2 H + 2 V bus tracks per cell, cell 4.4 x 4.6 mm) | maybe 97 x 50 mm | densest cell field, but each bus is an L whose corner falls on the other triangle's cell, the joins and the K7 wiring between rectangles are irregular, and LED feeds get only 3 to 5 lanes per column. Not worked out to the end |
+| Horizontal 2-row blocks either side of a central spine | 88 x 57 mm on paper | the 90 LED feeds have no way through the spine (through vias) |
+| Blocks above and below the panel | 53 x 92 or 67 x 70 mm | wrong shape, optos do not fit |
+
+What would shrink it (all cost money or change the parts; the person decides): 0.15/0.25 mm vias
+(zone 3.9 instead of 5.3 mm, about -10 %), 6 layers (feeds and spine on their own layers, about -20 %),
+parts on both sides (optos and MCU on the back, about -25 %), resistor arrays instead of 100 0402s.
+
+### Gate pin assignment and latch cell (done in design.py, schematic and footprint)
+
+Gate 2 (4, 5 -> 6) = nS, gate 1 (1, 2 -> 3) = nR, gate 3 (9, 10 -> 8) = Q = NAND(nS, nQ),
+gate 4 (12, 13 -> 11) = nQ = NAND(Q, nR). So nS = 6-9, nR = 3-13, Q = 8-12-R, nQ = 10-11.
+Why: all four inputs (1, 2, 4, 5) sit on one side; 10-11 are neighbours; 6-9 and 3-13 cross under the
+package in the 0.44 mm channels between the end pads and the exposed-pad land, which is shortened to
+1.0 x 1.15 mm (`DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm`, made by `gen_footprints.py`); Q loops round the
+outside from pad 8 to pad 12. No vias inside the latch. The exposed pad sits on a floating land
+(Nexperia: "no electrical or mechanical requirement to solder this pad ... if it is soldered, the solder
+land should remain floating or be connected to GND"); pin 15 is a no-connect in the schematic.
+
+Cell geometry, footprint at 90 degrees (KiCad angle 90, so pad (x, y) lands at (y, -x)); u along the
+row, v towards the bus bundle, origin at the package centre:
+
+- pads: bottom row v = +1.19: 2 (u -1.0), 3 (-0.5), 4 (0), 5 (0.5), 6 (1.0); top row v = -1.19: 13 (-1.0),
+  12 (-0.5), 11 (0), 10 (0.5), 9 (1.0); left end u = -1.44: 14 (v -0.25), 1 (v +0.25); right end u = +1.44:
+  8 (v -0.25), 7 (v +0.25). Pad ends reach +-1.6 in v and +-1.85 in u.
+- under the package (F.Cu): nS (1.0, 0.775) - (0.79, 0.55) - (0.79, -0.55) - (1.0, -0.775);
+  nR (-0.5, 0.775) - (-0.79, 0.485) - (-0.79, -0.55) - (-1.0, -0.775). nQ: straight between pads 11 and 10.
+- Q: pad 8 - via at (1.55, -0.8) - up u = 1.55 to v = -1.80 - left to u = -0.5 - down into pad 12.
+- VBAT via at (-1.55, -1.3) from pad 14; LGND via at (1.55, 0.75) from pad 7.
+- inputs: straight F.Cu stubs towards +v from pad 1 (at u = -1.6), pad 2 (-1.0), pad 4 (0), pad 5 (0.5),
+  each ending in a via on its bundle track.
+- cell pitch along the row 3.9 mm.
+
+### Arrangement S
+
+- **Group block** = two facing rows of cells (8 + 7; group 7: 5 + 5) with the group's 12 bus tracks
+  between them on In1.Cu, 0.42 mm pitch: six O tracks next to the first row (first at v = 1.96), a
+  0.58 mm gap, then six I tracks; the second row's package centres are at v = 8.70 and those cells are
+  turned 180 degrees and shifted +0.1 mm along the row. With that shift every via and stub column is
+  at least 0.4 mm from every other (columns per 3.9 mm: first row 0, 0.5 (short stubs), 2.3, 2.9 (long
+  stubs); second row 3.5, 0.1 (short), 1.1, 1.7 (long)), whatever net sits on whatever track.
+- **Polarity:** first-row cells take O lines on pins 4, 5 (short stubs to the O tracks) and I lines on
+  pins 1, 2. Second-row cells are *swapped*: I lines on pins 4, 5 (short stubs to the I tracks), O lines
+  on pins 1, 2, so for them the I address lights the LED. `design.swapped(X, cell)` = second half of the
+  cells of each group; `design.led_on_lines()` is what the firmware table must use.
+- Power per row on In1.Cu: VBAT track through the VBAT vias (v = -1.3), LGND track through the LGND vias
+  (v = +0.75), 0.2 mm wide; 100 nF at the row ends.
+- **LED feeds** on B.Cu along each row, under the packages: lanes at v = -0.254, 0, 0.254, 1.2, 1.45
+  (inside) and -1.75, -2.0, -2.26 (outside). Cells count from the far end; the cell furthest from the
+  exit takes the lane furthest from its Q via on each side, so no feed crosses another:
+  cells 1..3 -> -2.26, -2.0, -1.75; cells 4..8 -> 1.45, 1.2, 0.254, 0, -0.254 (the two beyond the LGND
+  via row jog down at u = 1.0).
+- **Floorplan** (about 96 x 65 mm): seven blocks stood on end side by side (strip pitch 13.6 mm, strips
+  31.2 mm tall), rows running vertically, feeds leaving at the top. Above the strips: a B.Cu fan-in band
+  (about 8 mm) that gathers the 100 feeds to 5 per panel column, then the 100 resistors, then the
+  40 x 10 mm panel, centred. Below the strips: the spine, where each strip's 12 In1 tracks meet
+  horizontal In2 tracks (one per bus net, left-edge packed: at most 24 rows at 0.42 mm = 10.1 mm), joined
+  by vias that only ever sit under a bundle. Optos stand between the bundles over the spine (six fit) and
+  beside the panel (the other five, wired to the tops of the bundles). MCU, crystal, button, FETs beside
+  the panel on the other side. Clips on the back under the opto and panel-side areas.
+- **Panel:** LEDs vertical on the 2.0 mm grid. Each cathode has its own via just left of the LED to an
+  LED_K pour on In1 under the panel. Five feeds per column arrive from below on B.Cu: two stop below the
+  panel (rows 4, 5, anode down, F.Cu tracks up between the LEDs), three run on under the panel between
+  the cathode-via columns to vias beside rows 1 to 3.
+- `design.PIXEL` (which cell drives which LED) is free: assign it so the feeds arrive in panel order
+  and never cross.
+
+### How it will be built
+
+`scripts/gen_board.py` writes `Hyperplex.kicad_pcb` from `design.py` (footprints from `Hyperplex.pretty`,
+nets from `design.netlist()`), in stages that each save the canonical board: 1 outline + placement,
+2 cell-internal routing and bundles, 3 feeds and panel, 4 spine and optos, 5 MCU and power.
+`kicad-cli pcb drc --schematic-parity` after every stage; look at layer renders.
 
 ## Open questions for the person
 
+- **Board size.** Arrangement S comes out near 96 x 65 mm, not 80 x 46. Accept that, or pay for one of
+  the shrinking options (smaller vias, 6 layers, parts on both sides), or spend more design time on the
+  triangle arrangement (maybe 97 x 50)?
 - OK to use 0402 LEDs (+$3 fee) to keep the 2.0 mm pitch, or prefer basic 0603 LEDs on a larger panel?
 - OK with 1.6 mm HASL green (cheapest) instead of the plan's 0.8 mm ENIG? Thickness goes from about 11.8
   to 12.6 mm.

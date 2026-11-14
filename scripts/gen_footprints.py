@@ -123,6 +123,23 @@ def updi_pads():
     return n, '\n'.join(o)
 
 
+def trim_dhvqfn(s):
+    """Shorten the exposed-pad land from 1.5 to 1.15 mm (and its paste from 1.21 to 0.9 mm).
+
+    That opens a 0.44 mm channel at each end, between the land and the end pads (1/14 and 7/8), wide
+    enough for one 0.127 mm track with 0.127 mm clearance.  The latch nets nS (6-9) and nR (3-13) run
+    there, under the package.  Nexperia: the exposed pad need not be soldered; if it is, the land must
+    float or be grounded.  Here it floats."""
+    old, new = 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm', 'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.15mm'
+    for a, b in (('(size 1 1.5)', '(size 1 1.15)'), ('(size 0.81 1.21)', '(size 0.81 0.9)')):
+        assert s.count(a) == 1, a
+        s = s.replace(a, b)
+    return new, s.replace(old, new)
+
+
+TRIM = {'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm': trim_dhvqfn}
+
+
 def main():
     os.makedirs(PRETTY, exist_ok=True)
     os.makedirs(SHAPES, exist_ok=True)
@@ -141,6 +158,8 @@ def main():
                 print('  no 3D model:', rel)
             return '${KIPRJMOD}/Hyperplex.3dshapes/' + fn
         s = re.sub(r'\$\{KICAD\d+_3DMODEL_DIR\}/([^"]+)', model, s)
+        if name in TRIM:
+            name, s = TRIM[name](s)
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(s)
         made.add(name)
