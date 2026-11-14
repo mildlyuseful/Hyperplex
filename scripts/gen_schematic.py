@@ -1,9 +1,8 @@
 """Generate the Hyperplex schematic from design.py.
 
 Writes, in the project root:
-  Hyperplex.kicad_sch   root sheet (MCU, power, crossplex opto network, seven group sheet symbols)
-  pixels15.kicad_sch    15 latch pixels, instantiated six times (groups 1..6)
-  pixels10.kicad_sch    10 latch pixels, instantiated once (group 7)
+  Hyperplex.kicad_sch   root sheet (MCU, power, crossplex detectors, six group sheet symbols)
+  pixels10.kicad_sch    10 latch pixels, instantiated six times (groups 1..6)
   Hyperplex.kicad_sym   every symbol used
   sym-lib-table
 
@@ -376,12 +375,12 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
         sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if sw else ''),
                 cx + 7.62, cy - 8.89, 1.27, False, VIO)
         # decoder package: gate 1 (1, 2 -> 7) = nS, gate 2 (5, 6 -> 3) = nR
-        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part='gate', unit=1, ref=(0, -5.08, 'c'))
-        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part='gate', unit=2, ref=(0, 5.08, 'c'))
+        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part='gate', unit=1, ref=(0, -6.35, 'c'))
+        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part='gate', unit=2, ref=(0, 6.35, 'c'))
         # latch package: gate 1 (1, 2 -> 7) = Q = NAND(nS, nQ), gate 2 (5, 6 -> 3) = nQ = NAND(nR, Q).
         # Gate 2 is drawn flipped so that Q enters from above; on the board 7-6 and 3-2 are neighbours.
-        Q = sh.sym('74LVC2G00', cx + 55.88, cy + 2.54, UL, part='gate', unit=1, ref=(0, -5.08, 'c'))
-        NQ = sh.sym('74LVC2G00', cx + 55.88, cy + 15.24, UL, part='gate', unit=2, ref=(0, 5.08, 'c'), mirror='x')
+        Q = sh.sym('74LVC2G00', cx + 55.88, cy + 2.54, UL, part='gate', unit=1, ref=(0, -6.35, 'c'))
+        NQ = sh.sym('74LVC2G00', cx + 55.88, cy + 15.24, UL, part='gate', unit=2, ref=(0, 6.35, 'c'), mirror='x')
         on, off = ('I', 'O') if sw else ('O', 'I')
         sh.hlabel('%s%d' % (on, a), *A[D.G1[0]])
         sh.hlabel('%s%d' % (on, b), *A[D.G1[1]])
@@ -461,9 +460,9 @@ def root_sheet():
         sh.out('X%d' % X, r[rb][0], p[1], r[rb][0] + 5.08, col=COL_X)
     sh.text('RN16, RN17: 1 kOhm x4,', 124.46, 60.96, 1.27)
     sh.text('pin resistors', 124.46, 63.5, 1.27)
-    sh.text('Spare elements', 127.0, 83.82, 1.27)
+    sh.text('Spare elements', 124.46, 83.82, 1.27)
     for i, (rn, e) in enumerate(D.PIN_RES_SPARE):
-        r = sh.sym('R_Pack04_Split', 132.08 + 10.16 * i, 91.44, rn, part='rn1k', unit=e, ref=(1.78, 0, 'l'))
+        r = sh.sym('R_Pack04_Split', 127.0 + 10.16 * i, 91.44, rn, part='rn1k', unit=e, ref=(1.78, 0, 'l'))
         for q in D.arr(e):
             sh.nc(r[q])
     for key, net, col in (('PB0', 'LED_EN', COL_CTL), ('PB1', 'nPWR_EN', COL_CTL), ('PB2', 'TOSC2', None),
@@ -525,12 +524,12 @@ def root_sheet():
     y = 229.87
     yr = y - 7.62
     sh.stub('nPWR_EN', 27.94, y, 43.18, y, col=COL_CTL)
-    rpu = sh.sym('R_Small_US', 38.1, y - 5.08, D.R_PWR_PU, part='r100k', rot=180, ref=RL, val=VL)
+    rpu = sh.sym('R_Small_US', 38.1, y - 5.08, D.R_PWR_PU, part='r100k', rot=180, ref=(-1.78, -1.27, 'l'), val=(-1.78, 1.27, 'l'))
     sh.wire((38.1, y), rpu['1'])
     rg = sh.sym('R_Small_US', 45.72, y, D.R_GATE, part='r100k', rot=90, ref=(0, 2.03, 'c'), val=(0, 4.06, 'c'))
     q1 = sh.sym('AO3401A', 63.5, y, D.Q_PWR, part='pfet', mirror='x', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
     sh.wire(rg['2'], q1['1'])
-    cg = sh.sym('C_Small', 53.34, y - 5.08, D.C_GATE, part='c100n', rot=180, ref=RR, val=VR)
+    cg = sh.sym('C_Small', 53.34, y - 5.08, D.C_GATE, part='c100n', rot=180, ref=(1.78, -1.27, 'r'), val=(1.78, 1.27, 'r'))
     sh.wire((53.34, y), cg['1'])
     sh.wire(rpu['2'], cg['2'], (q1['2'][0], yr), q1['2'])
     sh.power('VBAT', 45.72, yr)
