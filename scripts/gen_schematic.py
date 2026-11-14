@@ -112,13 +112,13 @@ def build_lib():
     info = {p[1]: (p[2], p[7]) for p in kilib.pins(st)}                 # number -> (name, type)
     pos = {}
     for i in range(8):
-        pos['PA%d' % i] = (12.7, 17.78 - 5.08 * i, 180)
+        pos['PA%d' % i] = (15.24, 17.78 - 5.08 * i, 180)
     for k, y in (('PB0', 17.78), ('PB1', 15.24), ('PB2', 10.16), ('PB3', 7.62), ('PB4', 2.54), ('PB5', 0),
                  ('PC0', -5.08), ('PC1', -7.62), ('PC2', -12.7), ('PC3', -15.24)):
-        pos[k] = (-12.7, y, 0)
-    pos['VCC'] = (0, 25.4, 270)
-    pos['GND'] = (0, -25.4, 90)
-    pos['EP'] = (2.54, -25.4, 90)
+        pos[k] = (-15.24, y, 0)
+    pos['VCC'] = (0, 27.94, 270)
+    pos['GND'] = (0, -27.94, 90)
+    pos['EP'] = (2.54, -27.94, 90)
     pins = []
     for key, num in D.MCU_PIN.items():
         name, et = info[num]
@@ -126,15 +126,15 @@ def build_lib():
         x, y, a = pos[key]
         pins.append((num, name, x, y, a, et))
     assert len(pins) == len(info) == 21
-    L['ATtiny1616-MNR'] = boxsym('ATtiny1616-MNR', 'U', -10.16, -22.86, 10.16, 22.86, pins,
+    L['ATtiny1616-MNR'] = boxsym('ATtiny1616-MNR', 'U', -12.7, -25.4, 12.7, 25.4, pins,
                                  'tinyAVR 1-series MCU, 16 KB flash, QFN-20')
     L['SKRTLAE010'] = boxsym('SKRTLAE010', 'SW', -5.08, -5.08, 5.08, 5.08, [
         ('2', 'SW', -7.62, 0, 0, 'passive'), ('1', 'COM', 7.62, 3.81, 180, 'passive'),
         ('3', 'COM', 7.62, 1.27, 180, 'passive'), ('4', 'FR', 7.62, -1.27, 180, 'passive'),
         ('5', 'FR', 7.62, -3.81, 180, 'passive')], 'Side-push tactile switch, 1 and 3 common, 4 and 5 frame')
-    L['UPDI_Pads'] = boxsym('UPDI_Pads', 'J', -5.08, -5.08, 5.08, 5.08, [
-        ('1', 'UPDI', -7.62, 0, 0, 'passive'), ('3', 'VBAT', 0, 7.62, 270, 'passive'),
-        ('2', 'GND', 0, -7.62, 90, 'passive')], 'UPDI programming holes')
+    L['UPDI_Pads'] = boxsym('UPDI_Pads', 'J', -7.62, -7.62, 7.62, 7.62, [
+        ('1', 'UPDI', -10.16, 0, 0, 'passive'), ('3', 'VBAT', 0, 10.16, 270, 'passive'),
+        ('2', 'GND', 0, -10.16, 90, 'passive')], 'UPDI programming holes')
     return L
 
 
@@ -234,6 +234,11 @@ class Sheet:
         """Wire from (x0, y0) to (x1, y1), labelled at its left end."""
         self.wire((x0, y0), (x1, y1), col=col)
         self.label(name, min(x0, x1), y0, 0, col)
+
+    def out(self, name, x0, y0, x1, col=None):
+        """Wire from (x0, y0) right to x1, labelled at its right end (text continues to the right)."""
+        self.wire((x0, y0), (x1, y0), col=col)
+        self.label(name, x1, y0, 0, col)
 
     def glabel(self, name, x, y, rot=0):
         just = 'left' if rot in (0, 90) else 'right'
@@ -385,13 +390,13 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
 
     # supply bank: power units and decoupling between two rails
     by = Y0 + rows * PY + 25.4
-    sh.box(15.24, by - 27.94, 396.24, by + 22.86, 'Gate supply and decoupling (VBAT to switched logic ground)',
+    sh.box(15.24, by - 27.94, 396.24, by + 22.86, 'Gate supply and decoupling, VBAT to switched logic ground (all gates: 74HC00BQ,115)',
            (160, 60, 60))
     xs = []
     for c, a, b in cells:
         x = 30.48 + (c - 1) * 17.78
         U = ['U%d' % D.PIXEL[(X, c)] for X in groups]
-        p = sh.sym('74HC00BQ', x, by, U, part='gate', unit=5, ref=(1.27, -10.16, 'l'), val=(5.08, 10.16, 'l'))
+        p = sh.sym('74HC00BQ', x, by, U, part='gate', unit=5, ref=(1.27, -10.16, 'l'))
         assert abs(p['14'][1] - (by - 12.7)) < 1e-6 and abs(p['7'][1] - (by + 12.7)) < 1e-6
         xs += [p['14'][0], p['7'][0], p['15'][0]]
     caps = [D.group_caps(X) for X in groups]
@@ -420,24 +425,22 @@ def root_sheet():
     # ---------------- MCU ----------------
     sh.box(20.32, 27.94, 149.86, 149.86, 'MCU, clock, button, UPDI', (0, 110, 110))
     mx, my = 83.82, 83.82
-    m = sh.sym('ATtiny1616-MNR', mx, my, D.MCU_REF, part='mcu', ref=(-1.27, -26.67, 'r'), val=(-1.27, -24.38, 'r'))
+    m = sh.sym('ATtiny1616-MNR', mx, my, D.MCU_REF, part='mcu', ref=(-3.81, -29.21, 'r'), val=(-3.81, -26.92, 'r'))
     P = {k: m[v] for k, v in D.MCU_PIN.items()}
-    sh.stub('UPDI', P['PA0'][0] + 5.08, P['PA0'][1], P['PA0'][0], P['PA0'][1])
-    sh.wire(P['PA0'], (P['PA0'][0] + 12.7, P['PA0'][1]))
+    sh.out('UPDI', P['PA0'][0], P['PA0'][1], P['PA0'][0] + 2.54)
     for X in D.PINS:
         p = P['PA%d' % X]
         r = sh.sym('R_Small_US', p[0] + 7.62, p[1], D.PIN_RES_REF[X], part='r220', rot=90,
-                   ref=(0, -1.78, 'c'), val=(0, 1.78, 'c'))
+                   ref=(-2.79, -1.78, 'c'), val=(2.79, -1.78, 'c'))
         sh.wire(p, r['1'])
-        sh.stub('X%d' % X, r['2'][0] + 2.54, p[1], r['2'][0] + 10.16, p[1], col=COL_X)
-        sh.wire(r['2'], (r['2'][0] + 2.54, p[1]), col=COL_X)
+        sh.out('X%d' % X, r['2'][0], p[1], r['2'][0] + 5.08, col=COL_X)
     for key, net, col in (('PB0', 'LED_EN', COL_CTL), ('PB1', 'PWR_EN', COL_CTL), ('PB2', 'TOSC2', None),
                           ('PB3', 'TOSC1', None), ('PC2', 'BTN', None)):
         p = P[key]
         sh.stub(net, p[0] - 10.16, p[1], p[0], p[1], col=col)
     for key in ('PB4', 'PB5', 'PC0', 'PC1', 'PC3'):
         sh.nc(P[key])
-    yv = my - 33.02
+    yv = my - 35.56
     sh.wire(P['VCC'], (mx, yv), (mx + 20.32, yv))
     sh.power('VBAT', mx, yv)
     c29 = sh.sym('C_Small', mx + 10.16, yv + 2.54, 'C29', part='c100n', ref=RR, val=VR)
@@ -450,8 +453,7 @@ def root_sheet():
     X, Y = 40.64, 127.0
     y1 = sh.sym('Crystal_Small', X, Y, 'Y1', part='xtal', ref=(0, -5.08, 'c'), val=(0, -2.79, 'c'))
     sh.stub('TOSC1', X - 15.24, Y, y1['1'][0], Y)
-    sh.wire(y1['2'], (X + 15.24, Y))
-    sh.label('TOSC2', X + 7.62, Y)
+    sh.out('TOSC2', y1['2'][0], Y, X + 7.62)
     c32 = sh.sym('C_Small', X - 5.08, Y + 5.08, 'C32', part='c10p', ref=RL, val=VL)
     c33 = sh.sym('C_Small', X + 5.08, Y + 5.08, 'C33', part='c10p', ref=RR, val=VR)
     sh.wire((X - 5.08, Y), c32['1'])
@@ -465,12 +467,12 @@ def root_sheet():
     sh.wire(sw['1'], sw['5'], (sw['5'][0], by + 7.62))
     sh.power('GND', sw['5'][0], by + 7.62)
     # UPDI pads
-    jx, jy = 127.0, 132.08
-    j = sh.sym('UPDI_Pads', jx, jy, 'J1', part='updi', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'), in_bom=False)
-    sh.stub('UPDI', jx - 17.78, jy, j['1'][0], jy)
+    jx, jy = 124.46, 129.54
+    j = sh.sym('UPDI_Pads', jx, jy, 'J1', part='updi', ref=(8.89, -1.27, 'l'), val=(8.89, 1.27, 'l'), in_bom=False)
+    sh.stub('UPDI', jx - 20.32, jy, j['1'][0], jy)
     sh.power('VBAT', *j['3'])
     sh.power('GND', *j['2'])
-    sh.text('Holes on a 2.54 mm pitch, not populated', 104.14, 147.32, 1.27)
+    sh.text('Holes on a 2.54 mm pitch, not populated', 101.6, 147.32, 1.27)
 
     # ---------------- power ----------------
     sh.box(20.32, 160.02, 149.86, 284.48, 'Power: 3 x 2 LR44, logic and LED ground switches', (170, 60, 40))
@@ -509,7 +511,7 @@ def root_sheet():
     sh.wire((88.9, yd), (88.9, yd + 2.54))
     sh.power('LGND', 88.9, yd + 2.54)
     sh.power('PWR_FLAG', 99.06, yd)
-    sh.text('Soft start: R152 x C28 = 10 ms, so the logic rail charges without dipping VBAT', 27.94, 213.36, 1.27)
+    sh.text('Soft start: R152 x C28 = 10 ms, so the logic rail charges without dipping VBAT', 27.94, 209.55, 1.27)
     # Q2: LED return switch
     y = 264.16
     q2 = sh.sym('AO3400A', 63.5, y, 'Q2', part='fet', ref=(6.35, -1.27, 'l'), val=(6.35, 1.27, 'l'))
@@ -524,7 +526,7 @@ def root_sheet():
     sh.text('LED_K: all 100 LED cathodes, PWM dimmed', 91.44, y - 6.99, 1.27)
 
     # ---------------- crossplex opto network ----------------
-    OX, OY, PXo, PYo = 187.96, 48.26, 50.8, 30.48
+    OX, OY, PXo, PYo = 187.96, 55.88, 50.8, 30.48
     sh.box(157.48, 27.94, 482.6, 284.48, 'Crossplex opto network: 42 channels, anode Xx, cathode Xy, output Lxy '
            '(U101..U111: LTV-247-G)', (0, 80, 160))
     for x in D.PINS:
@@ -539,8 +541,7 @@ def root_sheet():
             sh.stub('X%d' % y, ux - 17.78, k[1], k[0], k[1], col=COL_X)
             sh.wire(c, (ux + 10.16, c[1]), (ux + 10.16, uy - 10.16))
             sh.wire(e, (ux + 12.7, e[1]))
-            sh.wire((ux + 12.7, e[1]), (ux + 22.86, e[1]), col=COL_L)
-            sh.label(D.net_L(x, y), ux + 15.24, e[1], 0, COL_L)
+            sh.out(D.net_L(x, y), ux + 12.7, e[1], ux + 15.24, col=COL_L)
             r = sh.sym('R_Small_US', ux + 12.7, uy + 7.62, D.PULLDOWN_REF[(x, y)], part='r10k', ref=RR, val=VR)
             sh.wire((ux + 12.7, e[1]), r['1'])
             sh.wire(r['2'], (ux + 12.7, uy + 12.7))
@@ -565,8 +566,8 @@ def root_sheet():
         pins = ['O%d' % k for k in range(1, nidx + 1)] + ['I%d' % k for k in range(1, nidx + 1)]
         sy = 43.18 + (X - 1) * 45.72
         px = sorted(D.PIXEL[(X, c)] for c, _, _ in D.group_cells(X))
-        su, pp = sh.sheet(523.24, sy, 40.64, 2.54 * (len(pins) + 1),
-                          'Group %d: pixels %d to %d' % (X, px[0], px[-1]),
+        su, pp = sh.sheet(523.24, sy, 33.02, 2.54 * (len(pins) + 1),
+                          'Group %d (pixels %d to %d)' % (X, px[0], px[-1]),
                           'pixels15.kicad_sch' if nidx == 6 else 'pixels10.kicad_sch', pins, X + 1, 'group%d' % X)
         uuids[X] = su
         for k in range(1, nidx + 1):

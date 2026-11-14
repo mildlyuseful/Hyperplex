@@ -98,7 +98,8 @@ def plot():
     os.makedirs(d, exist_ok=True)
     for f in os.listdir(d):
         os.remove(os.path.join(d, f))
-    print(run('sch', 'export', 'svg', '-o', d, SCH)[1][-300:])
+    run('sch', 'export', 'svg', '-o', d, SCH)
+    print('plots:', sorted(os.listdir(d)))
 
 
 if __name__ == '__main__':

@@ -9,19 +9,18 @@ optimize for a compact board, Economic one-sided assembly and the cheapest board
 
 ## Resume here (handoff, 13 Nov 2026)
 
-The first thread ran out of quota just after `design.py` was written. To continue in a new thread:
+The schematic is generated, checked and on `main`. To continue in a new thread:
 
 1. Read this file completely, then `.backplane/intent.md` and the build plan PDF:
    `C:/Users/dylan/AppData/Roaming/Backplane/hub/attachments/t1794616244-163/5a6d2650-Crossplex_keychain_20___5_LED_panel__build_plan_.pdf`
    (the other attachment there, the "4-digit 14-segment display" plan, is **not** the one being built).
-2. Work in your own thread's worktree. Everything here is on `main`, and Backplane makes each new
-   thread's worktree from `main`, so a new thread already has it. Follow the rules in "How threads share
-   work" below.
-3. Check that the data still holds: `cd scripts && py -3.11 design.py`. Expected output:
-   `nets: 570  pins: 2282` and `gate inputs per opto output: [5, 9, 10]` (the outputs feeding group 7
-   and the dropped partner have 9 or 5 loads, all others 10).
-4. Next job: write `scripts/gen_schematic.py` (spec under "Schematic generation" below), run it, do the
-   three checks and save the canonical `Hyperplex.kicad_sch`. Then the footprint library, then the board.
+2. Work in your own thread's worktree; first `git merge --ff-only main` if the branch is behind. Follow
+   the rules in "How threads share work" below.
+3. Check that the data and schematic still hold:
+   `cd scripts && py -3.11 design.py && py -3.11 gen_schematic.py && py -3.11 check_schematic.py`.
+   Expected: `nets: 570  pins: 2282`, then `netlist: 583 nets, 408 components, MATCHES design.py`
+   (583 = 570 + 13 deliberately open pins) and an ERC line with no errors.
+4. Next job: see the first "todo" row of the Status table.
 5. Load the KiStack skills before each stage: `kistack:schematic` for the schematic, `kistack:footprint`
    for `Hyperplex.pretty`, `kistack:layout-placement` / `kistack:layout` for the board, `kistack:pcb` and
    `kistack:export` for DRC and outputs.
@@ -34,11 +33,15 @@ What exists on disk:
 | `scripts/sexpr.py` | Minimal KiCad s-expression parser/writer (`parse`, `dump`, `find`, `findall`, `Sym` for bare tokens). |
 | `scripts/kilib.py` | Loads symbols from the stock KiCad 9 libraries (`get_symbol(lib, name, newname)` flattens `extends`). `py -3.11 kilib.py Lib:Name ...` prints a symbol's pins. |
 | `scripts/design.py` | The whole netlist as data: `PARTNERS`, `group_cells`, `PIXEL`, `CHANNELS`, `OPTO`, `OPTO_PINS`, `MCU_PIN`, `group_caps`, `PARTS` (value, footprint `Hyperplex:<name>`, MPN, manufacturer, order code, description), `netlist()` → {net: [(ref, pin)]}, `unconnected_pins()`, `check()`. Runs and passes. |
+| `scripts/gen_schematic.py` | Draws the schematic from `design.py`: writes `Hyperplex.kicad_sch` (root, A2), `pixels15.kicad_sch` (six instances), `pixels10.kicad_sch`, `Hyperplex.kicad_sym`, `sym-lib-table`. A small `Sheet` class places symbols, splits wires at nodes and adds junctions itself. Deterministic UUIDs. |
+| `scripts/check_schematic.py` | Exports the netlist with kicad-cli and compares every pin set with `design.netlist()`, runs ERC; `--plot` writes SVGs to `.build/plot`. |
+| `scripts/crop.py` | `.build/venv/Scripts/python scripts/crop.py <svg> <png> x0 y0 x1 y1 zoom A2\|A3`: renders part of a plotted sheet (mm) to PNG to look at. |
 | `.backplane/intent.md` | Goal, parts and notes for the project card. Committed. |
 | `.build/` | Scratch, ignored by git and local to each worktree: rebuild it when needed. Venv: `py -3.11 -m venv .build/venv && .build/venv/Scripts/python -m pip install pymupdf`. Datasheets: `curl -sL -o .build/ds/<code>.pdf https://pcbparts.dev/mcp/datasheet/<code>` for C110293, C2902345, C295467, C3010981, C48615, C25503345. |
 
-The canonical `Hyperplex.kicad_sch` and `Hyperplex.kicad_pcb` are still the blank files from the first
-commit. No footprint library, symbol library or firmware exists yet.
+The canonical `Hyperplex.kicad_sch` is the generated schematic (never edit it by hand: change
+`design.py` or `gen_schematic.py` and regenerate). `Hyperplex.kicad_pcb` is still the blank board from the
+first commit. No footprint library or firmware exists yet.
 
 ## How threads share work
 
@@ -59,7 +62,7 @@ commits. So:
 
 ## Status
 
-Last updated: 13 Nov 2026, handoff after `design.py`; work merged to `main`.
+Last updated: 13 Nov 2026, schematic generated and verified; work merged to `main`.
 
 | Step | State |
 |---|---|
@@ -67,9 +70,9 @@ Last updated: 13 Nov 2026, handoff after `design.py`; work merged to `main`.
 | `.backplane/intent.md` | done |
 | `scripts/sexpr.py`, `scripts/kilib.py` (s-expression + library helpers) | done |
 | `scripts/design.py` (netlist as data: mapping, parts, nets) | done, runs and passes its checks |
-| `scripts/gen_schematic.py` (writes root + group sheets + project symbol library) | **next** |
-| Verify schematic: netlist export vs `design.py`, ERC, look at plots | todo |
-| Project footprint library `Hyperplex.pretty` (switch, battery clip, trimmed QFN) | todo |
+| `scripts/gen_schematic.py` (writes root + group sheets + project symbol library) | done |
+| Verify schematic: netlist export vs `design.py`, ERC, look at plots | done: netlist matches pin for pin, ERC has no errors (only "footprint library missing" warnings until `Hyperplex.pretty` exists), every block looked at |
+| Project footprint library `Hyperplex.pretty` (switch, battery clip, trimmed QFN) | **next** |
 | Board: outline, placement, routing (scripted, regular structure) | todo |
 | DRC against the fab's limits, fab file `Hyperplex.fab.json` | todo |
 | Firmware (playlist, clock, crossplex driver, pixel table) | todo, not started |
