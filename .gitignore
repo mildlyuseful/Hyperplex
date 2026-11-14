@@ -18,3 +18,7 @@ _autosave-*
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Scratch: venv, datasheets, renders, Python caches
+.build/
+__pycache__/
