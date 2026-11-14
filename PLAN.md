@@ -18,8 +18,9 @@ The schematic is generated, checked and on `main`. To continue in a new thread:
    the rules in "How threads share work" below.
 3. Check that the data and schematic still hold:
    `cd scripts && py -3.11 design.py && py -3.11 gen_schematic.py && py -3.11 check_schematic.py`.
-   Expected: `nets: 570  pins: 2282`, then `netlist: 583 nets, 408 components, MATCHES design.py`
-   (583 = 570 + 13 deliberately open pins) and an ERC line with no errors.
+   Expected: `nets: 570  pins: 2280`, then `netlist: 583 nets, 408 components, MATCHES design.py`
+   (583 = 570 + 13 deliberately open pins) and `ERC: clean`. `py -3.11 gen_footprints.py` rebuilds
+   `Hyperplex.pretty` if it is ever missing.
 4. Next job: see the first "todo" row of the Status table.
 5. Load the KiStack skills before each stage: `kistack:schematic` for the schematic, `kistack:footprint`
    for `Hyperplex.pretty`, `kistack:layout-placement` / `kistack:layout` for the board, `kistack:pcb` and
@@ -34,6 +35,7 @@ What exists on disk:
 | `scripts/kilib.py` | Loads symbols from the stock KiCad 9 libraries (`get_symbol(lib, name, newname)` flattens `extends`). `py -3.11 kilib.py Lib:Name ...` prints a symbol's pins. |
 | `scripts/design.py` | The whole netlist as data: `PARTNERS`, `group_cells`, `PIXEL`, `CHANNELS`, `OPTO`, `OPTO_PINS`, `MCU_PIN`, `group_caps`, `PARTS` (value, footprint `Hyperplex:<name>`, MPN, manufacturer, order code, description), `netlist()` → {net: [(ref, pin)]}, `unconnected_pins()`, `check()`. Runs and passes. |
 | `scripts/gen_schematic.py` | Draws the schematic from `design.py`: writes `Hyperplex.kicad_sch` (root, A2), `pixels15.kicad_sch` (six instances), `pixels10.kicad_sch`, `Hyperplex.kicad_sym`, `sym-lib-table`. A small `Sheet` class places symbols, splits wires at nodes and adds junctions itself. Deterministic UUIDs. |
+| `scripts/gen_footprints.py` | Builds `Hyperplex.pretty`, `Hyperplex.3dshapes` and `fp-lib-table`: copies the stock footprints (and the 3D models that exist) and draws `BatteryClip_MY-LR44-02` and `UPDI_Pads_1x03_P2.54mm`. Asserts the library has exactly the footprints `design.PARTS` names. |
 | `scripts/check_schematic.py` | Exports the netlist with kicad-cli and compares every pin set with `design.netlist()`, runs ERC; `--plot` writes SVGs to `.build/plot`. |
 | `scripts/crop.py` | `.build/venv/Scripts/python scripts/crop.py <svg> <png> x0 y0 x1 y1 zoom A2\|A3`: renders part of a plotted sheet (mm) to PNG to look at. |
 | `.backplane/intent.md` | Goal, parts and notes for the project card. Committed. |
@@ -41,7 +43,7 @@ What exists on disk:
 
 The canonical `Hyperplex.kicad_sch` is the generated schematic (never edit it by hand: change
 `design.py` or `gen_schematic.py` and regenerate). `Hyperplex.kicad_pcb` is still the blank board from the
-first commit. No footprint library or firmware exists yet.
+first commit. No firmware exists yet.
 
 ## How threads share work
 
@@ -62,7 +64,7 @@ commits. So:
 
 ## Status
 
-Last updated: 13 Nov 2026, schematic generated and verified; work merged to `main`.
+Last updated: 13 Nov 2026, schematic and footprint library done and verified; work merged to `main`.
 
 | Step | State |
 |---|---|
@@ -72,8 +74,8 @@ Last updated: 13 Nov 2026, schematic generated and verified; work merged to `mai
 | `scripts/design.py` (netlist as data: mapping, parts, nets) | done, runs and passes its checks |
 | `scripts/gen_schematic.py` (writes root + group sheets + project symbol library) | done |
 | Verify schematic: netlist export vs `design.py`, ERC, look at plots | done: netlist matches pin for pin, ERC has no errors (only "footprint library missing" warnings until `Hyperplex.pretty` exists), every block looked at |
-| Project footprint library `Hyperplex.pretty` (switch, battery clip, trimmed QFN) | **next** |
-| Board: outline, placement, routing (scripted, regular structure) | todo |
+| Project footprint library `Hyperplex.pretty` | done: `scripts/gen_footprints.py`; 10 stock footprints copied, clip and UPDI pads drawn from datasheets and looked at |
+| Board: outline, placement, routing (scripted, regular structure) | **next** |
 | DRC against the fab's limits, fab file `Hyperplex.fab.json` | todo |
 | Firmware (playlist, clock, crossplex driver, pixel table) | todo, not started |
 | Mechanical (window, grid mask, back shell in `mech/`) | todo, not started |
@@ -119,8 +121,19 @@ Last updated: 13 Nov 2026, schematic generated and verified; work merged to `mai
    centre: top, bottom and one side), the fourth side is open and the cell slides in from there. The cell's
    negative face presses on a bare 6 × 6 mm board pad. Clip body 12.5 mm, 5.4 mm high. Each clip needs its
    open side facing a board edge. Datasheet render: `.build/ds/C2902345_p1.png`.
-8. **Switch SKRTLAE010:** terminals 1 and 3 are common, 2 is the other contact; two frame pads; two
-   0.9 mm unplated guide-boss holes; no copper allowed in the 2 × 1.2 mm area under the body.
+8. **Switch SKRTLAE010:** the stock KiCad footprint `SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010` is
+   used as is. Its pads: `1` (both outer terminals, common), `2` (centre terminal, the contact), `MP`
+   (both frame tabs); two 0.9 mm unplated guide-boss holes on the footprint's X axis; no copper allowed in
+   the 2 x 1.2 mm area under the body (x +-1.0, y +0.3..+1.5 in footprint coordinates). The plunger points
+   to footprint +Y and its tip is 2.05 mm from the hole line; the frame pads end at +1.5. So the board
+   edge belongs at about +1.8 from the hole line (copper 0.3 mm from the edge), leaving the plunger
+   0.25 mm proud; an enclosure button has to press it.
+10. **Battery clip land pattern** (drawn in `gen_footprints.py`): origin at the cell centre, legs at -Y, +Y
+   and -X (pads 2.6 x 1.4 mm centred 6.55 mm out, enlarged from the datasheet's 2.2 x 0.8 at 6.45 for hand
+   soldering), open side +X, 6 mm round centre pad for the cell's negative face. Before the footprint is
+   flipped to the back.
+11. **3D models:** the installed KiCad library has no STEP for the DHVQFN-14, the VQFN-20 or the switch, so
+   those three show without bodies in 3D until models are added to `Hyperplex.3dshapes`.
 9. **Latch crossing.** With the 74HC00 pinout the two cross-coupling nets (Q and Q̅) always cross on the
    top layer, so each pixel needs one net to change layer (two vias) or to pass under the package.
 

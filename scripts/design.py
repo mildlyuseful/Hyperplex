@@ -114,7 +114,7 @@ PARTS = {
                'tinyAVR 1-series MCU, 16 KB flash, QFN-20'),
     'xtal':   ('32.768kHz', FP + 'Crystal_SMD_3215-2Pin_3.2x1.5mm', 'Q13FC13500002', 'Seiko Epson', 'C48615',
                '32.768 kHz crystal, 7 pF, 20 ppm, FC-135'),
-    'sw':     ('SKRTLAE010', FP + 'SW_SKRTLAE010', 'SKRTLAE010', 'ALPSALPINE', 'C110293',
+    'sw':     ('SKRTLAE010', FP + 'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', 'SKRTLAE010', 'ALPSALPINE', 'C110293',
                'Side-push tactile switch'),
     'led':    ('Red', FP + 'LED_0402_1005Metric', 'XL-1005SURC', 'XINGLIGHT', 'C25503345',
                'Red LED 0402'),
@@ -170,7 +170,7 @@ def netlist():
     add('TOSC1', 'C32', 1); add('GND', 'C32', 2)
     add('TOSC2', 'C33', 1); add('GND', 'C33', 2)
     add('BTN', 'SW1', 2)
-    for p in (1, 3, 4, 5):
+    for p in (1, 'MP'):                      # 1 = both outer terminals, MP = both frame tabs
         add('GND', 'SW1', p)
     add('UPDI', 'J1', 1); add('GND', 'J1', 2); add('VBAT', 'J1', 3)
     # cells: three strings of two

@@ -1,0 +1,160 @@
+"""Build the project footprint library Hyperplex.pretty (and Hyperplex.3dshapes, fp-lib-table).
+
+Stock footprints are copied unchanged from the KiCad 9 libraries (with their 3D models, so the project
+is self-contained).  Two footprints are drawn here from the datasheets:
+
+  BatteryClip_MY-LR44-02   MYOUNG MY-LR44-02 clip (drawing MY-CP-0245, "PCB Layout Diagram")
+  UPDI_Pads_1x03_P2.54mm   three plated holes for programming
+
+Run:  py -3.11 gen_footprints.py
+"""
+import os
+import re
+import shutil
+
+import design as D
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+SHARE = r'C:/Program Files/KiCad/9.0/share/kicad'
+PRETTY = os.path.join(ROOT, 'Hyperplex.pretty')
+SHAPES = os.path.join(ROOT, 'Hyperplex.3dshapes')
+
+STOCK = {
+    'DHVQFN-14-1EP_2.5x3mm_P0.5mm_EP1x1.5mm': 'Package_DFN_QFN',
+    'VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm': 'Package_DFN_QFN',
+    'SOP-16_4.4x10.4mm_P1.27mm': 'Package_SO',
+    'Crystal_SMD_3215-2Pin_3.2x1.5mm': 'Crystal',
+    'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010': 'Button_Switch_SMD',
+    'LED_0402_1005Metric': 'LED_SMD',
+    'R_0402_1005Metric': 'Resistor_SMD',
+    'C_0402_1005Metric': 'Capacitor_SMD',
+    'C_0603_1608Metric': 'Capacitor_SMD',
+    'SOT-23': 'Package_TO_SOT_SMD',
+}
+
+FONT = '(effects (font (size 1 1) (thickness 0.15)))'
+
+
+def header(name, descr, tags, attr, ref_y, val_y):
+    return ['(footprint "%s"' % name, '\t(version 20241229)', '\t(generator "hyperplex_gen_footprints")',
+            '\t(layer "F.Cu")', '\t(descr "%s")' % descr, '\t(tags "%s")' % tags,
+            '\t(property "Reference" "REF**" (at 0 %s 0) (layer "F.SilkS") %s)' % (ref_y, FONT),
+            '\t(property "Value" "%s" (at 0 %s 0) (layer "F.Fab") %s)' % (name, val_y, FONT),
+            '\t(property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) %s)' % FONT,
+            '\t(property "Description" "" (at 0 0 0) (layer "F.Fab") (hide yes) %s)' % FONT,
+            '\t(attr %s)' % attr]
+
+
+def line(x0, y0, x1, y1, layer, w):
+    return '\t(fp_line (start %g %g) (end %g %g) (stroke (width %g) (type solid)) (layer "%s"))' % (x0, y0, x1, y1, w, layer)
+
+
+def circle(r, layer, w, cx=0, cy=0):
+    return '\t(fp_circle (center %g %g) (end %g %g) (stroke (width %g) (type solid)) (fill no) (layer "%s"))' % (
+        cx, cy, cx + r, cy, w, layer)
+
+
+def rect(x0, y0, x1, y1, layer, w):
+    return '\t(fp_rect (start %g %g) (end %g %g) (stroke (width %g) (type solid)) (fill no) (layer "%s"))' % (
+        x0, y0, x1, y1, w, layer)
+
+
+def text(s, x, y, layer, size=1.0, rot=0):
+    return '\t(fp_text user "%s" (at %g %g %g) (layer "%s") (effects (font (size %g %g) (thickness %g))))' % (
+        s, x, y, rot, layer, size, size, size * 0.15)
+
+
+def battery_clip():
+    """MY-LR44-02.  Origin: cell centre.  The clip (cell +) stands on three legs: -Y, +Y and -X, at
+    6.45 mm from the centre (datasheet lands 2.2 x 0.8 mm).  The +X side is open: the cell slides in
+    from there.  The cell's negative face rests on the round centre pad.
+
+    Lands are enlarged to 2.6 x 1.4 mm (centred 6.55 mm out) for hand soldering: the feet reach from
+    6.0 to 7.0 mm.  The centre pad is 6 mm across, well inside the cell's negative cap, so the rim of
+    the positive can never touches it."""
+    n = 'BatteryClip_MY-LR44-02'
+    o = header(n, 'MYOUNG MY-LR44-02 LR44/SR44/AG13 cell clip, SMD, cell inserted from +X side, hand soldered',
+               'battery clip LR44 SR44 AG13 A76', 'smd exclude_from_pos_files', -8.6, 8.6)
+    L = 6.55
+    for x, y, w, h in ((0, -L, 2.6, 1.4), (0, L, 2.6, 1.4), (-L, 0, 1.4, 2.6)):
+        o.append('\t(pad "1" smd roundrect (at %g %g) (size %g %g) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.15))'
+                 % (x, y, w, h))
+    o.append('\t(pad "2" smd circle (at 0 0) (size 6 6) (layers "F.Cu" "F.Mask"))')
+    # silkscreen: cell outline (11.6 mm), broken at the legs, polarity
+    import math
+    r = 5.95
+    for a0, a1 in ((20, 70), (110, 160), (200, 250), (290, 340)):
+        pts = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 5)]
+        for p, q in zip(pts, pts[1:]):
+            o.append(line(round(p[0], 3), round(p[1], 3), round(q[0], 3), round(q[1], 3), 'F.SilkS', 0.12))
+    o.append(text('+ UP', 0, -4.1, 'F.SilkS', 0.8))
+    o.append(text('LR44', 0, 4.1, 'F.SilkS', 0.8))
+    # fabrication layer: clip ring, legs, insertion arrow
+    o.append(circle(5.5, 'F.Fab', 0.1))
+    for x0, y0, x1, y1 in ((-0.95, -7.0, 0.95, -5.5), (-0.95, 5.5, 0.95, 7.0), (-7.0, -1.5, -5.5, 1.5)):
+        o.append(rect(x0, y0, x1, y1, 'F.Fab', 0.1))
+    o.append(line(9.5, 0, 6.5, 0, 'Cmts.User', 0.1))
+    o.append(line(6.5, 0, 7.3, -0.6, 'Cmts.User', 0.1))
+    o.append(line(6.5, 0, 7.3, 0.6, 'Cmts.User', 0.1))
+    o.append(text('cell slides in', 12.5, 0, 'Cmts.User', 0.6, 90))
+    o.append(text('${REFERENCE}', 0, 0, 'F.Fab', 1.0))
+    o.append(rect(-7.5, -7.5, 6.8, 7.5, 'F.CrtYd', 0.05))
+    o.append('\t(embedded_fonts no)\n)\n')
+    return n, '\n'.join(o)
+
+
+def updi_pads():
+    """Three plated holes, 2.54 mm pitch, 1.0 mm drill in 1.7 mm pads: a pin header, pogo pins or
+    soldered wires.  Pad 1 UPDI (square), 2 GND, 3 VBAT."""
+    n = 'UPDI_Pads_1x03_P2.54mm'
+    o = header(n, 'UPDI programming holes, 1x03 2.54 mm pitch: 1 UPDI, 2 GND, 3 VBAT. Not populated',
+               'UPDI programming header pogo', 'through_hole exclude_from_pos_files exclude_from_bom', -2.4, 3.6)
+    for num, x, shape in (('1', -2.54, 'rect'), ('2', 0, 'circle'), ('3', 2.54, 'circle')):
+        o.append('\t(pad "%s" thru_hole %s (at %g 0) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask"))'
+                 % (num, shape, x))
+    for s, x in (('U', -2.54), ('G', 0), ('+', 2.54)):
+        o.append(text(s, x, 1.9, 'F.SilkS', 0.8))
+        o.append(text(s, x, 1.9, 'B.SilkS', 0.8).replace('(thickness 0.12))', '(thickness 0.12)) (justify mirror)'))
+    o.append(rect(-3.81, -1.27, 3.81, 1.27, 'F.Fab', 0.1))
+    o.append(rect(-3.9, -1.4, 3.9, 2.6, 'F.CrtYd', 0.05))
+    o.append(rect(-3.9, -1.4, 3.9, 2.6, 'B.CrtYd', 0.05))
+    o.append(text('${REFERENCE}', 0, 0, 'F.Fab', 0.8))
+    o.append('\t(embedded_fonts no)\n)\n')
+    return n, '\n'.join(o)
+
+
+def main():
+    os.makedirs(PRETTY, exist_ok=True)
+    os.makedirs(SHAPES, exist_ok=True)
+    made = set()
+    for name, lib in STOCK.items():
+        src = os.path.join(SHARE, 'footprints', lib + '.pretty', name + '.kicad_mod')
+        s = open(src, encoding='utf8').read()
+
+        def model(m):
+            rel = m.group(1)                      # <lib>.3dshapes/<file>
+            fn = os.path.basename(rel)
+            p = os.path.join(SHARE, '3dmodels', rel)
+            if os.path.isfile(p):
+                shutil.copyfile(p, os.path.join(SHAPES, fn))
+            else:
+                print('  no 3D model:', rel)
+            return '${KIPRJMOD}/Hyperplex.3dshapes/' + fn
+        s = re.sub(r'\$\{KICAD\d+_3DMODEL_DIR\}/([^"]+)', model, s)
+        with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
+            f.write(s)
+        made.add(name)
+    for name, s in (battery_clip(), updi_pads()):
+        with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
+            f.write(s)
+        made.add(name)
+    with open(os.path.join(ROOT, 'fp-lib-table'), 'w', encoding='utf8', newline='\n') as f:
+        f.write('(fp_lib_table\n\t(version 7)\n\t(lib (name "Hyperplex")(type "KiCad")'
+                '(uri "${KIPRJMOD}/Hyperplex.pretty")(options "")(descr "Hyperplex project footprints"))\n)\n')
+    need = {v[1].split(':')[1] for v in D.PARTS.values()}
+    assert need == made, (need - made, made - need)
+    print('Hyperplex.pretty:', len(made), 'footprints;', len(os.listdir(SHAPES)), '3D models')
+
+
+if __name__ == '__main__':
+    main()

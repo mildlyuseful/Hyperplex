@@ -2997,7 +2997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Side-push tactile switch, 1 and 3 common, 4 and 5 frame"
+		(property "Description" "Side-push tactile switch: 2 = contact, 1 = common (both outer terminals), MP = frame tabs"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3039,7 +3039,7 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 3.81 180)
+				(at 7.62 1.27 180)
 				(length 2.54)
 				(name "COM"
 					(effects
@@ -3057,52 +3057,16 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 1.27 180)
-				(length 2.54)
-				(name "COM"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
 				(at 7.62 -1.27 180)
 				(length 2.54)
-				(name "FR"
+				(name "FRAME"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -3.81 180)
-				(length 2.54)
-				(name "FR"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
+				(number "MP"
 					(effects
 						(font
 							(size 1.27 1.27)

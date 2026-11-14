@@ -129,9 +129,9 @@ def build_lib():
     L['ATtiny1616-MNR'] = boxsym('ATtiny1616-MNR', 'U', -12.7, -25.4, 12.7, 25.4, pins,
                                  'tinyAVR 1-series MCU, 16 KB flash, QFN-20')
     L['SKRTLAE010'] = boxsym('SKRTLAE010', 'SW', -5.08, -5.08, 5.08, 5.08, [
-        ('2', 'SW', -7.62, 0, 0, 'passive'), ('1', 'COM', 7.62, 3.81, 180, 'passive'),
-        ('3', 'COM', 7.62, 1.27, 180, 'passive'), ('4', 'FR', 7.62, -1.27, 180, 'passive'),
-        ('5', 'FR', 7.62, -3.81, 180, 'passive')], 'Side-push tactile switch, 1 and 3 common, 4 and 5 frame')
+        ('2', 'SW', -7.62, 0, 0, 'passive'), ('1', 'COM', 7.62, 1.27, 180, 'passive'),
+        ('MP', 'FRAME', 7.62, -1.27, 180, 'passive')],
+        'Side-push tactile switch: 2 = contact, 1 = common (both outer terminals), MP = frame tabs')
     L['UPDI_Pads'] = boxsym('UPDI_Pads', 'J', -7.62, -7.62, 7.62, 7.62, [
         ('1', 'UPDI', -10.16, 0, 0, 'passive'), ('3', 'VBAT', 0, 10.16, 270, 'passive'),
         ('2', 'GND', 0, -10.16, 90, 'passive')], 'UPDI programming holes')
@@ -464,8 +464,8 @@ def root_sheet():
     bx, by = 86.36, 132.08
     sw = sh.sym('SKRTLAE010', bx, by, 'SW1', part='sw', ref=(-5.08, -8.89, 'l'), val=(-5.08, -6.6, 'l'))
     sh.stub('BTN', bx - 17.78, by, sw['2'][0], by)
-    sh.wire(sw['1'], sw['5'], (sw['5'][0], by + 7.62))
-    sh.power('GND', sw['5'][0], by + 7.62)
+    sh.wire(sw['1'], sw['MP'], (sw['MP'][0], by + 7.62))
+    sh.power('GND', sw['MP'][0], by + 7.62)
     # UPDI pads
     jx, jy = 124.46, 129.54
     j = sh.sym('UPDI_Pads', jx, jy, 'J1', part='updi', ref=(8.89, -1.27, 'l'), val=(8.89, 1.27, 'l'), in_bom=False)
