@@ -7,6 +7,30 @@ Source of the design: the build plan PDF "Crossplex keychain: 20 × 5 LED panel 
 The person's brief on top of it: primarily a timepiece, with a way to program the MCU for other behaviours;
 optimize for a compact board, Economic one-sided assembly and the cheapest board options.
 
+## CHANGE IN PROGRESS (14 Nov 2026): 60-pixel redesign, branch `n6-detectors`
+
+The person changed the design; everything below this box still describes the old 100-pixel / opto
+design until the box is removed. Requested changes:
+
+1. Display: four 3 x 5 digits of 0603 LEDs (60 pixels, no colon). n = 6: exactly 60 latches on PA1..PA6.
+2. Optos replaced by 30 two-transistor detectors (NPN base-emitter junction in each string, PNP level
+   shift to an active-high L line, no series diode). Pin resistors recalculated. VLOGIC switched on
+   the high side by a P-FET (the logic ground is now plain GND).
+3. Two 74LVC2G00HD4-7 (C842639, X2-DFN2010-8, 2 x 1 mm) per pixel instead of one 74HC00BQ.
+4. LED resistors: 1 kOhm x4 arrays 4D02WGJ0102TCE (C25726).
+
+Decisions already made for it (details go into the sections below when the work is done):
+- Detector = one MMDT3946-7-F (C151354, SOT-363: NPN pins E 1, B 2, C 6; PNP pins E 4, B 5, C 3) plus
+  one 10 kOhm x4 array 4D02WGJ0103TCE (C25725, fee-free): two elements in parallel (5 k) from the NPN
+  collector to the PNP base, one from the PNP base to VLOGIC, one as the L line's pull-down.
+- Pin resistors: 1 kOhm, taken from two more of the 1 k arrays (no separate part).
+- Latch package: 1Y(7)-2B(6) and 2Y(3)-1B(2) are neighbouring pads, so the cross-coupling is two
+  pad-to-pad bridges; the other package does the two decodes.
+- VLOGIC switch: AO3401A (C15127, basic), gate driven active-low with the same soft start.
+
+Order of work: `design.py` -> `gen_footprints.py` -> `gen_schematic.py` + check -> this file (doc,
+parts, cost, board size). Each step is committed on `n6-detectors` and `main` is fast-forwarded.
+
 ## Resume here (handoff, 13 Nov 2026)
 
 The schematic is generated, checked and on `main`. To continue in a new thread:
