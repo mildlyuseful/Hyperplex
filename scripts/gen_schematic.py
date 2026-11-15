@@ -580,13 +580,13 @@ def root_sheet():
             sh.stub('X%d' % y, ux - 17.78, uy + 7.62, ne[0], uy + 7.62, col=COL_X)
             # collector -> two array elements in parallel -> PNP base
             e1, e2 = D.DET_RC
-            r1 = sh.sym('R_Pack04_Split', ux + 12.7, yb, rn, part='rn10k', rot=270, unit=e1, ref=(0, -2.03, 'c'))
-            r2 = sh.sym('R_Pack04_Split', ux + 12.7, yb - 5.08, rn, part='rn10k', rot=270, unit=e2, ref=(0, -2.03, 'c'))
+            r1 = sh.sym('R_Pack04_Split', ux + 12.7, yb, rn, part='rn10k', rot=90, unit=e1, ref=(0, -2.03, 'c'))
+            r2 = sh.sym('R_Pack04_Split', ux + 12.7, yb - 5.08, rn, part='rn10k', rot=90, unit=e2, ref=(0, -2.03, 'c'))
             (a1, b1), (a2, b2) = D.arr(e1), D.arr(e2)
-            sh.wire(nc_, (nc_[0], yb), r1[a1])
-            sh.wire((ux + 5.08, yb), (ux + 5.08, yb - 5.08), r2[a2])
-            sh.wire(r1[b1], pb)
-            sh.wire(r2[b2], (ux + 20.32, yb - 5.08), (ux + 20.32, yb))
+            sh.wire(nc_, (nc_[0], yb), r1[b1])
+            sh.wire((ux + 5.08, yb), (ux + 5.08, yb - 5.08), r2[b2])
+            sh.wire(r1[a1], pb)
+            sh.wire(r2[a2], (ux + 20.32, yb - 5.08), (ux + 20.32, yb))
             # base -> VLOGIC
             a3, b3 = D.arr(D.DET_RBE)
             r3 = sh.sym('R_Pack04_Split', ux + 22.86, yb - 7.62, rn, part='rn10k', unit=D.DET_RBE, ref=(1.78, 0, 'l'))
@@ -597,9 +597,9 @@ def root_sheet():
             sh.wire(pc, (pc[0], uy))
             sh.out(D.net_L(x, y), pc[0], uy, pc[0] + 5.08, col=COL_L)
             a4, b4 = D.arr(D.DET_RPD)
-            r4 = sh.sym('R_Pack04_Split', pc[0], uy + 5.08, rn, part='rn10k', rot=180, unit=D.DET_RPD, ref=(1.78, 0, 'l'))
-            sh.wire((pc[0], uy), r4[a4])
-            sh.wire(r4[b4], (pc[0], yg))
+            r4 = sh.sym('R_Pack04_Split', pc[0], uy + 5.08, rn, part='rn10k', unit=D.DET_RPD, ref=(1.78, 0, 'l'))
+            sh.wire((pc[0], uy), r4[b4])
+            sh.wire(r4[a4], (pc[0], yg))
         x_last = OX + (len(partners) - 1) * PXo
         sh.wire((165.1, yv), (x_last + 33.02, yv))
         sh.power('VLOGIC', 165.1, yv)

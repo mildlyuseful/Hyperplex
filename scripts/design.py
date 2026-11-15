@@ -43,15 +43,39 @@ DIGITS, DIGIT_COLS, ROWS = 4, 3, 5
 COLS = DIGITS * DIGIT_COLS
 N_PIXELS = COLS * ROWS
 
-# Pixel driven by each cell: PIXEL[(X, cell)] = pixel number.  Free to permute for routing; the
-# default gives group 1 pixels 1-10, group 2 pixels 11-20 and so on.
+# Board slots.  The latch field is FIELD_ROWS x FIELD_COLS cells.  Group X fills a block of two
+# rows by five columns: groups 1, 2, 3 side by side in rows 0-1, groups 4, 5, 6 in rows 2-3.
+FIELD_ROWS, FIELD_COLS = 4, 15
+
+
+def cell_slot(X, cell):
+    """(row, column) of the latch field slot of a cell."""
+    k = cell - 1
+    return 2 * ((X - 1) // 3) + k // 5, 5 * ((X - 1) % 3) + k % 5
+
+
+# LED resistor arrays stand in a row under the panel, array i (RN<i+1>) above field column i, and
+# its four elements serve the four cells of that column (element = row + 1).  The LED feeds leave
+# the arrays in left-to-right order without crossing: feed j = 4 * column + row goes to LED column
+# j // 5, and within an LED column the feeds are ordered bottom LED first.
+def slot_led(row, col):
+    """(LED row 0..4 from the top, LED column 0..11) fed by the cell in a slot."""
+    j = 4 * col + row
+    return 4 - j % 5, j // 5
+
+
+# Pixel driven by each cell: PIXEL[(X, cell)] = pixel number, following the board slots above.
 PIXEL = {}
-_n = 0
+LED_RES = {}             # pixel -> (array reference, element 1..4)
 for _X in PINS:
     for _c, _a, _b in group_cells(_X):
-        _n += 1
-        PIXEL[(_X, _c)] = _n
-assert _n == N_PIXELS == 60
+        _row, _col = cell_slot(_X, _c)
+        _lr, _lc = slot_led(_row, _col)
+        _p = _lr * COLS + _lc + 1
+        assert _p not in LED_RES
+        PIXEL[(_X, _c)] = _p
+        LED_RES[_p] = ('RN%d' % (_col + 1), _row + 1)
+assert len(LED_RES) == N_PIXELS == 60
 
 
 def pixel_rc(p):
@@ -97,8 +121,7 @@ def arr(e):
     return str(e), str(9 - e)
 
 
-# LED series resistors: RN1..RN15, four pixels each, by pixel number.  Free to permute.
-LED_RES = {p: ('RN%d' % ((p - 1) // 4 + 1), (p - 1) % 4 + 1) for p in range(1, N_PIXELS + 1)}
+# LED series resistors: RN1..RN15, four pixels each: LED_RES above.
 # Crossplex pin resistors: the same 1 k array.  RN16 serves X1..X4, RN17 X5 and X6.
 PIN_RES = {X: ('RN%d' % (16 + (X - 1) // 4), (X - 1) % 4 + 1) for X in PINS}
 PIN_RES_SPARE = [('RN17', 3), ('RN17', 4)]
@@ -112,7 +135,8 @@ DET_RN = {ch: 'RN%d' % (18 + i) for i, ch in enumerate(CHANNELS)}  # RN18..RN47
 NPN = {'E': '1', 'B': '2', 'C': '6'}
 PNP = {'E': '4', 'B': '5', 'C': '3'}
 # Array elements of a detector: 1 and 2 in parallel (5 k) NPN collector -> PNP base,
-# 3 PNP base -> VLOGIC, 4 output pull-down.
+# 3 PNP base -> VLOGIC, 4 output pull-down.  Pads 1, 2, 3 (one side of the array) are all the PNP
+# base, pads 8, 7 the NPN collector, pad 6 VLOGIC, pad 4 GND and pad 5 the output.
 DET_RC, DET_RBE, DET_RPD = (1, 2), 3, 4
 
 # ---- reference designators ---------------------------------------------------------------
@@ -246,12 +270,12 @@ def netlist():
         add('X%d' % y, q, NPN['E'])
         add(q + '.C', q, NPN['C'])
         for e in DET_RC:
-            res(q + '.C', q + '.B', rn, e)
+            res(q + '.B', q + '.C', rn, e)
         add(q + '.B', q, PNP['B'])
         res(q + '.B', 'VLOGIC', rn, DET_RBE)
         add('VLOGIC', q, PNP['E'])
         add(net_L(x, y), q, PNP['C'])
-        res(net_L(x, y), 'GND', rn, DET_RPD)
+        res('GND', net_L(x, y), rn, DET_RPD)
     # pixels
     for X in PINS:
         for c, a, b in group_cells(X):
