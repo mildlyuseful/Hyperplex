@@ -83,6 +83,15 @@ commits. So:
 
 ## Status
 
+**Board in progress (16 Nov 2026, branch `board`).** The person chose: even digit spacing, 3.0 mm
+pitch, no fees dropped, "build whatever works". `scripts/gen_board.py` now writes a 62 x 62 mm board:
+placement, a hand-checked latch-cell pattern, power rails on In1, a via-free LED panel (four clips sit
+behind it) and a grid router for the rest; `scripts/check_board.py` runs KiCad's DRC. The patterns pass
+DRC. The router does not finish yet: about 90 of 750 connections stay open (LED feeds, L and X lines).
+Next: negotiated-congestion routing (`.build/patch7.py` was written for it but `.build` is not in git:
+the idea is in "Board plan"), then more row pitch if it still does not close. The sections below this
+paragraph predate the board work where they talk about size and layout.
+
 Last updated: 14 Nov 2026. The 60-pixel redesign is applied to `design.py`, the footprint library and
 the schematic, and verified (netlist matches pin for pin, ERC clean, drawing looked at). Parts, cost and
 board size are re-estimated below. Board: nothing generated yet; `Hyperplex.kicad_pcb` is still blank and

@@ -114,11 +114,11 @@ def updi_pads():
         o.append('\t(pad "%s" thru_hole %s (at %g 0) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask"))'
                  % (num, shape, x))
     for s, x in (('U', -2.54), ('G', 0), ('+', 2.54)):
-        o.append(text(s, x, 1.9, 'F.SilkS', 0.8))
-        o.append(text(s, x, 1.9, 'B.SilkS', 0.8).replace('(thickness 0.12))', '(thickness 0.12)) (justify mirror)'))
+        o.append(text(s, x, -1.9, 'F.SilkS', 0.8))
+        o.append(text(s, x, -1.9, 'B.SilkS', 0.8).replace('(thickness 0.12))', '(thickness 0.12)) (justify mirror)'))
     o.append(rect(-3.81, -1.27, 3.81, 1.27, 'F.Fab', 0.1))
-    o.append(rect(-3.9, -1.4, 3.9, 2.6, 'F.CrtYd', 0.05))
-    o.append(rect(-3.9, -1.4, 3.9, 2.6, 'B.CrtYd', 0.05))
+    # nothing is mounted here, so the courtyard is only the row of holes, on the front
+    o.append(rect(-3.9, -1.4, 3.9, 1.4, 'F.CrtYd', 0.05))
     o.append(text('${REFERENCE}', 0, 0, 'F.Fab', 0.8))
     o.append('\t(embedded_fonts no)\n)\n')
     return n, '\n'.join(o)
@@ -153,7 +153,17 @@ def x2dfn2010():
     return n, '\n'.join(o)
 
 
-TRIM = {}
+def trim_switch(s):
+    """Alps' own land pattern puts the two outer terminal lands 0.075 mm from the guide-boss holes.
+    A fab keeps copper 0.2 mm from an unplated hole, so the lands are shortened by 0.4 mm at the
+    hole end (1.8 -> 1.4 mm long): 0.21 mm from the holes."""
+    pat = re.compile(r'(\(pad "1" smd roundrect\s*\(at -?1\.225 )-0\.9(\)\s*\(size 0\.75 )1\.8\)')
+    s, n = pat.subn(r'\g<1>-1.1\g<2>1.4)', s)
+    assert n == 2, n
+    return 'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', s
+
+
+TRIM = {'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010': trim_switch}
 
 
 def main():

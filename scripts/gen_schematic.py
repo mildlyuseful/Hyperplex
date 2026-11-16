@@ -597,9 +597,9 @@ def root_sheet():
             sh.wire(pc, (pc[0], uy))
             sh.out(D.net_L(x, y), pc[0], uy, pc[0] + 5.08, col=COL_L)
             a4, b4 = D.arr(D.DET_RPD)
-            r4 = sh.sym('R_Pack04_Split', pc[0], uy + 5.08, rn, part='rn10k', unit=D.DET_RPD, ref=(1.78, 0, 'l'))
-            sh.wire((pc[0], uy), r4[b4])
-            sh.wire(r4[a4], (pc[0], yg))
+            r4 = sh.sym('R_Pack04_Split', pc[0], uy + 5.08, rn, part='rn10k', rot=180, unit=D.DET_RPD, ref=(1.78, 0, 'l'))
+            sh.wire((pc[0], uy), r4[a4])
+            sh.wire(r4[b4], (pc[0], yg))
         x_last = OX + (len(partners) - 1) * PXo
         sh.wire((165.1, yv), (x_last + 33.02, yv))
         sh.power('VLOGIC', 165.1, yv)

@@ -136,7 +136,7 @@ NPN = {'E': '1', 'B': '2', 'C': '6'}
 PNP = {'E': '4', 'B': '5', 'C': '3'}
 # Array elements of a detector: 1 and 2 in parallel (5 k) NPN collector -> PNP base,
 # 3 PNP base -> VLOGIC, 4 output pull-down.  Pads 1, 2, 3 (one side of the array) are all the PNP
-# base, pads 8, 7 the NPN collector, pad 6 VLOGIC, pad 4 GND and pad 5 the output.
+# base, pads 8, 7 the NPN collector, pad 6 VLOGIC, pad 4 the output and pad 5 GND.
 DET_RC, DET_RBE, DET_RPD = (1, 2), 3, 4
 
 # ---- reference designators ---------------------------------------------------------------
@@ -275,7 +275,7 @@ def netlist():
         res(q + '.B', 'VLOGIC', rn, DET_RBE)
         add('VLOGIC', q, PNP['E'])
         add(net_L(x, y), q, PNP['C'])
-        res('GND', net_L(x, y), rn, DET_RPD)
+        res(net_L(x, y), 'GND', rn, DET_RPD)
     # pixels
     for X in PINS:
         for c, a, b in group_cells(X):
