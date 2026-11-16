@@ -217,31 +217,40 @@ def d_seg(px, py, x1, y1, x2, y2):
     return math.hypot(px - x1 - t * dx, py - y1 - t * dy)
 
 
-# connectivity: union-find over the grid states that carry copper
-def find_(s):
-    r = s
+# connectivity: union-find per net over the grid states that carry its copper
+K4 = 4 * N
+
+
+def find_(net, s):
+    k = net * K4 + s
+    r = k
     while parent[r] != r:
         r = parent[r]
-    while parent[s] != r:
-        parent[s], s = r, parent[s]
+    while parent[k] != r:
+        parent[k], k = r, parent[k]
     return r
 
 
 def add_node(net, s):
-    if s not in parent:
-        parent[s] = s
-        members[s] = {s}
+    k = net * K4 + s
+    if k not in parent:
+        parent[k] = k
+        members[k] = {s}
         netset.setdefault(net, set()).add(s)
 
 
-def union(a, b):
-    ra, rb = find_(a), find_(b)
+def union(net, a, b):
+    ra, rb = find_(net, a), find_(net, b)
     if ra == rb:
         return
     if len(members[ra]) < len(members[rb]):
         ra, rb = rb, ra
     parent[rb] = ra
     members[ra] |= members.pop(rb)
+
+
+def comps_of(net):
+    return {find_(net, s) for s in netset.get(net, ())}
 
 
 def put_track(net, layer, a, b, check=True):
@@ -256,11 +265,9 @@ def put_track(net, layer, a, b, check=True):
             errors.append('track of %s blocked at %s on %s by %s' % (NET_NAME[net], nxy(i), LNAME[layer],
                                                                     NET_NAME.get(own[s], own[s])))
         own[s] = net
-        if REC is not None:
-            REC['states'].add(s)
         add_node(net, s)
         if last is not None:
-            union(last, s)
+            union(net, last, s)
         last = s
         if i == b:
             break
@@ -268,7 +275,7 @@ def put_track(net, layer, a, b, check=True):
     x1, y1 = nxy(a)
     x2, y2 = nxy(b)
     if a != b:
-        (segs if REC is None else REC['segs']).append((layer, x1, y1, x2, y2, net))
+        segs.append((layer, x1, y1, x2, y2, net))
 
 
 def track(net, layer, pts):
@@ -293,18 +300,13 @@ def put_via(net, i, check=True):
     for base in (0, N, 2 * N, 3 * N):
         for off in VIA_OFF:
             own[base + i + off] = net
-            if REC is not None:
-                REC['states'].add(base + i + off)
         add_node(net, base + i)
     for base in (N, 2 * N, 3 * N):
-        union(i, base + i)
+        union(net, i, base + i)
     for off in NEAR_OFF:
         novia[i + off] += 1
     x, y = nxy(i)
-    if REC is None:
-        vias.append((x, y, net))
-    else:
-        REC['vias'].append(i)
+    vias.append((x, y, net))
 
 
 def via(net, x, y):
@@ -406,7 +408,7 @@ def do_placement():
     # MCU group, left of the panel
     mx, my = MCU_XY
     place(D.MCU_REF, mx, my, 0)
-    place(D.C_MCU, 2.0, 8.5, 90)
+    place(D.C_MCU, 1.5, 8.0, 180)
     place(D.C_VBAT, 2.0, 5.0, 90)
     place('Y1', 6.0, 11.5, 0)
     place(D.C_XTAL[0], 7.25, 14.0, 90)
@@ -504,7 +506,7 @@ def do_obstacles():
             errors.append('no grid node inside pad %s.%s' % (ref, num))
         for s in good:
             add_node(net, s)
-            union(good[0], s)
+            union(net, good[0], s)
 
 
 def mcu_fanout():
@@ -533,12 +535,12 @@ def mcu_fanout():
         for key, acc in ACCESS.items():
             if key[0] == ref and key[1] == p['num']:
                 for o in acc:
-                    union(o, s)
+                    union(net, o, s)
     # ground pin 3 joins the exposed pad directly
     gnd = nid(ref, 3)
     raw_seg(gnd, F, mx - 1.45, my, mx - 0.5, my)
     ep = [acc for key, acc in ACCESS.items() if key[0] == ref and key[1] == '21'][0]
-    union(ends['3'], ep[0])
+    union(gnd, ends['3'], ep[0])
 
 
 # ---- fixed patterns ------------------------------------------------------------------------
@@ -615,17 +617,17 @@ def detector_pattern():
             via(net, qx + 2.0, qy + 0.75)
 
 
-COSTS = {F: (12, 12), I1: (30, 10), I2: (10, 14), B: (12, 10)}        # (step along x, step along y)
+COSTS = {F: (12, 12), I1: (30, 10), I2: (10, 14), B: (11, 11)}        # (step along x, step along y)
 VIA_COST = 80
-HALO_COST = 40                # stepping next to another net's terminal that is still unconnected
-RIP_COST = 400                # stepping on another net's routed copper (it is then ripped up)
-BIG = 1 << 60
-stats = dict(conn=0, fail=0, pops=0, rips=0)
+HALO_COST = 30                # stepping next to another net's terminal
+BIG = float('inf')
+stats = dict(conn=0, fail=0, pops=0)
 halo = [0] * (4 * N)
-ROUTED = {}                   # net -> dict(segs, vias, states) laid by the router
+occ = [0] * (4 * N)           # how many nets have routed copper (or a via's clearance zone) on a state
+hist = [0.0] * (4 * N)        # price a state has built up by being fought over
+MINE = {}                     # net -> dict(states, segs, vias, viaset): what the router laid for it
 FIXED = {}
-NORIP = set()
-rip_count = {}
+ZONE = [l * N + off for l in range(4) for off in VIA_OFF]
 
 
 def snapshot():
@@ -649,10 +651,32 @@ def snapshot():
                         halo[l * N + s] = p['net'] if halo[l * N + s] in (0, p['net']) else -1
 
 
-def search(net, src, tgt, goal, win, hw, rip=False):
+def via_cost(i, net, pf, mine, myv):
+    """Price of a via at node i, or -1 if it cannot be there at all."""
+    if novia[i]:
+        return -1
+    for off in NEAR_OFF:
+        if i + off in myv:
+            return -1
+    fown = FIXED['own']
+    c, share = float(VIA_COST), 0
+    for z in ZONE:
+        s = z + i
+        o = fown[s]
+        if o != 0 and o != net:
+            return -1
+        n_ = occ[s]
+        if n_ and s in mine:
+            n_ -= 1
+        share += n_
+        c += hist[s] * 0.25
+    return c * (1 + pf * share)
+
+
+def search(net, src, tgt, goal, win, hw, pf):
     x0, x1, y0, y1 = win
     gx, gy = goal
-    best, prev, heap, viaok = {}, {}, [], {}
+    best, prev, heap, viac = {}, {}, [], {}
     for s in src:
         i = s % N
         y, x = divmod(i, NX)
@@ -660,7 +684,8 @@ def search(net, src, tgt, goal, win, hw, rip=False):
             best[s] = 0
             heap.append(((abs(x - gx) + abs(y - gy)) * hw, 0, s))
     heapq.heapify(heap)
-    own_, halo_, fown, push, pop = own, halo, FIXED['own'], heapq.heappush, heapq.heappop
+    occ_, hist_, halo_, fown, push, pop = occ, hist, halo, FIXED['own'], heapq.heappush, heapq.heappop
+    mine, myv = MINE[net]['states'], MINE[net]['viaset']
     pops = 0
     while heap:
         f, g, s = pop(heap)
@@ -681,25 +706,29 @@ def search(net, src, tgt, goal, win, hw, rip=False):
                                    (y > y0, s - NX, cv, x, y - 1), (y < y1, s + NX, cv, x, y + 1)):
             if not ok_:
                 continue
-            o = own_[s2]
-            if o == 0 or o == net:
-                g2 = g + c
-            elif rip and o > 0 and o not in NORIP and fown[s2] == 0:
-                g2 = g + c + RIP_COST
-            else:
+            o = fown[s2]
+            if o != 0 and o != net:
                 continue
+            c2 = c + hist_[s2]
+            n_ = occ_[s2]
+            if n_:
+                if s2 in mine:
+                    n_ -= 1
+                if n_:
+                    c2 *= 1 + pf * n_
             h_ = halo_[s2]
             if h_ and h_ != net:
-                g2 += HALO_COST
+                c2 += HALO_COST
+            g2 = g + c2
             if g2 < best.get(s2, BIG):
                 best[s2] = g2
                 prev[s2] = s
                 push(heap, (g2 + (abs(x2 - gx) + abs(y2 - gy)) * hw, g2, s2))
-        ok = viaok.get(i)
-        if ok is None:
-            ok = viaok[i] = can_via(i, net)
-        if ok:
-            g2 = g + VIA_COST
+        vc = viac.get(i)
+        if vc is None:
+            vc = viac[i] = via_cost(i, net, pf, mine, myv)
+        if vc >= 0:
+            g2 = g + vc
             h = (abs(x - gx) + abs(y - gy)) * hw
             for l2 in (0, 1, 2, 3):
                 if l2 != l:
@@ -713,69 +742,69 @@ def search(net, src, tgt, goal, win, hw, rip=False):
 
 
 def commit(net, path):
-    run = [path[0]]
-    for a, b in zip(path, path[1:]):
-        if a // N != b // N:
-            flush(net, run)
-            put_via(net, a % N, check=False)
-            union(a, b)
-            run = [b]
-        else:
-            run.append(b)
-    flush(net, run)
+    rec = MINE[net]
+    mine = rec['states']
 
+    def take(s):
+        if s not in mine:
+            mine.add(s)
+            occ[s] += 1
+        add_node(net, s)
 
-def flush(net, run):
-    """One layer's stretch of a path: straight pieces become tracks."""
-    if not run:
-        return
-    layer = run[0] // N
-    add_node(net, run[0])
-    own[run[0]] = net
-    REC['states'].add(run[0])
+    take(path[0])
     k = 0
-    while k < len(run) - 1:
-        d = run[k + 1] - run[k]
+    while k < len(path) - 1:
+        a, b = path[k], path[k + 1]
+        if a // N != b // N:                      # a via
+            i = a % N
+            for z in ZONE:
+                if z + i not in mine:
+                    mine.add(z + i)
+                    occ[z + i] += 1
+            for base in (0, N, 2 * N, 3 * N):
+                add_node(net, base + i)
+                union(net, i, base + i)
+            rec['vias'].append(i)
+            rec['viaset'].add(i)
+            k += 1
+            continue
+        d = b - a
         m = k + 1
-        while m < len(run) - 1 and run[m + 1] - run[m] == d:
+        while m < len(path) - 1 and path[m + 1] - path[m] == d:
             m += 1
-        put_track(net, layer, run[k] % N, run[m] % N, check=False)
+        for q in range(k, m):
+            take(path[q + 1])
+            union(net, path[q], path[q + 1])
+        x1, y1 = nxy(path[k] % N)
+        x2, y2 = nxy(path[m] % N)
+        rec['segs'].append((a // N, x1, y1, x2, y2, net))
         k = m
 
 
 def rip(net):
     """Take a net's routed copper off the board; its fixed copper and pads stay."""
-    r = ROUTED.pop(net, None)
-    if not r:
-        return
-    fown = FIXED['own']
-    for s in r['states']:
-        own[s] = fown[s]
-    for i in r['vias']:
-        for off in NEAR_OFF:
-            novia[i + off] -= 1
-    for s in netset[net]:
-        parent.pop(s, None)
-        members.pop(s, None)
+    rec = MINE.get(net)
+    if rec:
+        for s in rec['states']:
+            occ[s] -= 1
+    MINE[net] = dict(states=set(), segs=[], vias=[], viaset=set())
+    for s in netset.get(net, ()):
+        k = net * K4 + s
+        parent.pop(k, None)
+        members.pop(k, None)
     netset[net] = set()
     for comp in FIXED['comps'].get(net, []):
         for s in comp:
             add_node(net, s)
         for s in comp[1:]:
-            union(comp[0], s)
-    stats['rips'] += 1
-    rip_count[net] = rip_count.get(net, 0) + 1
-    if rip_count[net] >= 8:
-        NORIP.add(net)
+            union(net, comp[0], s)
 
 
-def connect(net, root, rip_mode=False):
-    """Join one component of a net to the rest.  Returns None on failure, else the nets ripped up."""
-    global REC
+def connect(net, root, pf):
     A = members[root]
     tgt = netset[net] - A
     if not tgt:
-        return set()
+        return True
     a0 = next(iter(A))
     ay, ax = divmod(a0 % N, NX)
     if len(tgt) > 1500:
@@ -788,81 +817,95 @@ def connect(net, root, rip_mode=False):
     ys = [s % N // NX for s in A]
     bx0, bx1 = min(min(xs), goal[0]), max(max(xs), goal[0])
     by0, by1 = min(min(ys), goal[1]), max(max(ys), goal[1])
-    for m in ((40, 400) if rip_mode else (12, 40, 400)):
+    for m in (16, 60, 400):
         win = (max(0, bx0 - m), min(NX - 1, bx1 + m), max(0, by0 - m), min(NY - 1, by1 + m))
-        path = search(net, A, tgt, goal, win, hw, rip_mode)
+        path = search(net, A, tgt, goal, win, hw, pf)
         if path:
-            victims = {own[s] for s in path} - {0, net}
-            for v in victims:
-                rip(v)
-            REC = ROUTED.setdefault(net, dict(segs=[], vias=[], states=set()))
             commit(net, path)
-            union(path[0], path[-1])
-            REC = None
-            return victims
-    return None
+            return True
+    return False
 
 
-def comps_of(net):
-    return {find_(s) for s in netset.get(net, ())}
-
-
-def route_net(net):
-    """Route a net as far as it goes.  Returns the nets that were ripped up to make room."""
-    bad, victims = [], set()
+def route_net(net, pf):
+    bad = []
     while True:
         roots = comps_of(net)
         if len(roots) <= 1:
             break
-        badroots = {find_(b) for b in bad if b in parent}
+        badroots = {find_(net, b) for b in bad}
         cand = [r for r in roots if r not in badroots]
         if not cand or (len(cand) == 1 and badroots):
             break
         root = min(cand, key=lambda r: (len(members[r]), r))
         stats['conn'] += 1
-        res = connect(net, root)
-        if res is None and net not in NORIP_SELF:
-            res = connect(net, root, True)
-            if res:
-                victims |= res
-        if res is None:
+        if not connect(net, root, pf):
             stats['fail'] += 1
-            bad.append(root)
-    return victims
+            bad.append(next(iter(members[root])))
 
 
 def net_span(net):
-    reps = [nxy(r % N) for r in comps_of(net)]
+    reps = [nxy(r % K4 % N) for r in comps_of(net)]
     if len(reps) < 2:
         return 0.0
     return (max(p[0] for p in reps) - min(p[0] for p in reps)) + (max(p[1] for p in reps) - min(p[1] for p in reps))
 
 
-NORIP_SELF = set()
+def overused():
+    """Nets whose routed copper shares a state with another net, and the states fought over."""
+    nets, states = set(), set()
+    for net, rec in MINE.items():
+        for s in rec['states']:
+            if occ[s] > 1:
+                nets.add(net)
+                states.add(s)
+    return nets, states
 
 
-def route_all():
+def route_all(max_iter=60):
     power = [NET_ID[n] for n in ('VLOGIC', 'GND', 'VBAT')]
-    NORIP.update(power)
     todo = [n for n in netset if len(comps_of(n)) > 1 and n not in power]
     span = {n: net_span(n) for n in todo}
-    order = power + sorted(todo, key=lambda n: span[n])
+    order = sorted([n for n in todo if span[n] < 4.0], key=lambda n: span[n]) + power + \
+        sorted([n for n in todo if span[n] >= 4.0], key=lambda n: span[n])
+    rank = {n: k for k, n in enumerate(order)}
     t0 = time.time()
-    queue, inq, k = list(order), set(order), 0
-    while queue and k < 4000:
-        net = queue.pop(0)
-        inq.discard(net)
-        k += 1
-        for v in route_net(net):
-            if v not in inq:
-                queue.append(v)
-                inq.add(v)
-        if k % 50 == 0:
-            print('  %4d nets handled, %d queued, %d connections, %d rip-ups, %.0f s' % (
-                k, len(queue), stats['conn'], stats['rips'], time.time() - t0), flush=True)
+    pf, nets = 0.4, list(order)
+    best_n, best_it = 1 << 30, 0
+    for it in range(max_iter):
+        for net in nets:
+            rip(net)
+            route_net(net, pf)
+        over, states = overused()
+        print('  pass %2d: %3d nets re-routed, %4d contested states in %3d nets, %d connections so far, %.0f s' % (
+            it, len(nets), len(states), len(over), stats['conn'], time.time() - t0), flush=True)
+        if not over:
+            break
+        if len(states) < best_n:
+            best_n, best_it = len(states), it
+        if it - best_it >= 10:
+            break
+        for s in states:
+            hist[s] += 6.0
+        pf = min(pf * 1.5, 400.0)
+        nets = sorted(over, key=lambda n: rank[n])
+    # anything still contested is taken off rather than left shorted
+    over, states = overused()
+    with open(os.path.join(BUILD, 'contested.txt'), 'w') as fh:
+        for st in sorted(states):
+            who = sorted(NET_NAME[n] for n, rec in MINE.items() if st in rec['states'])
+            fh.write('%s %s %s\n' % (LNAME[st // N], nxy(st % N), who))
+        for n in sorted(netset):
+            if len(comps_of(n)) > 1:
+                fh.write('OPEN %s: %s\n' % (NET_NAME[n], [(LNAME[r % K4 // N], nxy(r % K4 % N)) for r in comps_of(n)]))
+    dropped = []
+    while over:
+        net = max(over, key=lambda n: sum(1 for s in MINE[n]['states'] if occ[s] > 1))
+        rip(net)
+        dropped.append(NET_NAME[net])
+        over, states = overused()
     left = {NET_NAME[n]: len(comps_of(n)) for n in netset if len(comps_of(n)) > 1}
-    print('routed: %d connections, %d rip-ups, %d nets open, %.1f M node visits, %.0f s' % (
-        stats['conn'], stats['rips'], len(left), stats['pops'] / 1e6, time.time() - t0))
+    print('routed: %d connections, %d nets taken off again, %d nets open, %.1f M node visits, %.0f s' % (
+        stats['conn'], len(dropped), len(left), stats['pops'] / 1e6, time.time() - t0))
     return left
 
 
@@ -1000,8 +1043,8 @@ def write_board():
             fnum(sx), fnum(sy), fnum(mx), fnum(my), fnum(ex), fnum(ey), ed, uid('arc/%s/%s' % (sx, sy))))
     o.append('\t(gr_circle (center %s %s) (end %s %s) %s (fill no) (uuid "%s"))' % (
         fnum(HOLE[0]), fnum(HOLE[1]), fnum(HOLE[0] + HOLE[2]), fnum(HOLE[1]), ed, uid('hole')))
-    all_segs = segs + [sg for r in ROUTED.values() for sg in r['segs']]
-    all_vias = vias + [nxy(i) + (net,) for net, r in ROUTED.items() for i in r['vias']]
+    all_segs = segs + [sg for r in MINE.values() for sg in r['segs']]
+    all_vias = vias + [nxy(i) + (net,) for net, r in MINE.items() for i in r['vias']]
     for k_, (l, x1, y1, x2, y2, net) in enumerate(all_segs):
         o.append('\t(segment (start %s %s) (end %s %s) (width %s) (layer "%s") (net %d) (uuid "%s"))' % (
             fnum(x1), fnum(y1), fnum(x2), fnum(y2), fnum(TRACK), LNAME[l], net, uid('seg/%d' % k_)))
