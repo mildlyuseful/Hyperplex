@@ -18100,7 +18100,7 @@
 	(symbol
 		(lib_name "PWR_FLAG_2")
 		(lib_id "Hyperplex:PWR_FLAG")
-		(at 132.08 185.42 0)
+		(at 124.46 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18110,7 +18110,7 @@
 		(dnp no)
 		(uuid "0b4bd3ee-21a6-4e59-9bf9-ab0a10d1e878")
 		(property "Reference" "#FLG1017"
-			(at 132.08 183.515 0)
+			(at 124.46 178.435 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18121,7 +18121,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 132.08 181.61 0)
+			(at 124.46 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18131,7 +18131,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 185.42 0)
+			(at 124.46 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18142,7 +18142,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 185.42 0)
+			(at 124.46 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18153,7 +18153,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 132.08 185.42 0)
+			(at 124.46 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19473,7 +19473,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "Hyperplex:GND")
-		(at 45.72 210.82 0)
+		(at 38.1 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19483,7 +19483,7 @@
 		(dnp no)
 		(uuid "19da2752-bb6a-4b82-acba-316e175fc514")
 		(property "Reference" "#PWR1030"
-			(at 45.72 217.17 0)
+			(at 38.1 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19494,7 +19494,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 45.72 214.63 0)
+			(at 38.1 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19504,7 +19504,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 210.82 0)
+			(at 38.1 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19515,7 +19515,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 210.82 0)
+			(at 38.1 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19526,7 +19526,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 45.72 210.82 0)
+			(at 38.1 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20335,7 +20335,7 @@
 	(symbol
 		(lib_name "GND_4")
 		(lib_id "Hyperplex:GND")
-		(at 78.74 203.2 0)
+		(at 71.12 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20345,7 +20345,7 @@
 		(dnp no)
 		(uuid "21284641-c3c8-403b-a5ae-284414b2adcd")
 		(property "Reference" "#PWR1033"
-			(at 78.74 209.55 0)
+			(at 71.12 204.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20356,7 +20356,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 78.74 207.01 0)
+			(at 71.12 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20366,7 +20366,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 78.74 203.2 0)
+			(at 71.12 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20377,7 +20377,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 203.2 0)
+			(at 71.12 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20388,7 +20388,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 78.74 203.2 0)
+			(at 71.12 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21033,7 +21033,7 @@
 	(symbol
 		(lib_name "GND_5")
 		(lib_id "Hyperplex:GND")
-		(at 88.9 193.04 0)
+		(at 81.28 187.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21043,7 +21043,7 @@
 		(dnp no)
 		(uuid "24732f96-87eb-435d-8b9c-999179143d12")
 		(property "Reference" "#PWR1034"
-			(at 88.9 199.39 0)
+			(at 81.28 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21054,7 +21054,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 88.9 196.85 0)
+			(at 81.28 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21064,7 +21064,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 193.04 0)
+			(at 81.28 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21075,7 +21075,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 193.04 0)
+			(at 81.28 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21086,7 +21086,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 88.9 193.04 0)
+			(at 81.28 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25517,7 +25517,7 @@
 	(symbol
 		(lib_name "VBAT_2")
 		(lib_id "Hyperplex:VBAT")
-		(at 114.3 182.88 0)
+		(at 106.68 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25527,7 +25527,7 @@
 		(dnp no)
 		(uuid "4e38df9f-4c39-4c52-bf8e-f978ad3112eb")
 		(property "Reference" "#PWR1039"
-			(at 114.3 186.69 0)
+			(at 106.68 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25538,7 +25538,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 114.3 179.324 0)
+			(at 106.68 174.244 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25548,7 +25548,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 182.88 0)
+			(at 106.68 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25559,7 +25559,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 182.88 0)
+			(at 106.68 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25570,7 +25570,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBAT\""
-			(at 114.3 182.88 0)
+			(at 106.68 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26709,7 +26709,7 @@
 	(symbol
 		(lib_name "PWR_FLAG_1")
 		(lib_id "Hyperplex:PWR_FLAG")
-		(at 124.46 185.42 0)
+		(at 116.84 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26719,7 +26719,7 @@
 		(dnp no)
 		(uuid "61064646-7401-4e61-9a15-a5b14f16caf3")
 		(property "Reference" "#FLG1016"
-			(at 124.46 183.515 0)
+			(at 116.84 178.435 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26730,7 +26730,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 124.46 181.61 0)
+			(at 116.84 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26740,7 +26740,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 185.42 0)
+			(at 116.84 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26751,7 +26751,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 185.42 0)
+			(at 116.84 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26762,7 +26762,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 124.46 185.42 0)
+			(at 116.84 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27742,7 +27742,7 @@
 	(symbol
 		(lib_name "GND_6")
 		(lib_id "Hyperplex:GND")
-		(at 101.6 195.58 0)
+		(at 93.98 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27752,7 +27752,7 @@
 		(dnp no)
 		(uuid "6a888f0e-d099-4966-b5a9-c5a24c4af2b0")
 		(property "Reference" "#PWR1035"
-			(at 101.6 201.93 0)
+			(at 93.98 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27763,7 +27763,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 101.6 199.39 0)
+			(at 93.98 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27773,7 +27773,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 101.6 195.58 0)
+			(at 93.98 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27784,7 +27784,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 195.58 0)
+			(at 93.98 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27795,7 +27795,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 101.6 195.58 0)
+			(at 93.98 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29005,7 +29005,7 @@
 	(symbol
 		(lib_name "GND_2")
 		(lib_id "Hyperplex:GND")
-		(at 38.1 210.82 0)
+		(at 30.48 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29015,7 +29015,7 @@
 		(dnp no)
 		(uuid "73059b5d-3135-45ba-967c-91a7c1b69eb8")
 		(property "Reference" "#PWR1031"
-			(at 38.1 217.17 0)
+			(at 30.48 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29026,7 +29026,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 38.1 214.63 0)
+			(at 30.48 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29036,7 +29036,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 38.1 210.82 0)
+			(at 30.48 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29047,7 +29047,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 210.82 0)
+			(at 30.48 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29058,7 +29058,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 38.1 210.82 0)
+			(at 30.48 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38371,7 +38371,7 @@
 	(symbol
 		(lib_name "VBAT_1")
 		(lib_id "Hyperplex:VBAT")
-		(at 111.76 185.42 0)
+		(at 104.14 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38381,7 +38381,7 @@
 		(dnp no)
 		(uuid "c0247a48-e3be-40fb-9bc0-836b0d1a6eb4")
 		(property "Reference" "#PWR1038"
-			(at 111.76 189.23 0)
+			(at 104.14 184.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38392,7 +38392,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 111.76 181.864 0)
+			(at 104.14 176.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38402,7 +38402,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 185.42 0)
+			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38413,7 +38413,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 185.42 0)
+			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38424,7 +38424,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBAT\""
-			(at 111.76 185.42 0)
+			(at 104.14 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42332,7 +42332,7 @@
 	(symbol
 		(lib_name "GND_7")
 		(lib_id "Hyperplex:GND")
-		(at 114.3 193.04 0)
+		(at 106.68 187.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -42342,7 +42342,7 @@
 		(dnp no)
 		(uuid "dde2404a-689c-4147-b85a-8ee42351e65f")
 		(property "Reference" "#PWR1036"
-			(at 114.3 199.39 0)
+			(at 106.68 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42353,7 +42353,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 114.3 196.85 0)
+			(at 106.68 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42363,7 +42363,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 193.04 0)
+			(at 106.68 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42374,7 +42374,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 193.04 0)
+			(at 106.68 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42385,7 +42385,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 114.3 193.04 0)
+			(at 106.68 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45594,7 +45594,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "Hyperplex:GND")
-		(at 71.12 203.2 0)
+		(at 63.5 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -45604,7 +45604,7 @@
 		(dnp no)
 		(uuid "f7674bda-4b3c-47a6-abc3-bed69c2fd9a4")
 		(property "Reference" "#PWR1032"
-			(at 71.12 209.55 0)
+			(at 63.5 204.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45615,7 +45615,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 71.12 207.01 0)
+			(at 63.5 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -45625,7 +45625,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 203.2 0)
+			(at 63.5 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45636,7 +45636,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 203.2 0)
+			(at 63.5 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45647,7 +45647,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 71.12 203.2 0)
+			(at 63.5 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46449,7 +46449,7 @@
 	(symbol
 		(lib_name "GND_8")
 		(lib_id "Hyperplex:GND")
-		(at 132.08 187.96 0)
+		(at 124.46 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46459,7 +46459,7 @@
 		(dnp no)
 		(uuid "fb5e1f37-a627-4de3-bc5c-4e59f56504b8")
 		(property "Reference" "#PWR1037"
-			(at 132.08 194.31 0)
+			(at 124.46 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46470,7 +46470,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132.08 191.77 0)
+			(at 124.46 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46480,7 +46480,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 187.96 0)
+			(at 124.46 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46491,7 +46491,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 187.96 0)
+			(at 124.46 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46502,7 +46502,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 132.08 187.96 0)
+			(at 124.46 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
