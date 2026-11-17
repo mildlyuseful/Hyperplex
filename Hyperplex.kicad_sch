@@ -5641,6 +5641,18 @@
 		)
 		(uuid "09226efd-5a0c-51d4-9973-d267368c23eb")
 	)
+	(text "Power: USB-C 5 V in, 3.3 V LDO onto VBAT, logic and LED switches"
+		(exclude_from_sim no)
+		(at 22.86 166.37 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "17376bb5-598a-48cb-bc16-1115c30998cc")
+	)
 	(text "Spare elements"
 		(exclude_from_sim no)
 		(at 124.46 83.82 0)
@@ -5675,19 +5687,6 @@
 			(justify left bottom)
 		)
 		(uuid "71d87bce-4fcf-54ee-9e06-4b1939d0df6d")
-	)
-	(text "Power: 2S3P SR44, logic and LED switches"
-		(exclude_from_sim no)
-		(at 22.86 166.37 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(bold yes)
-				(color 170 60 40 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "7974cf26-d381-5d70-b0ee-20f35f27749f")
 	)
 	(text "Holes on a 2.54 mm pitch, not populated"
 		(exclude_from_sim no)
