@@ -30071,7 +30071,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp yes)
 		(uuid "7a1aca04-b142-5fa3-8d01-9aeed0e8716e")
 		(property "Reference" "J1"
