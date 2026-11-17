@@ -1,0 +1,18 @@
+{
+  "kind": "pcb",
+  "name": "Hyperplex main board",
+  "source": "Hyperplex.kicad_pcb",
+  "qty": 5,
+  "options": {
+    "layers": 4,
+    "thickness_mm": 1.6,
+    "color": "green",
+    "finish": "hasl",
+    "copper_oz": 1
+  },
+  "features": {
+    "width_mm": 62,
+    "height_mm": 62,
+    "min_drill_mm": 0.3
+  }
+}

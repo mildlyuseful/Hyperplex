@@ -10,6 +10,8 @@ Run:  py -3.11 gen_board.py [--stage 1|2|3]     then  py -3.11 check_board.py
 import copy
 import heapq
 import math
+import pickle
+import random
 import os
 import subprocess
 import sys
@@ -389,11 +391,11 @@ def do_placement():
     for ref, (x, y, rot) in CLIPS.items():
         place(ref, x, y, rot, back=True)
     # detectors: a grid of slots in the bottom band, skipping the keyring corner
-    y0 = Y_CAP_B + 3.0
+    y0 = Y_CAP_B + 2.5
     for r in range(4):
         for k in range(8):
             qx, qy = 4.25 + 7.25 * k, y0 + 3.25 * r
-            if math.hypot(max(qx - 2.5 - HOLE[0], 0, HOLE[0] - qx - 4.0), max(qy - 1.0 - HOLE[1], 0, HOLE[1] - qy - 1.0)) < HOLE[2] + 2.0:
+            if math.hypot(max(qx - 2.25 - HOLE[0], 0, HOLE[0] - qx - 4.75), max(qy - 1.25 - HOLE[1], 0, HOLE[1] - qy - 1.25)) < HOLE[2] + 2.0 + 0.1:
                 continue
             DET_SLOTS.append((qx, qy))
     assert len(DET_SLOTS) >= len(D.CHANNELS), len(DET_SLOTS)
@@ -408,11 +410,11 @@ def do_placement():
     # MCU group, left of the panel
     mx, my = MCU_XY
     place(D.MCU_REF, mx, my, 0)
-    place(D.C_MCU, 1.5, 8.0, 180)
-    place(D.C_VBAT, 2.0, 5.0, 90)
-    place('Y1', 6.0, 11.5, 0)
-    place(D.C_XTAL[0], 7.25, 14.0, 90)
-    place(D.C_XTAL[1], 4.75, 14.0, 90)
+    place(D.C_MCU, 1.5, 8.0, 0)                  # ground pad towards pin 3, VBAT pad outside: the two supplies do not cross
+    place(D.C_VBAT, 2.0, 5.0, 270)               # ground pad at the bottom, facing the MCU cap's
+    place('Y1', 7.0, 11.5, 180)                 # TOSC1 pad on the left: the lines from pins 11 and 12 do not cross
+    place(D.C_XTAL[0], 5.75, 13.75, 270)
+    place(D.C_XTAL[1], 8.25, 13.75, 270)
     place('RN16', 4.5, 3.25, 90)
     place('RN17', 2.25, 11.75, 180)
     place('SW1', 1.8, 18.0, 270)
@@ -556,8 +558,8 @@ def cell_pattern(row, col):
     def v(net, x, y):
         via(net, cx + x, cy + y)
     vcc, gnd = nid(d, 8), nid(d, 4)
-    t(vcc, [(-0.75, -0.5), (-1.5, -0.5)]); v(vcc, -1.5, -0.5)
-    t(vcc, [(-0.75, -3.0), (-1.5, -3.0)]); v(vcc, -1.5, -3.0)
+    t(vcc, [(-0.75, -0.5), (-1.5, -0.5)])          # VLOGIC: out to the column's front-layer rail, no via
+    t(vcc, [(-0.75, -3.0), (-1.5, -3.0)])
     t(gnd, [(0.75, 0.5), (1.5, 0.5)]); v(gnd, 1.5, 0.5)
     t(gnd, [(0.75, -2.0), (1.5, -2.0)]); v(gnd, 1.5, -2.0)
     n = nid(d, 1); t(n, [(-0.75, 0.5), (-0.75, 1.25)]); v(n, -0.75, 1.25)
@@ -573,10 +575,22 @@ def cell_pattern(row, col):
 
 
 def rails():
+    """VLOGIC: a front-layer rail down the left of every cell column, from the top decoupling cap's pad
+    to the bottom one's, joined by a spine on In1 through one via per column.  With no VLOGIC vias in
+    the cells, four straight lanes per column and eight per row stay open on the other layers.
+    GND: a rail on In1 down the right of every column (two vias per cell), a spine along the bottom,
+    and a via beside each cap's ground pad."""
     vcc, gnd = NET_ID['VLOGIC'], NET_ID['GND']
-    for x in CELL_X:
-        track(vcc, I1, [(x - 1.5, Y_CAP_T), (x - 1.5, Y_CAP_B - 0.75)])
+    for k, x in enumerate(CELL_X):
+        track(vcc, F, [(x - 1.5, Y_CAP_T), (x - 1.5, Y_CAP_B if k else CELL_Y[-1] - 0.5)])
+        track(vcc, I1, [(x - 1.5, Y_CAP_T), (x - 1.5, Y_CAP_T + 0.75)])
+        via(vcc, x - 1.5, Y_CAP_T + 0.75)
         track(gnd, I1, [(x + 1.5, Y_CAP_T + 0.75), (x + 1.5, Y_CAP_B)])
+        if k < len(CELL_X) - 1:
+            track(gnd, F, [(x + 1.5, Y_CAP_T), (x + 1.5, Y_CAP_T + 0.75)])
+            via(gnd, x + 1.5, Y_CAP_T + 0.75)
+            track(gnd, F, [(x + 1.5, Y_CAP_B), (x + 1.5, Y_CAP_B - 0.75)])
+            via(gnd, x + 1.5, Y_CAP_B - 0.75)
     track(vcc, I1, [(CELL_X[0] - 1.5, Y_CAP_T), (CELL_X[-1] - 1.5, Y_CAP_T)])
     track(gnd, I1, [(CELL_X[0] + 1.5, Y_CAP_B), (CELL_X[-1] + 1.5, Y_CAP_B)])
 
@@ -606,19 +620,38 @@ def panel():
 
 # ---- router --------------------------------------------------------------------------------
 def detector_pattern():
-    """The PNP's emitter pad is boxed in by its neighbours: give it its VLOGIC via first, in the
-    pocket between the transistor and the array.  Where no via fits (over a clip) the router copes."""
+    """One detector: transistor pair at (0, 0), array at (3.25, 0).  The three nets that stay inside it
+    (NPN collector, PNP base, output to its pull-down) are front-layer tracks.  Every net that leaves
+    gets a via where one fits: emitter, base and output in a column left of the transistors, the two
+    VLOGIC pads and ground on the right.  Over a clip no via fits and the router finds the way out."""
     for ch in D.CHANNELS:
-        q = D.DET_Q[ch]
+        q, rn = D.DET_Q[ch], D.DET_RN[ch]
         qx, qy = PL[q][0], PL[q][1]
-        net = nid(q, D.PNP['E'])
-        if can_via(node(qx + 2.0, qy + 0.75), net):
-            track(net, F, [(qx + 1.5, qy + 0.75), (qx + 2.0, qy + 0.75)])
-            via(net, qx + 2.0, qy + 0.75)
+
+        def t(net, pts):
+            track(net, F, [(qx + x, qy + y) for x, y in pts])
+
+        def v(net, pts):
+            if can_via(node(qx + pts[-1][0], qy + pts[-1][1]), net):
+                t(net, pts)
+                via(net, qx + pts[-1][0], qy + pts[-1][1])
+        nb = nid(q, D.PNP['B'])
+        t(nb, [(1.5, 0), (2.75, 0)])
+        t(nb, [(2.75, -0.75), (2.75, 0.25)])
+        t(nid(q, D.NPN['C']), [(1.5, -0.75), (1.5, -1.25), (3.75, -1.25), (3.75, -0.25)])
+        nl = nid(q, D.PNP['C'])
+        t(nl, [(-0.5, 0.75), (-0.5, 1.25), (2.75, 1.25), (2.75, 0.75)])
+        v(nid(q, D.NPN['E']), [(-1.5, -0.75), (-2.0, -0.75)])
+        v(nid(q, D.NPN['B']), [(-1.5, 0), (-2.0, 0)])
+        v(nl, [(-1.5, 0.75), (-2.0, 0.75)])
+        v(nid(q, D.PNP['E']), [(1.5, 0.75), (2.0, 0.75)])
+        v(nid(rn, 6), [(3.75, 0.25), (4.5, 0.25), (4.5, -0.75)])
+        v(nid(rn, 5), [(3.75, 0.75), (4.5, 0.75)])
 
 
 COSTS = {F: (12, 12), I1: (30, 10), I2: (10, 14), B: (11, 11)}        # (step along x, step along y)
 VIA_COST = 80
+VIA_SHARE = 3.5               # per shared state of a via's zone, times the sharing factor (a track step: 10 to 14)
 HALO_COST = 30                # stepping next to another net's terminal
 BIG = float('inf')
 stats = dict(conn=0, fail=0, pops=0)
@@ -670,7 +703,10 @@ def via_cost(i, net, pf, mine, myv):
             n_ -= 1
         share += n_
         c += hist[s] * 0.25
-    return c * (1 + pf * share)
+    # sharing a via's clearance zone is priced below sharing a track step, so that a net which has to
+    # cross another one takes a via beside a neighbour's track (the neighbour then moves over a lane
+    # on its next turn) rather than staying shorted to the net it crosses
+    return c + pf * share * VIA_SHARE
 
 
 def search(net, src, tgt, goal, win, hw, pf):
@@ -743,6 +779,7 @@ def search(net, src, tgt, goal, win, hw, pf):
 
 def commit(net, path):
     rec = MINE[net]
+    rec['paths'].append(path)
     mine = rec['states']
 
     def take(s):
@@ -787,7 +824,7 @@ def rip(net):
     if rec:
         for s in rec['states']:
             occ[s] -= 1
-    MINE[net] = dict(states=set(), segs=[], vias=[], viaset=set())
+    MINE[net] = dict(states=set(), segs=[], vias=[], viaset=set(), paths=[])
     for s in netset.get(net, ()):
         k = net * K4 + s
         parent.pop(k, None)
@@ -817,10 +854,15 @@ def connect(net, root, pf):
     ys = [s % N // NX for s in A]
     bx0, bx1 = min(min(xs), goal[0]), max(max(xs), goal[0])
     by0, by1 = min(min(ys), goal[1]), max(max(ys), goal[1])
-    for m in (16, 60, 400):
+    mine = MINE[net]['states']
+    for k, m in enumerate((16, 60, 400)):
         win = (max(0, bx0 - m), min(NX - 1, bx1 + m), max(0, by0 - m), min(NY - 1, by1 + m))
         path = search(net, A, tgt, goal, win, hw, pf)
         if path:
+            # late in the negotiation a path that still shares copper may only be the best one inside
+            # the small window: look once more in the wider one (a free via spot can lie just outside)
+            if k == 0 and pf >= 20 and any(occ[s] > (s in mine) for s in path_states(path)):
+                continue
             commit(net, path)
             return True
     return False
@@ -840,6 +882,7 @@ def route_net(net, pf):
         stats['conn'] += 1
         if not connect(net, root, pf):
             stats['fail'] += 1
+            print('    no path: %s from %s' % (NET_NAME[net], (LNAME[next(iter(members[root])) // N], nxy(next(iter(members[root])) % N))), flush=True)
             bad.append(next(iter(members[root])))
 
 
@@ -861,33 +904,128 @@ def overused():
     return nets, states
 
 
-def route_all(max_iter=60):
+def dump_state(states=(), name='route.pkl'):
+    """Everything view_route.py needs to draw the board as the router sees it."""
+    pads = [p for ref in PL for p in pads_abs(ref)]
+    st = dict(names=NET_NAME, pads=pads,
+              segs=[sg + (False,) for sg in segs] + [sg + (True,) for r in MINE.values() for sg in r['segs']],
+              vias=[v + (False,) for v in vias] + [nxy(i) + (net, True) for net, r in MINE.items() for i in r['vias']],
+              contested=[(st_ // N,) + nxy(st_ % N) + (sorted(NET_NAME[n] for n, rec in MINE.items() if st_ in rec['states']),)
+                         for st_ in sorted(states)])
+    with open(os.path.join(BUILD, name), 'wb') as fh:
+        pickle.dump(st, fh)
+
+
+def path_states(path):
+    """Every state a routed connection holds: its nodes and the clearance zones of its vias."""
+    out = set(path)
+    for a, b in zip(path, path[1:]):
+        if a // N != b // N:
+            i = a % N
+            out.update(z + i for z in ZONE)
+    return out
+
+
+def rip_near(net, near):
+    """Take off only the connections of a net that pass through the states in near."""
+    keep = [p_ for p_ in MINE[net]['paths'] if near.isdisjoint(p_)]
+    rip(net)
+    for p_ in keep:
+        commit(net, p_)
+
+
+def region(states, r):
+    """All states within r grid steps of the given ones, on every layer."""
+    out = set()
+    for st in states:
+        y, x = divmod(st % N, NX)
+        for yy in range(max(0, y - r), min(NY - 1, y + r) + 1):
+            for xx in range(max(0, x - r), min(NX - 1, x + r) + 1):
+                i = yy * NX + xx
+                out.update((i, N + i, 2 * N + i, 3 * N + i))
+    return out
+
+
+CKPT = os.path.join(BUILD, 'route_ckpt.pkl')
+# --out <file>: write the board somewhere else (a staging copy to check before it replaces the real one)
+OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'Hyperplex.kicad_pcb')
+
+
+def route_all(max_iter=60, resume=False):
+    """Negotiated routing.  Every pass rips and re-routes the nets that share a grid state with another
+    net; sharing gets dearer each pass.  Once few shared states are left, a pass takes off everything
+    near them at once (whole signal nets, the nearby connections of the supply nets), routes the nets
+    in conflict first and then their neighbours, over a neighbourhood that grows while nothing improves.
+    --resume starts from the state saved when that end game began (same placement and patterns only)."""
     power = [NET_ID[n] for n in ('VLOGIC', 'GND', 'VBAT')]
     todo = [n for n in netset if len(comps_of(n)) > 1 and n not in power]
     span = {n: net_span(n) for n in todo}
     order = sorted([n for n in todo if span[n] < 4.0], key=lambda n: span[n]) + power + \
         sorted([n for n in todo if span[n] >= 4.0], key=lambda n: span[n])
     rank = {n: k for k, n in enumerate(order)}
+    rng = random.Random(1)
     t0 = time.time()
-    pf, nets = 0.4, list(order)
-    best_n, best_it = 1 << 30, 0
-    for it in range(max_iter):
-        for net in nets:
+    pf, nets, near = 0.4, list(order), None
+    best_n, stall, best = 1 << 30, 0, None
+
+    def restore(paths):
+        for net in order:
             rip(net)
-            route_net(net, pf)
+        for net, pp in paths.items():
+            for p_ in pp:
+                commit(net, p_)
+
+    if resume:
+        ck = pickle.load(open(CKPT, 'rb'))
+        restore(ck['paths'])
+        for s_, h in ck['hist'].items():
+            hist[s_] = h
+        pf = ck['pf']
         over, states = overused()
-        print('  pass %2d: %3d nets re-routed, %4d contested states in %3d nets, %d connections so far, %.0f s' % (
-            it, len(nets), len(states), len(over), stats['conn'], time.time() - t0), flush=True)
-        if not over:
-            break
+        print('  resumed: %d contested states in %d nets' % (len(states), len(over)), flush=True)
+        best_n, best = len(states), ck['paths']
+        nets = sorted(over, key=lambda n: rank[n])
+    for it in range(max_iter):
+        if near is None:
+            for net in nets:
+                rip(net)
+                route_net(net, pf)
+        else:
+            for net in nets:
+                if net in over:
+                    rip(net)
+                else:
+                    rip_near(net, near)
+            for net in nets:
+                route_net(net, pf)
+        over, states = overused()
+        print('  pass %2d: %3d nets re-routed%s, %4d contested states in %3d nets, %d connections so far, %.0f s' % (
+            it, len(nets), '' if near is None else ' together', len(states), len(over), stats['conn'], time.time() - t0), flush=True)
         if len(states) < best_n:
-            best_n, best_it = len(states), it
-        if it - best_it >= 10:
+            best_n, stall = len(states), 0
+            best = {n: list(r_['paths']) for n, r_ in MINE.items()}
+            if best_n <= 60:
+                with open(CKPT, 'wb') as fh:
+                    pickle.dump(dict(paths=best, pf=pf, hist={k: h for k, h in enumerate(hist) if h}), fh)
+        else:
+            stall += 1
+        if not over or stall >= 30:
             break
         for s in states:
             hist[s] += 6.0
         pf = min(pf * 1.5, 400.0)
-        nets = sorted(over, key=lambda n: rank[n])
+        nets, near = sorted(over, key=lambda n: rank[n]), None
+        if stall >= 2:
+            rng.shuffle(nets)                     # the same order would repeat the same pass
+        if stall and stall % 6 == 0:
+            # nothing improves: take off everything near the stuck spots at once, route the nets in
+            # conflict first and then the connections of their neighbours that passed there
+            near = region(states, 3 + stall // 3)
+            nets += sorted((n for n in MINE if n not in over and not near.isdisjoint(MINE[n]['states'])),
+                           key=lambda n: rank[n])
+    over, states = overused()
+    if best is not None and len(states) > best_n:
+        restore(best)
     # anything still contested is taken off rather than left shorted
     over, states = overused()
     with open(os.path.join(BUILD, 'contested.txt'), 'w') as fh:
@@ -897,15 +1035,27 @@ def route_all(max_iter=60):
         for n in sorted(netset):
             if len(comps_of(n)) > 1:
                 fh.write('OPEN %s: %s\n' % (NET_NAME[n], [(LNAME[r % K4 // N], nxy(r % K4 % N)) for r in comps_of(n)]))
+    dump_state(states)
+    # Only the connections that pass a contested state come off, one net of each pair: a signal net
+    # before a supply net, then the net that loses the fewest connections.  The rest of both nets
+    # stays, so what is left open is a handful of short connections.
     dropped = []
     while over:
-        net = max(over, key=lambda n: sum(1 for s in MINE[n]['states'] if occ[s] > 1))
+        hit = {}
+        for n in over:
+            bad = {s for s in MINE[n]['states'] if occ[s] > 1}
+            hit[n] = [p_ for p_ in MINE[n]['paths'] if not bad.isdisjoint(path_states(p_))]
+        net = min(over, key=lambda n: (n in power, len(hit[n]), n))
+        gone = set(map(id, hit[net]))
+        keep = [p_ for p_ in MINE[net]['paths'] if id(p_) not in gone]
         rip(net)
-        dropped.append(NET_NAME[net])
+        for p_ in keep:
+            commit(net, p_)
+        dropped.append('%s (%d)' % (NET_NAME[net], len(hit[net])))
         over, states = overused()
     left = {NET_NAME[n]: len(comps_of(n)) for n in netset if len(comps_of(n)) > 1}
-    print('routed: %d connections, %d nets taken off again, %d nets open, %.1f M node visits, %.0f s' % (
-        stats['conn'], len(dropped), len(left), stats['pops'] / 1e6, time.time() - t0))
+    print('routed: %d connections, taken off again: %s, %d nets open, %.1f M node visits, %.0f s' % (
+        stats['conn'], ', '.join(dropped) or 'none', len(left), stats['pops'] / 1e6, time.time() - t0))
     return left
 
 
@@ -1013,13 +1163,98 @@ def emit_footprint(ref):
             a = (float(at[3]) if len(at) > 3 else 0.0) + rot
             at[3:] = [a]
         (tail if it[0] == 'model' else out).append(it)
-    for k in ('MPN', 'Manufacturer', 'LCSC'):
-        if c['props'].get(k):
-            out.append([Sym('property'), k, c['props'][k], [Sym('at'), 0, 0, 0], [Sym('layer'), 'B.Fab' if back else 'F.Fab'],
+    extra = dict((k, c['props'].get(k)) for k in ('MPN', 'Manufacturer', 'LCSC'))
+    if not any(isinstance(it, list) and it[0] == 'property' and it[1] == 'Description' for it in out):
+        extra['Description'] = c['desc']
+    for k in extra:
+        if extra[k] or k != 'Description':      # the symbol's fields go on the footprint even when empty (parity)
+            out.append([Sym('property'), k, extra[k] or '', [Sym('at'), 0, 0, 0], [Sym('layer'), 'B.Fab' if back else 'F.Fab'],
                         [Sym('hide'), Sym('yes')],
                         [Sym('effects'), [Sym('font'), [Sym('size'), 1, 1], [Sym('thickness'), 0.15]]]])
     out += [[Sym('path'), c['path']], [Sym('sheetname'), c['sheetname']], [Sym('sheetfile'), c['sheetfile']]]
     return '\t' + dump(out + tail, 1)
+
+
+def prune(all_segs, all_vias):
+    """Drop copper that leads nowhere.  A track end that touches no pad, via or other track of its net
+    is cut back to the last place along the track where something does (or the track goes, if nothing
+    does); a via with copper on fewer than two layers goes (the patterns' optional vias the router did
+    not use, the MCU stubs it went round).  Repeats until nothing more comes off."""
+    EPS = 1e-6
+    pads = {}
+    for ref in PL:
+        for p in pads_abs(ref):
+            if p['net'] > 0:
+                pads.setdefault(p['net'], []).append(p)
+
+    def on_pad(net, l, x, y):
+        for p in pads.get(net, ()):
+            if l in p['layers']:
+                if p['circle']:
+                    if math.hypot(x - p['x'], y - p['y']) <= p['hw'] + EPS:
+                        return True
+                elif abs(x - p['x']) <= p['hw'] + EPS and abs(y - p['y']) <= p['hh'] + EPS:
+                    return True
+        return False
+
+    by_net = {}
+    for sg in all_segs:
+        by_net.setdefault(sg[5], [[], []])[0].append(sg)
+    for v_ in all_vias:
+        by_net.setdefault(v_[2], [[], []])[1].append(v_)
+    segs_out, vias_out, n_s, n_t, n_v = [], [], 0, 0, 0
+    for net, (ss, vv) in by_net.items():
+        ss, vv = list(ss), list(vv)
+        while True:
+            def touched(l, x, y, skip=None):
+                for sg in ss:
+                    if sg is not skip and sg[0] == l and d_seg(x, y, sg[1], sg[2], sg[3], sg[4]) < EPS:
+                        return True
+                return False
+
+            def end_ok(sg, x, y):
+                if on_pad(net, sg[0], x, y) or touched(sg[0], x, y, sg):
+                    return True
+                return any(abs(v_[0] - x) < EPS and abs(v_[1] - y) < EPS for v_ in vv)
+
+            def holds(sg):
+                """Where along the track (0 to 1) something of the net touches it."""
+                l, x1, y1, x2, y2, _ = sg
+                dx, dy = x2 - x1, y2 - y1
+                L2 = dx * dx + dy * dy
+                pts = [(v_[0], v_[1]) for v_ in vv]
+                for o in ss:
+                    if o is not sg and o[0] == l:
+                        pts += [(o[1], o[2]), (o[3], o[4])]
+                ts = [((x - x1) * dx + (y - y1) * dy) / L2 for x, y in pts if d_seg(x, y, x1, y1, x2, y2) < EPS]
+                n = max(1, int(math.sqrt(L2) / 0.05))
+                ts += [k / n for k in range(n + 1) if on_pad(net, l, x1 + dx * k / n, y1 + dy * k / n)]
+                return ts
+            ss2, changed = [], False
+            for sg in ss:
+                ok1, ok2 = end_ok(sg, sg[1], sg[2]), end_ok(sg, sg[3], sg[4])
+                if ok1 and ok2:
+                    ss2.append(sg)
+                    continue
+                changed = True
+                ts = holds(sg) + ([0.0] if ok1 else []) + ([1.0] if ok2 else [])
+                if not ts or max(ts) - min(ts) < EPS:
+                    n_s += 1
+                    continue
+                l, x1, y1, x2, y2, _ = sg
+                t1, t2 = min(ts), max(ts)
+                ss2.append((l, x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1, x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2, net))
+                n_t += 1
+            vv2 = [v_ for v_ in vv
+                   if sum(1 for l in range(4) if on_pad(net, l, v_[0], v_[1]) or touched(l, v_[0], v_[1])) >= 2]
+            n_v += len(vv) - len(vv2)
+            if not changed and len(vv2) == len(vv):
+                break
+            ss, vv = ss2, vv2
+        segs_out += ss
+        vias_out += vv
+    print('pruned: %d tracks cut back, %d tracks and %d vias taken off (they led nowhere)' % (n_t, n_s, n_v))
+    return segs_out, vias_out
 
 
 def write_board():
@@ -1045,6 +1280,8 @@ def write_board():
         fnum(HOLE[0]), fnum(HOLE[1]), fnum(HOLE[0] + HOLE[2]), fnum(HOLE[1]), ed, uid('hole')))
     all_segs = segs + [sg for r in MINE.values() for sg in r['segs']]
     all_vias = vias + [nxy(i) + (net,) for net, r in MINE.items() for i in r['vias']]
+    if MINE:
+        all_segs, all_vias = prune(all_segs, all_vias)
     for k_, (l, x1, y1, x2, y2, net) in enumerate(all_segs):
         o.append('\t(segment (start %s %s) (end %s %s) (width %s) (layer "%s") (net %d) (uuid "%s"))' % (
             fnum(x1), fnum(y1), fnum(x2), fnum(y2), fnum(TRACK), LNAME[l], net, uid('seg/%d' % k_)))
@@ -1052,7 +1289,7 @@ def write_board():
         o.append('\t(via (at %s %s) (size %s) (drill %s) (layers "F.Cu" "B.Cu") (net %d) (uuid "%s"))' % (
             fnum(x), fnum(y), fnum(VIA_D), fnum(VIA_H), net, uid('via/%d' % k_)))
     o.append('\t(embedded_fonts no)\n)\n')
-    with open(os.path.join(ROOT, 'Hyperplex.kicad_pcb'), 'w', encoding='utf8', newline='\n') as f:
+    with open(OUT, 'w', encoding='utf8', newline='\n') as f:
         f.write('\n'.join(o))
 
 
@@ -1074,10 +1311,10 @@ def main():
     left = {}
     if stage >= 3 and not errors:
         snapshot()
-        left = route_all()
+        left = route_all(int(sys.argv[sys.argv.index('--iters') + 1]) if '--iters' in sys.argv else 80, '--resume' in sys.argv)
         print('nets left open:', left)
     write_board()
-    print('wrote Hyperplex.kicad_pcb: %d footprints' % len(PL))
+    print('wrote %s: %d footprints' % (OUT, len(PL)))
     return 1 if errors or left else 0
 
 

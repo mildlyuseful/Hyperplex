@@ -23,7 +23,31 @@ one-sided assembly and the cheapest board options.
 The old 100-pixel / opto design, with its detailed board arrangement "S", is in git up to commit
 `11f748a`.
 
-## Resume here (handoff, 14 Nov 2026)
+## Resume here (routing checkpoint, 17 Nov 2026)
+
+The canonical board is fully routed. Fresh verification: zero DRC errors, zero unconnected items,
+zero schematic parity findings; ERC clean; all 426 schematic nets and 308 components match
+`design.py`. The fab's current rules report 36 warnings: 18 silkscreen text heights and 18 text
+thicknesses. Resolve these in the manufacturing pass (1.0 mm text height, 0.15 mm strokes).
+
+`Hyperplex.fab.json` records the four-layer, 1.6 mm board. Its outline is measured through KiCad:
+62 x 62 mm; KiCad's drill report gives a 0.3 mm smallest plated hole (821 vias, plus three 1 mm
+programming holes). Quantity 5 is a manifest default, not an order. No manufacturing exports or
+full manufacturing/datasheet/stock review have been completed. Assembly fiducials must be provided
+on the board or panel rails before ordering. Firmware and enclosure remain.
+
+Routing changes include front-layer VLOGIC rails, detector escape patterns, MCU supply-cap and
+crystal orientation fixes, wider-window routing, saved routing state, local rip-up and dangling-copper
+cleanup. `scripts/view_route.py` inspects the router's diagnostic state. `.build/route_ckpt.pkl` and
+`.build/route.pkl` are optional local caches, not committed; without them omit `--resume` and route
+from scratch. The saved canonical board is the checkpoint; do not regenerate it to resume review.
+
+The older instructions below are historical. Canonical KiCad files always live in the main project
+folder, even when code lives in a thread worktree. Use live `kicad_edit` / `kicad_ipc` for design edits;
+never run the generators against an open canonical document. A future generator experiment must
+write an explicitly named staging board with `--out`, retaining the canonical checkpoint.
+
+### Earlier schematic handoff (14 Nov 2026)
 
 The schematic for the 60-pixel design is generated, checked and on `main`. To continue in a new thread:
 
@@ -63,7 +87,7 @@ The canonical `Hyperplex.kicad_sch` is the generated schematic (never edit it by
 `design.py` or `gen_schematic.py` and regenerate). `Hyperplex.kicad_pcb` is still the blank board from the
 first commit. No firmware exists yet.
 
-## How threads share work
+## How threads share work (historical; canonical-file guidance above takes precedence)
 
 Backplane gives every thread its own git worktree under `.backplane/worktrees/<name>`, on a branch
 `backplane/<name>` made from `main`. A thread sees only what is on `main` when it starts, plus its own
@@ -83,14 +107,10 @@ commits. So:
 
 ## Status
 
-**Board in progress (16 Nov 2026, branch `board`).** The person chose: even digit spacing, 3.0 mm
-pitch, no fees dropped, "build whatever works". `scripts/gen_board.py` now writes a 62 x 62 mm board:
-placement, a hand-checked latch-cell pattern, power rails on In1, a via-free LED panel (four clips sit
-behind it) and a grid router for the rest; `scripts/check_board.py` runs KiCad's DRC. The patterns pass
-DRC. The router does not finish yet: about 90 of 750 connections stay open (LED feeds, L and X lines).
-Next: negotiated-congestion routing (`.build/patch7.py` was written for it but `.build` is not in git:
-the idea is in "Board plan"), then more row pitch if it still does not close. The sections below this
-paragraph predate the board work where they talk about size and layout.
+**Routing checkpoint complete (17 Nov 2026, branch `board`, shared to `main`).** The saved 62 x 62 mm
+board has all connections routed. DRC has zero errors and 36 silkscreen warnings with the fab's
+current rules; schematic parity and ERC pass. See the current handoff above for verification and
+remaining work. The historical design estimates below do not describe the final placement.
 
 Last updated: 14 Nov 2026. The 60-pixel redesign is applied to `design.py`, the footprint library and
 the schematic, and verified (netlist matches pin for pin, ERC clean, drawing looked at). Parts, cost and
@@ -107,8 +127,8 @@ folder (no worktree) and `main` was fast-forwarded to it.
 | `scripts/gen_schematic.py` (writes root + group sheet + project symbol library) | done for the 60-pixel design |
 | Verify schematic: netlist export vs `design.py`, ERC, look at plots | done: netlist matches pin for pin, ERC clean, every block looked at |
 | Project footprint library `Hyperplex.pretty` | done: 10 stock footprints copied; clip, UPDI pads and X2-DFN2010-8 drawn from datasheets. The X2-DFN2010-8 has not been looked at in a render yet |
-| Board: outline, placement, routing (scripted, regular structure) | **next**: write `scripts/gen_board.py` and `scripts/check_board.py` per "Board plan". Waiting on the person's answers on pixel pitch and board size (see "Open questions"). Also still to do there: set the project's design rules and net class (clearance 0.125, track 0.127, via 0.45 / 0.3, copper to edge 0.3) in `Hyperplex.kicad_pro`, which still has KiCad's defaults |
-| DRC against the fab's limits, fab file `Hyperplex.fab.json` | todo (the fab file needs a measured outline, so it comes with the board) |
+| Board: outline, placement, routing (scripted, regular structure) | done: 62 x 62 mm, 308 footprints, no open connections or DRC errors |
+| DRC against the fab's limits, fab file `Hyperplex.fab.json` | current fab rules and measured fab file saved; 36 silkscreen warnings remain; full manufacturing review still due |
 | Firmware (playlist, clock, crossplex driver, pixel table) | todo, not started |
 | Mechanical (window, grid mask, back shell in `mech/`) | todo, not started |
 

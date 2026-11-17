@@ -156,9 +156,13 @@ def x2dfn2010():
 def trim_switch(s):
     """Alps' own land pattern puts the two outer terminal lands 0.075 mm from the guide-boss holes.
     A fab keeps copper 0.2 mm from an unplated hole, so the lands are shortened by 0.4 mm at the
-    hole end (1.8 -> 1.4 mm long): 0.21 mm from the holes."""
+    hole end (1.8 -> 1.4 mm long): 0.21 mm from the holes.  The two frame lands are 0.15 mm from the
+    holes: they lose 0.1 mm on the hole side (0.9 -> 0.8 mm), leaving 0.25 mm."""
     pat = re.compile(r'(\(pad "1" smd roundrect\s*\(at -?1\.225 )-0\.9(\)\s*\(size 0\.75 )1\.8\)')
     s, n = pat.subn(r'\g<1>-1.1\g<2>1.4)', s)
+    assert n == 2, n
+    pat = re.compile(r'(\(pad "MP" smd roundrect\s*\(at -?1\.85 )1\.05(\)\s*\(size 1\.3 )0\.9\)')
+    s, n = pat.subn(r'\g<1>1.1\g<2>0.8)', s)
     assert n == 2, n
     return 'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', s
 

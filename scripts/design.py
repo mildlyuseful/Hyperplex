@@ -123,8 +123,12 @@ def arr(e):
 
 # LED series resistors: RN1..RN15, four pixels each: LED_RES above.
 # Crossplex pin resistors: the same 1 k array.  RN16 serves X1..X4, RN17 X5 and X6.
-PIN_RES = {X: ('RN%d' % (16 + (X - 1) // 4), (X - 1) % 4 + 1) for X in PINS}
-PIN_RES_SPARE = [('RN17', 3), ('RN17', 4)]
+# The elements follow the order in which the MCU's pins come round its corners, so the six PA tracks
+# reach the arrays on the front layer without crossing (no via fits there: a clip is behind):
+# RN16 above the MCU takes pins 2, 1, 20 (PA3, PA2, PA1), RN17 below it pins 5, 6, 7 (PA4, PA5, PA6).
+PIN_RES = {3: ('RN16', 1), 2: ('RN16', 2), 1: ('RN16', 3),
+           4: ('RN17', 4), 5: ('RN17', 3), 6: ('RN17', 2)}
+PIN_RES_SPARE = [('RN16', 4), ('RN17', 1)]
 
 # ---- detector channels --------------------------------------------------------------------
 CHANNELS = [(x, y) for x in PINS for y in PINS if x != y]          # 30, ordered by base then emitter
