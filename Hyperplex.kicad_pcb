@@ -27160,13 +27160,13 @@
 		(uuid "6cbb89d8-2f6b-5693-adc5-dc296058590a")
 		(transform
 			(translate 11 17.25)
-			(rotate 90)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Chip Resistor Network, ROHM MNR04 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN1"
-			(at 0 -2.1 90)
+			(at -2.1 0 0)
 			(layer "F.Fab")
 			(uuid "18d90665-ad75-4785-bc97-833f088fdaba")
 			(effects
@@ -27177,7 +27177,7 @@
 			)
 		)
 		(property "Value" "1kR x4"
-			(at 0 2.1 90)
+			(at 2.1 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "98400597-00ec-439c-8a40-342f020a6140")
@@ -27189,7 +27189,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27202,7 +27202,7 @@
 			)
 		)
 		(property "Description" "Resistor array 4 x 0402, 1 k 5%"
-			(at 0 0 90)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -27210,6 +27210,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbd44329-a1f5-4fdd-8bc6-0b492d996cab")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -27254,59 +27266,11 @@
 		(path "/f5161d11-d05a-5b9b-af35-880fc619e34c/4a4cce66-8198-5959-93c9-fa5e1576ec86")
 		(sheetname "/Group 1 (pixels 1 to 50)/")
 		(sheetfile "pixels10.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "8" "1")
-			)
-			(unit
-				(name "B")
-				(pins "7" "2")
-			)
-			(unit
-				(name "C")
-				(pins "6" "3")
-			)
-			(unit
-				(name "D")
-				(pins "5" "4")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.25 -1.18)
-			(end -0.25 -1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "96f52ee1-82fa-407a-b283-b6fe5e15130d")
-		)
-		(fp_line
-			(start 0.25 1.18)
-			(end -0.25 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1c7077ae-a820-462f-874b-57cb5cf63540")
-		)
-		(fp_line
-			(start -1 -1.25)
-			(end -1 1.25)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "a7da1e37-0339-4413-990f-16d9c228d3c4")
-		)
-		(fp_line
-			(start -1 -1.25)
-			(end 1 -1.25)
+			(start -1.25 1)
+			(end -1.25 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -27315,18 +27279,18 @@
 			(uuid "5f998713-6f4e-49f7-976c-bc4e77b5866c")
 		)
 		(fp_line
-			(start 1 1.25)
-			(end -1 1.25)
+			(start -1.25 1)
+			(end 1.25 1)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "37b23844-848b-4e93-9d94-5f97a5a60bd8")
+			(uuid "a7da1e37-0339-4413-990f-16d9c228d3c4")
 		)
 		(fp_line
-			(start 1 1.25)
-			(end 1 -1.25)
+			(start 1.25 -1)
+			(end -1.25 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -27335,28 +27299,18 @@
 			(uuid "bd2ab5c2-223d-4173-9c64-4ef6a8991497")
 		)
 		(fp_line
-			(start -0.5 -1)
-			(end 0.5 -1)
+			(start 1.25 -1)
+			(end 1.25 1)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "9c7090f0-4abd-49f2-8a2b-7bf7c7c67820")
+			(layer "F.CrtYd")
+			(uuid "37b23844-848b-4e93-9d94-5f97a5a60bd8")
 		)
 		(fp_line
-			(start -0.5 1)
-			(end -0.5 -1)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "4fec7c5b-74b5-4458-9530-65de3b387179")
-		)
-		(fp_line
-			(start 0.5 -1)
-			(end 0.5 1)
+			(start -1 -0.5)
+			(end 1 -0.5)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -27365,8 +27319,18 @@
 			(uuid "21fd21a6-d36a-48f7-9027-957c57a29e2f")
 		)
 		(fp_line
-			(start 0.5 1)
-			(end -0.5 1)
+			(start -1 0.5)
+			(end -1 -0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9c7090f0-4abd-49f2-8a2b-7bf7c7c67820")
+		)
+		(fp_line
+			(start 1 -0.5)
+			(end 1 0.5)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -27374,8 +27338,18 @@
 			(layer "F.Fab")
 			(uuid "91a7f30c-3997-41ae-9510-41ae3bc55179")
 		)
+		(fp_line
+			(start 1 0.5)
+			(end -1 0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4fec7c5b-74b5-4458-9530-65de3b387179")
+		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "819c199b-b880-4d13-baac-043ed7a36fdb")
 			(effects
@@ -27386,7 +27360,7 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -0.5 -0.75 90)
+			(at -0.75 0.5 90)
 			(size 0.5 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(RN1A-R1.1)")
@@ -27395,7 +27369,7 @@
 			(uuid "3e5a532d-8ca4-512d-8c33-dd6f503cb8a3")
 		)
 		(pad "2" smd rect
-			(at -0.5 -0.25 90)
+			(at -0.25 0.5 90)
 			(size 0.5 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(RN1B-R2.1)")
@@ -27404,7 +27378,7 @@
 			(uuid "3763ec20-afa0-5c5b-93ae-25ad8e3608f6")
 		)
 		(pad "3" smd rect
-			(at -0.5 0.25 90)
+			(at 0.25 0.5 90)
 			(size 0.5 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(RN1C-R3.1)")
@@ -27413,7 +27387,7 @@
 			(uuid "48cf9838-cedf-5042-ae84-d006e66cee09")
 		)
 		(pad "4" smd rect
-			(at -0.5 0.75 90)
+			(at 0.75 0.5 90)
 			(size 0.5 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(RN1D-R4.1)")
@@ -27422,7 +27396,7 @@
 			(uuid "3e87baca-5f1a-51f9-84ac-ac10b407bb8a")
 		)
 		(pad "5" smd rect
-			(at 0.5 0.75 90)
+			(at 0.75 -0.5 90)
 			(size 0.5 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D13-A)")
@@ -27431,7 +27405,7 @@
 			(uuid "d8406a71-7888-55ce-9916-881e64b5ceb6")
 		)
 		(pad "6" smd rect
-			(at 0.5 0.25 90)
+			(at 0.25 -0.5 90)
 			(size 0.5 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D25-A)")
@@ -27440,7 +27414,7 @@
 			(uuid "ed7ca537-2b08-5b5c-b7c7-0929ee88f04d")
 		)
 		(pad "7" smd rect
-			(at 0.5 -0.25 90)
+			(at -0.25 -0.5 90)
 			(size 0.5 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D37-A)")
@@ -27449,7 +27423,7 @@
 			(uuid "b73a4a95-9c80-5e50-9412-71016be71cdc")
 		)
 		(pad "8" smd rect
-			(at 0.5 -0.75 90)
+			(at -0.75 -0.5 90)
 			(size 0.5 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(D49-A)")
@@ -79899,7 +79873,7 @@
 	(segment
 		(start 5.695424 60.25)
 		(end 5.021963 59.576539)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "0011510f-8db7-4730-9762-c2b0c3b82d16")
@@ -79915,7 +79889,7 @@
 	(segment
 		(start 8.35 62.775)
 		(end 5.825 60.25)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "11d3a96c-a4a3-4815-8cb3-d0860bb06a97")
@@ -79923,7 +79897,7 @@
 	(segment
 		(start 50.925 62.775)
 		(end 50 62.775)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "20598a30-fbcf-4ff9-86c2-b8fe63a968c7")
@@ -79937,17 +79911,9 @@
 		(uuid "4984fc29-4daf-4af9-b784-5a6601ce9aa0")
 	)
 	(segment
-		(start 50.775 62)
-		(end 51.7 62)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/VBUS")
-		(uuid "55bc5dd2-fdfe-4d39-853a-9a62f54d3738")
-	)
-	(segment
 		(start 5.338882 57.595795)
 		(end 5.825 57.25)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "5ea26768-dadd-49b4-8bdd-fb13299cf76a")
@@ -79955,7 +79921,7 @@
 	(segment
 		(start 5.021963 59.576539)
 		(end 5.021963 57.912714)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "6d67db90-2ba1-4d18-aaed-9a68e31dd948")
@@ -79963,7 +79929,7 @@
 	(segment
 		(start 5.021963 57.912714)
 		(end 5.338882 57.595795)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "718401e1-aae8-4e46-be0a-912d9df97e96")
@@ -79971,7 +79937,7 @@
 	(segment
 		(start 50 62.775)
 		(end 8.35 62.775)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "ad8355d4-cd28-48d4-b09b-02719e1e4c99")
@@ -79987,7 +79953,7 @@
 	(segment
 		(start 51.7 62)
 		(end 50.925 62.775)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "d3410156-1267-4688-a1bf-c6e654922642")
@@ -79995,7 +79961,7 @@
 	(segment
 		(start 5.825 60.25)
 		(end 5.695424 60.25)
-		(width 0.125)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "/VBUS")
 		(uuid "dd70e28e-eb3a-4f3d-8518-167e3b8450a4")
