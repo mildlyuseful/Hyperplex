@@ -3,9 +3,12 @@
 Stock footprints are copied unchanged from the KiCad 9 libraries (with their 3D models, so the project
 is self-contained).  Three footprints are drawn here from the datasheets:
 
-  BatteryClip_MY-LR44-02     MYOUNG MY-LR44-02 clip (drawing MY-CP-0245, "PCB Layout Diagram")
+  USB_C_Receptacle_ShouHan_TYPE-C-6P  SHOU HAN TYPE-C 6P power-only receptacle (drawing 1006-FGBXXX)
   UPDI_Pads_1x03_P2.54mm     three plated holes for programming
   X2-DFN2010-8_2x1mm_P0.5mm  Diodes 74LVC2G00HD4-7 (DS37926, suggested pad layout)
+
+(BatteryClip_MY-LR44-02 was drawn here until 17 Nov 2026, when the SR44 cells gave way to USB-C:
+see git history.)
 
 Run:  py -3.11 gen_footprints.py
 """
@@ -65,7 +68,7 @@ def text(s, x, y, layer, size=1.0, rot=0):
         s, x, y, rot, layer, size, size, size * 0.15)
 
 
-def battery_clip():
+def _battery_clip_retired():
     """MY-LR44-02.  Origin: cell centre.  The clip (cell +) stands on three legs: -Y, +Y and -X, at
     6.45 mm from the centre (datasheet lands 2.2 x 0.8 mm).  The +X side is open: the cell slides in
     from there.  The cell's negative face rests on the round centre pad.
@@ -104,18 +107,50 @@ def battery_clip():
     return n, '\n'.join(o)
 
 
+def usb_c_6p():
+    """SHOU HAN TYPE-C 6P (the fab's C456012), a power-only, top-mount, right-angle receptacle.
+
+    Origin: the middle of the four shell slots' rectangle, shifted so the numbers below are the
+    fab's own footprint for the part (TYPE-C-SMD_TYPE-C-6P_1) turned 180 degrees: the mouth faces -Y,
+    the board edge.  It agrees with the maker's recommended PCB layout (drawing 1006-FGBXXX): signal
+    lands on a 1.0 mm pitch (CC +-0.5, VBUS +-1.5, GND +-2.7 mm), shell slots 8.64 mm apart across and
+    3.80 mm along, slot 0.6 x 1.4 mm in a 1.1 x 1.9 mm land.  The mouth stands 2.60 mm in front of the
+    front slots, at y = -4.625; place the board edge at y = -4.0 so the mouth sits 0.6 mm proud of it.
+    The shell (pad S1) is tied to GND in the schematic."""
+    n = 'USB_C_Receptacle_ShouHan_TYPE-C-6P'
+    o = header(n, 'SHOU HAN TYPE-C 6P USB-C power-only receptacle, top mount, horizontal; board edge at y=-4.0',
+               'USB C Type-C receptacle power-only 6P', 'through_hole', -6.2, 4.2)
+    for num, x, w in (('A5', 0.5, 0.7), ('B5', -0.5, 0.7), ('A9', -1.5, 0.7), ('B9', 1.5, 0.7),
+                      ('A12', -2.7, 0.8), ('B12', 2.7, 0.8)):
+        o.append('	(pad "%s" smd rect (at %g 2.025) (size %g 1.2) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, w))
+    for x in (-4.32, 4.32):
+        for y in (-2.025, 1.775):
+            o.append('	(pad "S1" thru_hole oval (at %g %g) (size 1.1 1.9) (drill oval 0.6 1.4) '
+                     '(layers "*.Cu" "*.Mask"))' % (x, y))
+    # silkscreen: the body's sides between the slot lands, clear of all copper
+    for x in (-4.6, 4.6):
+        o.append(line(x, -0.85, x, 0.6, 'F.SilkS', 0.15))
+    o.append(rect(-4.47, -4.625, 4.47, 2.175, 'F.Fab', 0.1))
+    o.append(line(-5.5, -4.0, 5.5, -4.0, 'Dwgs.User', 0.1))
+    o.append(text('board edge', 0, -3.4, 'Dwgs.User', 0.5))
+    o.append(text('${REFERENCE}', 0, 0, 'F.Fab', 0.8))
+    o.append(rect(-4.95, -4.9, 4.95, 2.9, 'F.CrtYd', 0.05))
+    o.append('\t(embedded_fonts no)\n)\n')
+    return n, '\n'.join(o)
+
+
 def updi_pads():
     """Three plated holes, 2.54 mm pitch, 1.0 mm drill in 1.7 mm pads: a pin header, pogo pins or
     soldered wires.  Pad 1 UPDI (square), 2 GND, 3 VBAT."""
     n = 'UPDI_Pads_1x03_P2.54mm'
-    o = header(n, 'UPDI programming holes, 1x03 2.54 mm pitch: 1 UPDI, 2 GND, 3 VBAT. Not populated',
+    o = header(n, 'UPDI programming holes, 1x03 2.54 mm pitch: 1 UPDI, 2 GND, 3 VBAT (the 3.3 V rail). Not populated',
                'UPDI programming header pogo', 'through_hole exclude_from_pos_files exclude_from_bom', -2.4, 3.6)
     for num, x, shape in (('1', -2.54, 'rect'), ('2', 0, 'circle'), ('3', 2.54, 'circle')):
         o.append('\t(pad "%s" thru_hole %s (at %g 0) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask"))'
                  % (num, shape, x))
     for s, x in (('U', -2.54), ('G', 0), ('+', 2.54)):
-        o.append(text(s, x, -1.9, 'F.SilkS', 0.8))
-        o.append(text(s, x, -1.9, 'B.SilkS', 0.8).replace('(thickness 0.12))', '(thickness 0.12)) (justify mirror)'))
+        o.append(text(s, x, -2.1, 'F.SilkS', 1.0))
+        o.append(text(s, x, -2.1, 'B.SilkS', 1.0).replace('(thickness 0.15))', '(thickness 0.15)) (justify mirror)'))
     o.append(rect(-3.81, -1.27, 3.81, 1.27, 'F.Fab', 0.1))
     # nothing is mounted here, so the courtyard is only the row of holes, on the front
     o.append(rect(-3.9, -1.4, 3.9, 1.4, 'F.CrtYd', 0.05))
@@ -170,6 +205,14 @@ def trim_switch(s):
 TRIM = {'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010': trim_switch}
 
 
+def write_one(fn):
+    """Write a single drawn footprint into Hyperplex.pretty without rebuilding the rest."""
+    name, s = fn()
+    with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
+        f.write(s)
+    return name
+
+
 def main():
     os.makedirs(PRETTY, exist_ok=True)
     os.makedirs(SHAPES, exist_ok=True)
@@ -196,7 +239,7 @@ def main():
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(s)
         made.add(name)
-    for name, s in (battery_clip(), updi_pads(), x2dfn2010()):
+    for name, s in (usb_c_6p(), updi_pads(), x2dfn2010()):
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(s)
         made.add(name)

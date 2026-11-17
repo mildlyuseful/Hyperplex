@@ -171,6 +171,10 @@ def group_caps(X):
 
 C_GATE, C_MCU, C_VBAT, C_VLOGIC, C_XTAL = 'C31', 'C32', 'C33', 'C34', ('C35', 'C36')
 R_PWR_PU, R_LED_PD, R_GATE = 'R1', 'R2', 'R3'
+# USB-C power (17 Nov 2026, replaces the six SR44 cells): J2 receptacle, R4/R5 the 5.1 k CC
+# pull-downs that make any USB-C source give 5 V, U122 a 3.3 V LDO, C37 its input and C38 its output
+# capacitor.  The regulated rail keeps the name VBAT so the routed board's nets stay as they are.
+USB_REF, LDO_REF, R_CC, C_VBUS, C_LDO = 'J2', 'U122', ('R4', 'R5'), 'C37', 'C38'
 
 # ---- parts --------------------------------------------------------------------------------
 # key: (value, footprint, MPN, manufacturer, order code, description)
@@ -203,9 +207,12 @@ PARTS = {
                'N-channel MOSFET 30 V, SOT-23'),
     'pfet':   ('AO3401A', FP + 'SOT-23', 'AO3401A', 'Alpha & Omega Semiconductor', 'C15127',
                'P-channel MOSFET 30 V, SOT-23'),
-    'cell':   ('SR44', FP + 'BatteryClip_MY-LR44-02', 'MY-LR44-02', 'MYOUNG', 'C2902345',
-               'SR44/LR44 cell clip, back side, hand-soldered'),
-    'updi':   ('UPDI', FP + 'UPDI_Pads_1x03_P2.54mm', '', '', '', 'UPDI programming holes: 1 UPDI, 2 GND, 3 VBAT'),
+    'usbc':   ('USB-C 5V', FP + 'USB_C_Receptacle_ShouHan_TYPE-C-6P', 'TYPE-C 6P', 'SHOU HAN', 'C456012',
+               'USB-C power-only receptacle, 6 pins, top mount'),
+    'ldo':    ('AP2210N-3.3', FP + 'SOT-23', 'AP2210N-3.3TRG1', 'Diodes Incorporated', 'C155508',
+               '3.3 V 300 mA LDO, 13.2 V input, reverse-current protected, SOT-23-3 (1 GND, 2 VOUT, 3 VIN)'),
+    'r5k1':   ('5.1kR', FP + 'R_0402_1005Metric', '0402WGF5101TCE', 'UNI-ROYAL', 'C25905', 'Resistor 0402 1%'),
+    'updi':   ('UPDI', FP + 'UPDI_Pads_1x03_P2.54mm', '', '', '', 'UPDI programming holes: 1 UPDI, 2 GND, 3 VBAT (3.3 V)'),
 }
 
 
@@ -250,13 +257,17 @@ def netlist():
     for p in (1, 'MP'):                      # 1 = both outer terminals, MP = both frame tabs
         add('GND', 'SW1', p)
     add('UPDI', 'J1', 1); add('GND', 'J1', 2); add('VBAT', 'J1', 3)
-    # cells: three strings of two
-    for s in range(3):
-        hi, lo = 'BT%d' % (2 * s + 1), 'BT%d' % (2 * s + 2)
-        add('VBAT', hi, 1)
-        add('BMID%d' % (s + 1), hi, 2)
-        add('BMID%d' % (s + 1), lo, 1)
-        add('GND', lo, 2)
+    # USB-C power: 5 V from any source (5.1 k on each CC), 3.3 V LDO onto VBAT
+    for p in ('A9', 'B9'):
+        add('VBUS', USB_REF, p)
+    for p in ('A12', 'B12', 'S1'):
+        add('GND', USB_REF, p)
+    add('CC1', USB_REF, 'A5'); add('CC2', USB_REF, 'B5')
+    add('CC1', R_CC[0], 1); add('GND', R_CC[0], 2)
+    add('CC2', R_CC[1], 1); add('GND', R_CC[1], 2)
+    add('VBUS', LDO_REF, 3); add('VBAT', LDO_REF, 2); add('GND', LDO_REF, 1)
+    add('VBUS', C_VBUS, 1); add('GND', C_VBUS, 2)
+    add('VBAT', C_LDO, 1); add('GND', C_LDO, 2)
     # VLOGIC high-side switch (P-FET: 1 gate, 2 source, 3 drain), active-low enable, soft start
     add('nPWR_EN', R_PWR_PU, 1); add('VBAT', R_PWR_PU, 2)
     add('nPWR_EN', R_GATE, 1); add('Q31.G', R_GATE, 2)
@@ -347,6 +358,12 @@ def check():
 
 
 # ---- detector operating point ---------------------------------------------------------------
+# Supply since 17 Nov 2026: a 3.3 V LDO from USB-C (VBAT is that rail).  At 3.135-3.465 V the
+# commanded PNPs saturate with a forced gain of 1.3-3.9.  Each L line falls through its 10 k pull-down
+# into eight gate inputs (~20-30 pF), far slower than the 74LVC's 10 ns/V recommendation, but only the
+# decoder whose two inputs were both high (the latch just written) can glitch on that edge, so a glitch
+# repeats the same set/clear.  Firmware must leave >= 5 us with all PA1..PA6 as inputs between commands.
+# ---------------------------------------------------------------
 R_PIN = 1000.0          # crossplex pin resistor
 R_C = 5000.0            # NPN collector -> PNP base (two 10 k in parallel)
 R_BE = 10000.0          # PNP base -> VLOGIC

@@ -12,7 +12,7 @@
   },
   "features": {
     "width_mm": 62,
-    "height_mm": 67,
+    "height_mm": 64,
     "min_drill_mm": 0.3
   }
 }

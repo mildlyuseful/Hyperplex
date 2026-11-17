@@ -23,7 +23,43 @@ one-sided assembly and the cheapest board options.
 The old 100-pixel / opto design, with its detailed board arrangement "S", is in git up to commit
 `11f748a`.
 
-## Resume here (routing checkpoint, 17 Nov 2026)
+## Resume here (USB-C revision, 17 Nov 2026)
+
+Changes made after the HOLD review, keeping the crossplex/latch architecture unchanged:
+
+1. **Power: USB-C instead of six SR44 cells.** J2 SHOU HAN TYPE-C 6P (C456012, footprint drawn in
+   `gen_footprints.usb_c_6p`, checked against drawing 1006-FGBXXX and the fab's footprint), R4/R5 5.1 k CC
+   pull-downs (5 V from any source, no PD), U122 AP2210N-3.3 LDO (C155508, SOT-23-3: 1 GND, 2 VOUT, 3 VIN;
+   13.2 V input, reverse-current protected so a UPDI programmer may power the 3.3 V rail), C37/C38 10 uF.
+   The regulated rail keeps the net name **VBAT** so the routed nets stay put. BT1-BT6 and their nets removed.
+2. **Board:** 62 x 64 mm (bottom edge 2 mm lower than the original 62 mm); the keyring hole is gone and J2
+   lies sideways in that corner at (4, 58.75) rot 90, mouth 0.6 mm proud of the LEFT edge; bottom-left
+   corner radius 0.5 mm. R4/R5 beside J2; U122/C37/C38 in the bottom strip at x 50-56; VBUS runs along the
+   bottom on F.Cu (0.25 mm); VBAT rerouted from the LDO at 0.25 mm. GND pour on In1, In2 and B.Cu ("GND pour", 0.2 mm clearance, thermal reliefs). All clip
+   stubs removed. J1 legend now 1.0 mm / 0.15 mm; J1 marked DNP and out of BOM and position files.
+3. **Detector edge rate:** at 3.3 V +-5 % the commanded PNPs saturate hard (forced gain 1.3-3.9). The slow
+   10 k fall only reaches the one decoder whose two inputs were both high, i.e. the latch being written, so
+   any glitch repeats the same command. Firmware rule: >= 5 us all-pins-input dead time between commands,
+   write DIR in one store.
+
+Verification at this point: DRC 0 violations / 0 unconnected / 0 parity (fab rules), ERC clean,
+`check_schematic.py`: 426 nets, 308 components, MATCHES design.py. design_review (order): ok, 0 errors.
+Still open: **no firmware**; crystal startup and the whole board are untested on hardware; the clock
+loses time when unplugged; HASL kept (ENIG would be flatter for 120 DFN2010 + QFN-20, costs more).
+
+## Earlier checkpoint (routing, 17 Nov 2026)
+
+**Pre-order review, 17 Nov 2026: HOLD.** See `.backplane/review.md` and
+`.backplane/functional-review.md`. Copper/ERC checks pass and the live board matches all 416
+functional nets; all 120 ideal commands select the intended pixel. This does not qualify the
+analog detector: its 10 kΩ pull-down and eight NAND inputs produce an estimated 153 ns/V fall
+through the input threshold region, against a 10 ns/V recommendation at 3 V. Supply/return
+qualification, minimum battery voltage, crystal startup, firmware and the assembly handoff remain
+open. No board or schematic geometry was changed in the review. C35/C36 are now 6.8 pF in the
+saved design; old 10 pF passages below are historical. The present 7 pF crystal is retained; the
+MCU also specifies a 12.5 pF case with a tighter ESR limit, so load capacitance alone is not a
+valid reason to reject or accept a replacement. The six hand-fitted clips are excluded from
+placement but still present in the board BOM; explicitly omit them from the fab assembly BOM.
 
 The canonical board is fully routed. Fresh verification: zero DRC errors, zero unconnected items,
 zero schematic parity findings; ERC clean; all 426 schematic nets and 308 components match
