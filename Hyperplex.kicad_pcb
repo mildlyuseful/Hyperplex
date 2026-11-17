@@ -12845,7 +12845,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "11e78abb-ba1b-4aef-9917-d4974dc64466")
+			(uuid "059e6eb4-19e5-49d9-bc72-98c885f947fd")
 			(effects
 				(font
 					(size 1 1)
@@ -12857,7 +12857,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "263de087-c76e-4e7b-89dd-03d0c8132e86")
+			(uuid "4e8236fa-8538-4c39-972a-4d75de4eb357")
 			(effects
 				(font
 					(size 1 1)
@@ -12869,7 +12869,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "473b00d2-3f8e-45e7-b721-d3d79128acc8")
+			(uuid "993edf98-1285-4eea-8a1a-ee43d79758f0")
 			(effects
 				(font
 					(size 1 1)
@@ -12881,7 +12881,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "41f29309-053e-48f9-895e-a6ced277f105")
+			(uuid "c1de2b87-68e0-4099-9170-de9574f3dfc2")
 			(effects
 				(font
 					(size 1 1)
@@ -12892,7 +12892,7 @@
 		(path "/7a1aca04-b142-5fa3-8d01-9aeed0e8716e")
 		(sheetname "/")
 		(sheetfile "Hyperplex.kicad_sch")
-		(attr through_hole exclude_from_pos_files exclude_from_bom)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start 3.9 -1.4)
@@ -118099,24 +118099,6 @@
 		(filling no)
 		(net "GND")
 		(uuid "c2baf3ac-2810-5963-a416-0c9f3a7ea81d")
-	)
-	(via
-		(at 30.75 2.75)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "GND")
-		(uuid "c49de66a-b40d-5a58-bd06-f6d96385101c")
 	)
 	(via
 		(at 8.5 37.75)
