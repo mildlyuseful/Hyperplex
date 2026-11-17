@@ -809,13 +809,42 @@
       {
         "filename": "Hyperplex.kicad_sch",
         "name": "Hyperplex",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "6ee62bb2-73b4-48c8-9b40-8bcdcd06e942"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "6ee62bb2-73b4-48c8-9b40-8bcdcd06e942",
+      "Hyperplex"
+    ],
+    [
+      "f5161d11-d05a-5b9b-af35-880fc619e34c",
+      "Group 1 (pixels 1 to 50)"
+    ],
+    [
+      "63ac7e25-8073-50b8-b333-fe8ec0a8b516",
+      "Group 2 (pixels 5 to 54)"
+    ],
+    [
+      "dc2d3643-82f7-5873-9223-6ead99b7b965",
+      "Group 3 (pixels 9 to 58)"
+    ],
+    [
+      "5ee49773-596f-5834-910d-3aad9bf0bde0",
+      "Group 4 (pixels 3 to 52)"
+    ],
+    [
+      "cee6121a-ea28-5c96-bc1b-7b1730d07e33",
+      "Group 5 (pixels 7 to 56)"
+    ],
+    [
+      "f3d09cb4-de85-5cb6-a63a-f57f96bd4d22",
+      "Group 6 (pixels 11 to 60)"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
