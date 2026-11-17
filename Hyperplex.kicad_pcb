@@ -119441,14 +119441,6 @@
 		(uuid "4982c04c-ff8a-5834-8525-b3ab9b91905c")
 	)
 	(segment
-		(start 30.75 20.25)
-		(end 30.75 2.75)
-		(width 0.125)
-		(layer "In1.Cu")
-		(net "GND")
-		(uuid "4f5a4071-bec8-55cf-b5c1-b188b626716d")
-	)
-	(segment
 		(start 10.692432 62.497432)
 		(end 11.116933 62.497432)
 		(width 0.125)
