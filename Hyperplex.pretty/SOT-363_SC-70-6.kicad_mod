@@ -25,24 +25,6 @@
 		)
 	)
 	(attr smd)
-	(fp_line
-		(start -0.599252 -1.11)
-		(end 0.735 -1.11)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 0.735 1.11)
-		(end -0.735 1.11)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
 	(fp_poly
 		(pts
 			(xy -0.89 -1.12)
@@ -50,7 +32,7 @@
 			(xy -0.75 -1.31)
 		)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(fill yes)
