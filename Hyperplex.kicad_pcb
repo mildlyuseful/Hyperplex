@@ -116481,24 +116481,6 @@
 		(uuid "366b4745-2cf8-5bd0-bfb2-a2172bd3ea95")
 	)
 	(via
-		(at 30.75 20.25)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "GND")
-		(uuid "38d528bc-08e9-568f-8af3-59a2ed4e99ff")
-	)
-	(via
 		(at 36.5 32)
 		(size 0.45)
 		(drill 0.3)
