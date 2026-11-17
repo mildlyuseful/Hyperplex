@@ -369,8 +369,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 24.1)
-			(end 25.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -1071,8 +1071,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 29.85)
-			(end 13.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -1554,8 +1554,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 26.6)
-			(end 21.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -2375,8 +2375,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 24.1)
-			(end 49.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -3364,8 +3364,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 38.1)
-			(end 37.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -3628,8 +3628,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 24.1)
-			(end 9.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4111,8 +4111,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 38.1)
-			(end 29.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4543,8 +4543,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 26.6)
-			(end 9.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5145,8 +5145,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 29.85)
-			(end 57.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5409,8 +5409,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 41.35)
-			(end 21.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6060,8 +6060,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 26.6)
-			(end 29.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6324,8 +6324,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 29.85)
-			(end 1.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6807,8 +6807,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 43.85)
-			(end 13.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7458,8 +7458,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 26.6)
-			(end 33.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7722,8 +7722,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 29.85)
-			(end 25.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7986,8 +7986,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 35.6)
-			(end 21.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -10091,8 +10091,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 32.35)
-			(end 37.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -10812,8 +10812,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 43.85)
-			(end 1.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11584,8 +11584,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 35.6)
-			(end 37.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -12016,8 +12016,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 41.35)
-			(end 53.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13129,8 +13129,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 29.85)
-			(end 37.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -14577,8 +14577,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 24.1)
-			(end 37.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -15347,8 +15347,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 41.35)
-			(end 29.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -15900,8 +15900,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 32.35)
-			(end 45.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -16164,8 +16164,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 29.85)
-			(end 21.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -16428,8 +16428,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 29.85)
-			(end 53.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -16692,8 +16692,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 26.6)
-			(end 57.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -16956,8 +16956,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 24.1)
-			(end 57.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -17847,8 +17847,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 24.1)
-			(end 33.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -18111,8 +18111,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 26.6)
-			(end 1.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -18375,8 +18375,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 41.35)
-			(end 13.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -19385,8 +19385,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 41.35)
-			(end 25.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -19649,8 +19649,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 29.85)
-			(end 5.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -20261,8 +20261,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 43.85)
-			(end 21.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -20525,8 +20525,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 41.35)
-			(end 17.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -21242,8 +21242,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 35.6)
-			(end 49.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -21506,8 +21506,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 35.6)
-			(end 1.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -22490,8 +22490,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 26.6)
-			(end 25.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -22754,8 +22754,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 43.85)
-			(end 49.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -23354,8 +23354,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 29.85)
-			(end 33.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -23618,8 +23618,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 26.6)
-			(end 5.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -24607,8 +24607,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 32.35)
-			(end 5.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -25160,8 +25160,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 35.6)
-			(end 17.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -26100,8 +26100,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 26.6)
-			(end 53.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -26702,8 +26702,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 38.1)
-			(end 57.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -27705,8 +27705,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 41.35)
-			(end 49.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -28407,8 +28407,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 43.85)
-			(end 17.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -30025,8 +30025,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 24.1)
-			(end 41.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -31084,8 +31084,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 24.1)
-			(end 45.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -31512,8 +31512,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 43.85)
-			(end 45.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -32114,8 +32114,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 32.35)
-			(end 13.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -32378,8 +32378,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 35.6)
-			(end 9.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -32642,8 +32642,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 26.6)
-			(end 13.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -32906,8 +32906,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 35.6)
-			(end 57.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -34135,8 +34135,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 32.35)
-			(end 41.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -34567,8 +34567,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 41.35)
-			(end 57.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -35558,8 +35558,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 35.6)
-			(end 5.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -36111,8 +36111,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 26.6)
-			(end 17.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -36375,8 +36375,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 32.35)
-			(end 57.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -36639,8 +36639,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 24.1)
-			(end 1.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -36903,8 +36903,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 32.35)
-			(end 25.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -37386,8 +37386,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 38.1)
-			(end 45.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -37650,8 +37650,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 43.85)
-			(end 25.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -37914,8 +37914,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 24.1)
-			(end 29.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -38178,8 +38178,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 38.1)
-			(end 53.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -38442,8 +38442,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 32.35)
-			(end 33.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -38706,8 +38706,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 29.85)
-			(end 45.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -38970,8 +38970,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 26.6)
-			(end 41.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -40318,8 +40318,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 43.85)
-			(end 41.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -40871,8 +40871,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 24.1)
-			(end 21.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -41592,8 +41592,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 29.85)
-			(end 17.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -42364,8 +42364,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 38.1)
-			(end 1.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -42628,8 +42628,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 29.85)
-			(end 29.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -43717,8 +43717,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 35.6)
-			(end 25.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -44657,8 +44657,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 32.35)
-			(end 17.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -44921,8 +44921,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 38.1)
-			(end 9.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -47315,8 +47315,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 29.85)
-			(end 9.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -49001,8 +49001,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 32.35)
-			(end 21.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -49601,8 +49601,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 26.6)
-			(end 45.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -51385,8 +51385,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 41.35)
-			(end 45.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -54625,8 +54625,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 38.1)
-			(end 17.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -54889,8 +54889,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 43.85)
-			(end 33.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -55153,8 +55153,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 26.6)
-			(end 37.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -55417,8 +55417,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 21.75 38.1)
-			(end 21.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -56478,8 +56478,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 32.35)
-			(end 1.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -58497,8 +58497,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 32.35)
-			(end 9.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -60608,8 +60608,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 41.35)
-			(end 5.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -61597,8 +61597,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 32.35)
-			(end 29.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -62150,8 +62150,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 35.6)
-			(end 41.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -62414,8 +62414,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 35.6)
-			(end 13.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -62897,8 +62897,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 35.6)
-			(end 29.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -63161,8 +63161,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 45.75 35.6)
-			(end 45.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -63882,8 +63882,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 38.1)
-			(end 5.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -64482,8 +64482,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 35.6)
-			(end 33.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -64746,8 +64746,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 26.6)
-			(end 49.825 26.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -65229,8 +65229,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 41.35)
-			(end 9.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -65493,8 +65493,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 29.75 43.85)
-			(end 29.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -65757,8 +65757,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 57.75 43.85)
-			(end 57.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -66021,8 +66021,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 41.35)
-			(end 37.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -66504,8 +66504,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 25.75 38.1)
-			(end 25.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -66768,8 +66768,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 41.35)
-			(end 41.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -67032,8 +67032,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 17.75 24.1)
-			(end 17.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -67972,8 +67972,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 41.35)
-			(end 33.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -68525,8 +68525,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 32.35)
-			(end 49.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -69127,8 +69127,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 37.75 43.85)
-			(end 37.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -69391,8 +69391,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 32.35)
-			(end 53.825 32.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -69874,8 +69874,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 43.85)
-			(end 53.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -70138,8 +70138,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 33.75 38.1)
-			(end 33.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -70402,8 +70402,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 29.85)
-			(end 41.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -71610,8 +71610,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 24.1)
-			(end 53.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -72499,8 +72499,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 38.1)
-			(end 49.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -72763,8 +72763,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 24.1)
-			(end 13.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -74141,8 +74141,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 24.1)
-			(end 5.825 24.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -75011,8 +75011,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 53.75 35.6)
-			(end 53.825 35.6)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -76623,8 +76623,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5.75 43.85)
-			(end 5.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -76887,8 +76887,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 1.75 41.35)
-			(end 1.825 41.35)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -77151,8 +77151,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 49.75 29.85)
-			(end 49.825 29.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -78052,8 +78052,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 9.75 43.85)
-			(end 9.825 43.85)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -78316,8 +78316,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 13.75 38.1)
-			(end 13.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -78580,8 +78580,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 41.75 38.1)
-			(end 41.825 38.1)
+			(center -1.25 0.85)
+			(end -1.175 0.85)
 			(stroke
 				(width 0.15)
 				(type solid)
