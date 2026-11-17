@@ -145898,5 +145898,26 @@
 		(net "VLOGIC")
 		(uuid "f1591ec8-5d28-5ce5-bb98-a7d3d783eb2b")
 	)
+	(zone
+		(net "GND")
+		(layers "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "a7705658-79a5-40f7-8efd-cb99cd782d48")
+		(name "GND pour")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0.2)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.25)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0 0) (xy 62 0) (xy 62 67) (xy 0 67)
+			)
+		)
+	)
 	(embedded_fonts no)
 )
