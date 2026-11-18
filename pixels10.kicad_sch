@@ -4803,7 +4803,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4825,7 +4825,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4836,7 +4836,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4847,7 +4847,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4858,7 +4858,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4869,7 +4869,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 360.68 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6569,7 +6569,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6580,7 +6580,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6591,7 +6591,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6602,7 +6602,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6613,7 +6613,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6624,7 +6624,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6635,7 +6635,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 55.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6872,7 +6872,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6894,7 +6894,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6905,7 +6905,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6916,7 +6916,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6927,7 +6927,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6938,7 +6938,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 106.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7024,7 +7024,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7046,7 +7046,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7057,7 +7057,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7068,7 +7068,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7079,7 +7079,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7090,7 +7090,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 233.68 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7326,7 +7326,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7348,7 +7348,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7359,7 +7359,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7370,7 +7370,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7381,7 +7381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7392,7 +7392,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 464.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7761,7 +7761,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7783,7 +7783,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7794,7 +7794,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7805,7 +7805,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7816,7 +7816,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7827,7 +7827,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 259.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8161,7 +8161,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8172,7 +8172,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8183,7 +8183,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8194,7 +8194,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8205,7 +8205,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8216,7 +8216,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8227,7 +8227,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 81.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8576,7 +8576,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8598,7 +8598,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8609,7 +8609,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8620,7 +8620,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8631,7 +8631,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8642,7 +8642,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8878,7 +8878,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8900,7 +8900,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8911,7 +8911,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8922,7 +8922,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8933,7 +8933,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8944,7 +8944,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9182,7 +9182,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9204,7 +9204,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9215,7 +9215,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9226,7 +9226,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9237,7 +9237,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9248,7 +9248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 182.88 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9466,7 +9466,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9488,7 +9488,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9499,7 +9499,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9510,7 +9510,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9521,7 +9521,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9532,7 +9532,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 132.08 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9617,7 +9617,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9639,7 +9639,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9650,7 +9650,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9661,7 +9661,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9672,7 +9672,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9683,7 +9683,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -10774,7 +10774,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10785,7 +10785,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10796,7 +10796,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10807,7 +10807,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10818,7 +10818,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10829,7 +10829,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10840,7 +10840,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 152.4 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11076,7 +11076,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11098,7 +11098,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11109,7 +11109,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11120,7 +11120,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11131,7 +11131,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11142,7 +11142,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 152.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11815,7 +11815,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11837,7 +11837,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11848,7 +11848,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11859,7 +11859,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11870,7 +11870,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11881,7 +11881,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 464.82 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -11966,7 +11966,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11988,7 +11988,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11999,7 +11999,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12010,7 +12010,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12021,7 +12021,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12032,7 +12032,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 464.82 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12117,7 +12117,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12139,7 +12139,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12150,7 +12150,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12161,7 +12161,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12172,7 +12172,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12183,7 +12183,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 360.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12269,7 +12269,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12291,7 +12291,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12302,7 +12302,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12313,7 +12313,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12324,7 +12324,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12335,7 +12335,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 157.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12572,7 +12572,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12594,7 +12594,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12605,7 +12605,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12616,7 +12616,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12627,7 +12627,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12638,7 +12638,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 360.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -12724,7 +12724,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12735,7 +12735,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12746,7 +12746,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12757,7 +12757,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12768,7 +12768,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12779,7 +12779,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -12790,7 +12790,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 30.48 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -13559,7 +13559,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13581,7 +13581,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13592,7 +13592,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13603,7 +13603,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13614,7 +13614,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13625,7 +13625,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 464.82 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13710,7 +13710,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13721,7 +13721,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13732,7 +13732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13743,7 +13743,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13754,7 +13754,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13765,7 +13765,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13776,7 +13776,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 152.4 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13861,7 +13861,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13872,7 +13872,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13883,7 +13883,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13894,7 +13894,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13905,7 +13905,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13916,7 +13916,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13927,7 +13927,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 256.54 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -14012,7 +14012,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14023,7 +14023,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14034,7 +14034,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14045,7 +14045,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14056,7 +14056,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14067,7 +14067,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14078,7 +14078,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 256.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -14617,7 +14617,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14639,7 +14639,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14650,7 +14650,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14661,7 +14661,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14672,7 +14672,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14683,7 +14683,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 48.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -15375,7 +15375,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15386,7 +15386,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15397,7 +15397,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15408,7 +15408,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15419,7 +15419,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15430,7 +15430,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15441,7 +15441,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15526,7 +15526,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15548,7 +15548,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15559,7 +15559,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15570,7 +15570,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15581,7 +15581,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15592,7 +15592,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 360.68 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -15677,7 +15677,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15688,7 +15688,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Hyperplex:X2-DFN2010-8_2x1mm_P0.5mm"
+		(property "Footprint" "Hyperplex:X2SON-8_SOT1233-2"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15699,7 +15699,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15710,7 +15710,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15721,7 +15721,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GXX"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15732,7 +15732,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15743,7 +15743,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546077"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15829,7 +15829,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15851,7 +15851,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15862,7 +15862,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15873,7 +15873,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15884,7 +15884,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15895,7 +15895,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 208.28 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -16586,7 +16586,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC2G00"
+		(property "Value" "74AUP2G132"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16608,7 +16608,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16619,7 +16619,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual 2-input NAND, X2-DFN2010-8"
+		(property "Description" "Dual two-input NAND with Schmitt-trigger inputs"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16630,7 +16630,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC2G00HD4-7"
+		(property "MPN" "74AUP2G132GT,115"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16641,7 +16641,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -16652,7 +16652,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C842639"
+		(property "LCSC" "C546076"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)

@@ -2,7 +2,7 @@
   "kind": "pcb",
   "name": "Hyperplex main board",
   "source": "Hyperplex.kicad_pcb",
-  "qty": 5,
+  "qty": 2,
   "options": {
     "layers": 4,
     "thickness_mm": 1.6,
