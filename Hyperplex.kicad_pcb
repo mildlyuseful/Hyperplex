@@ -1497,11 +1497,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "73e19f3f-d3b1-4646-9f7c-a3ae92763266")
+			(uuid "faaf3f7a-24c9-49d2-b802-07f7ff19e950")
 			(effects
 				(font
 					(size 1 1)
@@ -1514,18 +1514,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "024733e5-1dd1-4dec-8083-e7f2b58c8241")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "faaf3f7a-24c9-49d2-b802-07f7ff19e950")
 			(effects
 				(font
 					(size 1 1)
@@ -3242,11 +3230,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7130a876-bf01-4df8-b6e3-84bd784e7a9e")
+			(uuid "428b97ba-661c-4680-a1d7-212f2dda61d0")
 			(effects
 				(font
 					(size 1 1)
@@ -3259,18 +3247,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b493d5ff-7729-405f-bbea-2f6fb2485a68")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "428b97ba-661c-4680-a1d7-212f2dda61d0")
 			(effects
 				(font
 					(size 1 1)
@@ -3987,11 +3963,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c2c6a79c-b85b-45f2-a064-6ae63ada1609")
+			(uuid "5b875940-d6a3-4396-ad03-438183c8a60e")
 			(effects
 				(font
 					(size 1 1)
@@ -4004,18 +3980,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ca310eb1-8f0d-4727-a6a1-8ab5b3b9774e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b875940-d6a3-4396-ad03-438183c8a60e")
 			(effects
 				(font
 					(size 1 1)
@@ -4378,11 +4342,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "180d1e64-0175-4d72-8525-105eb9b4cf31")
+			(uuid "f7496a25-f7f0-4075-8693-42c9141a7cda")
 			(effects
 				(font
 					(size 1 1)
@@ -4395,18 +4359,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c0dc500f-7db0-486c-bc37-137eed4f5317")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f7496a25-f7f0-4075-8693-42c9141a7cda")
 			(effects
 				(font
 					(size 1 1)
@@ -5842,11 +5794,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e97135a1-2ed3-489c-aa14-3c3865f8d8bd")
+			(uuid "c4f4a364-68a4-4ba9-9381-48ef6b31470c")
 			(effects
 				(font
 					(size 1 1)
@@ -5859,18 +5811,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d0de8d9b-749e-4c82-aad4-9d2fc97d525c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c4f4a364-68a4-4ba9-9381-48ef6b31470c")
 			(effects
 				(font
 					(size 1 1)
@@ -6548,11 +6488,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7f253851-5575-4600-8455-86b0e1855aba")
+			(uuid "c5e07cef-cacb-41da-906d-d90dbed0ffcc")
 			(effects
 				(font
 					(size 1 1)
@@ -6565,18 +6505,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0a224eb2-cf92-408d-92cc-390225ea2a02")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c5e07cef-cacb-41da-906d-d90dbed0ffcc")
 			(effects
 				(font
 					(size 1 1)
@@ -7197,11 +7125,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "538c0af2-938c-49ff-908b-b8f5b20a0b9f")
+			(uuid "d0b9b7a8-964b-4348-b309-07a9bdf35a4b")
 			(effects
 				(font
 					(size 1 1)
@@ -7214,18 +7142,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "74fe6b0a-6f6a-4029-9d5b-ad2ed6c5d595")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d0b9b7a8-964b-4348-b309-07a9bdf35a4b")
 			(effects
 				(font
 					(size 1 1)
@@ -9804,11 +9720,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d29c6265-36ea-4a44-a19b-8cddf088cab6")
+			(uuid "a4a591ff-83e1-49ab-b95b-3345d8ffa9fb")
 			(effects
 				(font
 					(size 1 1)
@@ -9821,18 +9737,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4114c9c6-fb6b-4767-a447-4fc7415c9483")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a4a591ff-83e1-49ab-b95b-3345d8ffa9fb")
 			(effects
 				(font
 					(size 1 1)
@@ -10511,11 +10415,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9c941242-2106-4708-9e48-dab39f9bbcca")
+			(uuid "5d386462-758f-4e3e-a841-a31917a9a3f0")
 			(effects
 				(font
 					(size 1 1)
@@ -10528,18 +10432,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "df9f1be5-9ff2-45dd-ad3a-df83b21c0e33")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5d386462-758f-4e3e-a841-a31917a9a3f0")
 			(effects
 				(font
 					(size 1 1)
@@ -15499,11 +15391,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1f922083-a581-4a2b-8b8e-e2f574e3f1de")
+			(uuid "1fcf23f6-c4b4-48b4-80fa-fc2ce9069dc0")
 			(effects
 				(font
 					(size 1 1)
@@ -15516,18 +15408,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0d49ac1e-05e9-4682-ac34-924f73676b8b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1fcf23f6-c4b4-48b4-80fa-fc2ce9069dc0")
 			(effects
 				(font
 					(size 1 1)
@@ -16289,11 +16169,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "58e63a6a-c281-4d8d-b2ba-de371b31145f")
+			(uuid "db69088f-f116-4d6b-9275-34a53fe761d5")
 			(effects
 				(font
 					(size 1 1)
@@ -16306,18 +16186,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "28eeaef0-91b3-4a06-8bb7-14f9cca5d20e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "db69088f-f116-4d6b-9275-34a53fe761d5")
 			(effects
 				(font
 					(size 1 1)
@@ -17682,11 +17550,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "76725459-330e-4484-890b-8e64ea15808d")
+			(uuid "aac5eaff-70e7-4bcc-8413-129aba8d1639")
 			(effects
 				(font
 					(size 1 1)
@@ -17699,18 +17567,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d1054db0-96a2-4b0e-ad58-8b67f29d9c48")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aac5eaff-70e7-4bcc-8413-129aba8d1639")
 			(effects
 				(font
 					(size 1 1)
@@ -19755,11 +19611,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3fd313b7-4170-4851-87e7-12cd6ade2403")
+			(uuid "7286e9a1-6200-4a5d-a620-a7231037c011")
 			(effects
 				(font
 					(size 1 1)
@@ -19772,18 +19628,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f2bf74d0-5225-4205-a701-773bcf29b49a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7286e9a1-6200-4a5d-a620-a7231037c011")
 			(effects
 				(font
 					(size 1 1)
@@ -21970,11 +21814,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "57029b16-cef5-4a10-870f-75dde149c5ea")
+			(uuid "c6846982-e565-45fd-ad00-7499909e7230")
 			(effects
 				(font
 					(size 1 1)
@@ -21987,18 +21831,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7ead6619-3fa5-4520-89a9-f938744e4431")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c6846982-e565-45fd-ad00-7499909e7230")
 			(effects
 				(font
 					(size 1 1)
@@ -22193,11 +22025,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f0edca48-d33f-432a-a9dd-7f39d107b9d0")
+			(uuid "af136625-90c2-4d52-a5e3-2d2ee2fcddc3")
 			(effects
 				(font
 					(size 1 1)
@@ -22210,18 +22042,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "27d9d52c-d330-40e4-832e-df0084a4af0f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "af136625-90c2-4d52-a5e3-2d2ee2fcddc3")
 			(effects
 				(font
 					(size 1 1)
@@ -23055,11 +22875,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b000c8a9-1306-431b-abb4-361b51424e38")
+			(uuid "f79f2c63-9dd7-4cd8-8311-e82982ad1cda")
 			(effects
 				(font
 					(size 1 1)
@@ -23072,18 +22892,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "89cbd3af-10f0-4248-b9c1-06832aaba8f6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f79f2c63-9dd7-4cd8-8311-e82982ad1cda")
 			(effects
 				(font
 					(size 1 1)
@@ -23991,11 +23799,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e195d3a1-6e50-4ec9-ae89-c3506b7e56c4")
+			(uuid "586d004f-d056-4758-bc77-c941da14b995")
 			(effects
 				(font
 					(size 1 1)
@@ -24008,18 +23816,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "42d468e4-eb6d-4333-8d93-6c8dce15a703")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "586d004f-d056-4758-bc77-c941da14b995")
 			(effects
 				(font
 					(size 1 1)
@@ -25458,11 +25254,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "39183178-d0ad-4879-a2c6-d976d2c9cb39")
+			(uuid "eb89188b-23f4-4491-84cc-985aa0d486c5")
 			(effects
 				(font
 					(size 1 1)
@@ -25475,18 +25271,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "29b5761b-0129-4725-864c-cfa724619557")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eb89188b-23f4-4491-84cc-985aa0d486c5")
 			(effects
 				(font
 					(size 1 1)
@@ -26046,11 +25830,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "56f8d725-46f0-4ef8-854c-6d9a93475657")
+			(uuid "8aa84897-717b-47ef-81fb-4c61d6abfe40")
 			(effects
 				(font
 					(size 1 1)
@@ -26063,18 +25847,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e64f83e2-3a25-40cc-88c4-de005f4413dd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8aa84897-717b-47ef-81fb-4c61d6abfe40")
 			(effects
 				(font
 					(size 1 1)
@@ -27725,11 +27497,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c8b160c1-21d7-4d14-89fb-b2f74f3b1f8b")
+			(uuid "27ad2776-4f9b-47a3-a9a3-24e8f4159698")
 			(effects
 				(font
 					(size 1 1)
@@ -27742,18 +27514,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9f945fe5-a39d-4c71-8190-c5a885dcb6f0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27ad2776-4f9b-47a3-a9a3-24e8f4159698")
 			(effects
 				(font
 					(size 1 1)
@@ -30768,11 +30528,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "120eb381-ec7d-4f0e-bf93-e77750be4f4c")
+			(uuid "146f1e79-a33d-4056-99fe-bd87b5dd17e4")
 			(effects
 				(font
 					(size 1 1)
@@ -30785,18 +30545,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "418a9e91-25f0-4f63-af30-fa01c432ceab")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "146f1e79-a33d-4056-99fe-bd87b5dd17e4")
 			(effects
 				(font
 					(size 1 1)
@@ -31356,11 +31104,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4632c61c-c6ec-47cb-8158-e279c131128a")
+			(uuid "34c8cc5c-e906-4bb3-b17a-e39fc5751793")
 			(effects
 				(font
 					(size 1 1)
@@ -31373,18 +31121,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f188dbb1-9233-4e60-a3e7-449d30f1eaac")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "34c8cc5c-e906-4bb3-b17a-e39fc5751793")
 			(effects
 				(font
 					(size 1 1)
@@ -31882,11 +31618,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8516c8ee-8a3e-4523-b15a-09ef7f75fef5")
+			(uuid "ae5fc50e-e4b5-4881-9e35-000190f6769c")
 			(effects
 				(font
 					(size 1 1)
@@ -31899,18 +31635,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7c96cc84-7891-4ee1-9858-f71f6b104cf7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ae5fc50e-e4b5-4881-9e35-000190f6769c")
 			(effects
 				(font
 					(size 1 1)
@@ -33349,11 +33073,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e404afd4-147f-4703-8ad9-60df6493b62d")
+			(uuid "86cb6443-56bf-42a0-afc9-035aa0cf9537")
 			(effects
 				(font
 					(size 1 1)
@@ -33366,18 +33090,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "88841411-a969-4703-86e7-468fba423a4b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "86cb6443-56bf-42a0-afc9-035aa0cf9537")
 			(effects
 				(font
 					(size 1 1)
@@ -35299,11 +35011,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e977623f-bd53-480d-b895-8df5dc2d3841")
+			(uuid "71b40697-e4b3-47ed-9239-b06b6a340c59")
 			(effects
 				(font
 					(size 1 1)
@@ -35316,18 +35028,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "72f80082-9ade-4331-a96a-291651c6a317")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "71b40697-e4b3-47ed-9239-b06b6a340c59")
 			(effects
 				(font
 					(size 1 1)
@@ -35561,11 +35261,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ef1d5783-94e9-4f62-8b22-6a438c206f5a")
+			(uuid "1f1d9b97-7775-4d52-8619-acd075d29165")
 			(effects
 				(font
 					(size 1 1)
@@ -35578,18 +35278,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "80043aa7-e935-4fd8-bc4b-c38860ade638")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1f1d9b97-7775-4d52-8619-acd075d29165")
 			(effects
 				(font
 					(size 1 1)
@@ -36087,11 +35775,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bf0bf505-a6a3-4dbd-b961-668397bdebe6")
+			(uuid "d76afb42-c51d-48c8-8509-ce8987f35c55")
 			(effects
 				(font
 					(size 1 1)
@@ -36104,18 +35792,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4199d3f-4150-4e88-b040-ed0beafa4422")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d76afb42-c51d-48c8-8509-ce8987f35c55")
 			(effects
 				(font
 					(size 1 1)
@@ -36568,11 +36244,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4209769b-9e29-4cb7-a1fd-856723692c56")
+			(uuid "7e063095-c8f2-4e60-bbe4-9911f1c1ebd8")
 			(effects
 				(font
 					(size 1 1)
@@ -36585,18 +36261,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e1a5d32c-5f8a-4b5e-844b-28b3f147e1fe")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7e063095-c8f2-4e60-bbe4-9911f1c1ebd8")
 			(effects
 				(font
 					(size 1 1)
@@ -36791,11 +36455,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9ee9f70a-1b69-44a9-a009-06412220f4a5")
+			(uuid "2a396a44-18e2-4ed0-8dab-bf4a5b128eaa")
 			(effects
 				(font
 					(size 1 1)
@@ -36808,18 +36472,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b5b14e36-6cc3-4d05-9929-876e47fd4af4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2a396a44-18e2-4ed0-8dab-bf4a5b128eaa")
 			(effects
 				(font
 					(size 1 1)
@@ -37317,11 +36969,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "52d59c77-ec5f-4d65-a3f3-fba3193ac8e5")
+			(uuid "960e5221-03fc-439a-ab5f-fbd4c6eff395")
 			(effects
 				(font
 					(size 1 1)
@@ -37334,18 +36986,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c60388b9-50bc-4581-80a8-35811c9cfeb2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "960e5221-03fc-439a-ab5f-fbd4c6eff395")
 			(effects
 				(font
 					(size 1 1)
@@ -37579,11 +37219,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5736407c-c9fb-4f3a-be49-70b9023dc9c2")
+			(uuid "4df9444c-8385-4869-bf8b-b3d2c3aad20c")
 			(effects
 				(font
 					(size 1 1)
@@ -37596,18 +37236,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "572ccd5d-0df0-4ede-9c0d-3e3536616540")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4df9444c-8385-4869-bf8b-b3d2c3aad20c")
 			(effects
 				(font
 					(size 1 1)
@@ -38105,11 +37733,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ae023333-cd6e-46fd-b46d-94b3838e80ed")
+			(uuid "5e554647-6580-43c2-9359-ca8a9b5444bc")
 			(effects
 				(font
 					(size 1 1)
@@ -38122,18 +37750,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b9fe11ab-4e23-4d86-861e-c8890382e0be")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5e554647-6580-43c2-9359-ca8a9b5444bc")
 			(effects
 				(font
 					(size 1 1)
@@ -39376,11 +38992,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "db56652c-9130-4632-bd6f-f8c1f9d67a88")
+			(uuid "5f3de273-dfe9-4c94-a9ad-6dd2d8ef55b1")
 			(effects
 				(font
 					(size 1 1)
@@ -39393,18 +39009,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d3b74082-1309-4c7e-a557-f95970fb2da4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5f3de273-dfe9-4c94-a9ad-6dd2d8ef55b1")
 			(effects
 				(font
 					(size 1 1)
@@ -41384,11 +40988,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4fbff9c8-b7a1-4694-996a-f69a5558061d")
+			(uuid "8438a9ec-bf2b-430b-9070-2b23920d2462")
 			(effects
 				(font
 					(size 1 1)
@@ -41401,18 +41005,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dc0517eb-142f-487f-8515-f8d41cb6148a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8438a9ec-bf2b-430b-9070-2b23920d2462")
 			(effects
 				(font
 					(size 1 1)
@@ -43624,11 +43216,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3473fe0c-7296-45c1-b378-6b4dcb69d95f")
+			(uuid "ee60b118-4232-47ba-ad13-5bd25a5aaeff")
 			(effects
 				(font
 					(size 1 1)
@@ -43641,18 +43233,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0d38a69a-522c-49ed-9453-5e1c07bf08a2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ee60b118-4232-47ba-ad13-5bd25a5aaeff")
 			(effects
 				(font
 					(size 1 1)
@@ -43886,11 +43466,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f60515a2-6f82-4bf6-aa9d-f1ca0ea20427")
+			(uuid "39fa0a77-0cc2-4cb2-a102-e8b7619d32ca")
 			(effects
 				(font
 					(size 1 1)
@@ -43903,18 +43483,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4cf6bde-b245-475c-a149-3008d28454a3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "39fa0a77-0cc2-4cb2-a102-e8b7619d32ca")
 			(effects
 				(font
 					(size 1 1)
@@ -47841,11 +47409,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ea390a9a-66f8-473a-af8f-587f7b6a3b4e")
+			(uuid "b5bd2412-195b-4cb5-ae80-7e5d0470dda3")
 			(effects
 				(font
 					(size 1 1)
@@ -47858,18 +47426,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "066238d1-1808-47d8-9682-0ac763106430")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b5bd2412-195b-4cb5-ae80-7e5d0470dda3")
 			(effects
 				(font
 					(size 1 1)
@@ -48439,11 +47995,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ef1555ea-0c7f-4e3d-b108-2703597da004")
+			(uuid "6082cab8-70a5-4058-86a2-afd5abbf05da")
 			(effects
 				(font
 					(size 1 1)
@@ -48456,18 +48012,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6424bdb6-46f7-4b98-9f20-a80a17bc97d2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6082cab8-70a5-4058-86a2-afd5abbf05da")
 			(effects
 				(font
 					(size 1 1)
@@ -53302,11 +52846,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "14f059af-24d0-4030-9c28-4f4601aff6bb")
+			(uuid "9a60758d-5d0c-4fbf-ad09-4628e0a5e5a1")
 			(effects
 				(font
 					(size 1 1)
@@ -53319,18 +52863,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "389ae596-4417-45c9-8e0e-05e8327147e3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9a60758d-5d0c-4fbf-ad09-4628e0a5e5a1")
 			(effects
 				(font
 					(size 1 1)
@@ -53564,11 +53096,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f32c1107-aaa0-427f-9dbb-60855d060a53")
+			(uuid "5cc141fa-4192-4d33-9dc7-66beb23cf048")
 			(effects
 				(font
 					(size 1 1)
@@ -53581,18 +53113,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3cee5428-826d-43ba-89ba-995dce70f4b9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5cc141fa-4192-4d33-9dc7-66beb23cf048")
 			(effects
 				(font
 					(size 1 1)
@@ -53826,11 +53346,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a944216d-d5b1-414a-a4bf-0bcf3fd3b15b")
+			(uuid "eac241eb-6876-432f-bc6c-b99868b2c392")
 			(effects
 				(font
 					(size 1 1)
@@ -53843,18 +53363,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b1fbc32-94b2-4a0d-bf95-e2a9b989f376")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eac241eb-6876-432f-bc6c-b99868b2c392")
 			(effects
 				(font
 					(size 1 1)
@@ -54088,11 +53596,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e1d6093c-97bf-4de2-9132-63acbf6fbfb2")
+			(uuid "d2654e3e-6579-48b8-b062-4c860cfb0f76")
 			(effects
 				(font
 					(size 1 1)
@@ -54105,18 +53613,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "95689cc2-4de3-4d64-a381-bd72c4c727de")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d2654e3e-6579-48b8-b062-4c860cfb0f76")
 			(effects
 				(font
 					(size 1 1)
@@ -55084,11 +54580,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "21080a65-aa7d-469e-91da-6c082ad54058")
+			(uuid "8ea2d4bf-b078-47cb-b97b-7c5505a6147d")
 			(effects
 				(font
 					(size 1 1)
@@ -55101,18 +54597,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "759f9506-b7a8-4147-94b2-fa98482b8f7e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8ea2d4bf-b078-47cb-b97b-7c5505a6147d")
 			(effects
 				(font
 					(size 1 1)
@@ -57065,11 +56549,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "70ee3a0f-54ac-48c4-9705-f0de7a5fe3f8")
+			(uuid "6d43e2b0-60a8-4949-82b6-1e0e62dd9b15")
 			(effects
 				(font
 					(size 1 1)
@@ -57082,18 +56566,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "efb32943-3657-4e66-88d0-c60c48c7a46e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d43e2b0-60a8-4949-82b6-1e0e62dd9b15")
 			(effects
 				(font
 					(size 1 1)
@@ -60065,11 +59537,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "76b448cb-b857-4c0b-be7e-53ca23db1b2b")
+			(uuid "6d2a5f1d-5d3e-4da4-ac7e-6142f23f5158")
 			(effects
 				(font
 					(size 1 1)
@@ -60082,18 +59554,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "adf179f5-881d-4189-979b-4f95d557c05a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d2a5f1d-5d3e-4da4-ac7e-6142f23f5158")
 			(effects
 				(font
 					(size 1 1)
@@ -62324,11 +61784,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2380cb28-8979-4bf5-b435-d24d46bd68ef")
+			(uuid "4a6d59a1-c08a-4c22-9535-9067cb6a8695")
 			(effects
 				(font
 					(size 1 1)
@@ -62341,18 +61801,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ac9b950c-36ad-4d70-9fbd-e1de10f91b34")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4a6d59a1-c08a-4c22-9535-9067cb6a8695")
 			(effects
 				(font
 					(size 1 1)
@@ -63147,11 +62595,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d31c514c-97aa-4eb3-9503-573d099addd0")
+			(uuid "2d374f5d-8658-4fd0-adbb-1bc7e97120d9")
 			(effects
 				(font
 					(size 1 1)
@@ -63164,18 +62612,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3f995b57-02dd-4084-8df8-6dc96158aa67")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2d374f5d-8658-4fd0-adbb-1bc7e97120d9")
 			(effects
 				(font
 					(size 1 1)
@@ -63853,11 +63289,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e289c731-7a1a-49cf-b334-066560c345ff")
+			(uuid "6eea7f50-7de9-4b20-8312-66907b79c2aa")
 			(effects
 				(font
 					(size 1 1)
@@ -63870,18 +63306,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "808b4ac4-47f2-47c9-83c2-021ac311f1d1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6eea7f50-7de9-4b20-8312-66907b79c2aa")
 			(effects
 				(font
 					(size 1 1)
@@ -64115,11 +63539,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7b29c227-132d-4acc-bffa-6885c0d1f4ba")
+			(uuid "b28c98e4-24f9-499b-9a11-ae00a6bc2a32")
 			(effects
 				(font
 					(size 1 1)
@@ -64132,18 +63556,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "da4412d8-fdf1-4b5c-b56d-82bde847a105")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b28c98e4-24f9-499b-9a11-ae00a6bc2a32")
 			(effects
 				(font
 					(size 1 1)
@@ -64860,11 +64272,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c2b2bee0-7698-48d6-b328-f6ed112d706d")
+			(uuid "35ae2ce6-d3f6-4c9d-9aa7-fee3adacfca0")
 			(effects
 				(font
 					(size 1 1)
@@ -64877,18 +64289,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ae8ce9c9-4a78-4c61-8bf5-9ad941d17875")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "35ae2ce6-d3f6-4c9d-9aa7-fee3adacfca0")
 			(effects
 				(font
 					(size 1 1)
@@ -66804,11 +66204,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b6726ded-684f-4ff9-af6c-549e01e81913")
+			(uuid "844b87a7-c841-4f3b-a2ec-4fe6990a5049")
 			(effects
 				(font
 					(size 1 1)
@@ -66821,18 +66221,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c4cac451-189b-4992-862c-533e98227e06")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "844b87a7-c841-4f3b-a2ec-4fe6990a5049")
 			(effects
 				(font
 					(size 1 1)
@@ -67392,11 +66780,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "be199d73-09aa-41f2-9901-97e5ebe72ae7")
+			(uuid "dfeba3d2-d70d-4e01-90a7-34e63fd46cd5")
 			(effects
 				(font
 					(size 1 1)
@@ -67409,18 +66797,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "216cd617-5e4f-4319-97d1-928e1689ed2a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dfeba3d2-d70d-4e01-90a7-34e63fd46cd5")
 			(effects
 				(font
 					(size 1 1)
@@ -67654,11 +67030,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "66d4b462-1a03-4fe4-9586-74db59b1c02f")
+			(uuid "187502d7-0008-49b4-a990-c941883f9dd3")
 			(effects
 				(font
 					(size 1 1)
@@ -67671,18 +67047,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b5f34839-fbbe-4c70-b5ff-369e8eda88f0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "187502d7-0008-49b4-a990-c941883f9dd3")
 			(effects
 				(font
 					(size 1 1)
@@ -68135,11 +67499,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ffb72d5b-2882-4a9b-ad9b-737a02de9432")
+			(uuid "d8bab555-5c57-4969-9476-4bbc21903ca5")
 			(effects
 				(font
 					(size 1 1)
@@ -68152,18 +67516,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "15c261d6-e411-4866-ad7f-07aabc712ee8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d8bab555-5c57-4969-9476-4bbc21903ca5")
 			(effects
 				(font
 					(size 1 1)
@@ -68397,11 +67749,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f0501634-d650-434c-b4c1-65fa72b180c0")
+			(uuid "25409e72-d2fc-4a3a-bcf6-62611b53a161")
 			(effects
 				(font
 					(size 1 1)
@@ -68414,18 +67766,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d584860e-019b-4856-a14f-21c857de3420")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "25409e72-d2fc-4a3a-bcf6-62611b53a161")
 			(effects
 				(font
 					(size 1 1)
@@ -70732,11 +70072,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "06c5ec75-0af5-4f29-9898-390a6e4a9e75")
+			(uuid "07edfd6c-c0b7-400f-a1ee-fe50e35b1002")
 			(effects
 				(font
 					(size 1 1)
@@ -70749,18 +70089,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ef064de2-8799-4162-8886-3cdba298af32")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "07edfd6c-c0b7-400f-a1ee-fe50e35b1002")
 			(effects
 				(font
 					(size 1 1)
@@ -74779,11 +74107,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0f036c7e-29d2-4253-b865-a228521e0326")
+			(uuid "098bcba1-ddaa-4e9e-8817-3fee08be1400")
 			(effects
 				(font
 					(size 1 1)
@@ -74796,18 +74124,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "14c37cad-835a-4bb7-9fba-98e8bb9168fc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "098bcba1-ddaa-4e9e-8817-3fee08be1400")
 			(effects
 				(font
 					(size 1 1)
@@ -76182,11 +75498,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2cf8a090-6868-4a92-aede-00b36bd88e75")
+			(uuid "6932e946-8570-4ae3-8584-cef7d28b2e32")
 			(effects
 				(font
 					(size 1 1)
@@ -76199,18 +75515,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a243eb6c-7a19-4589-9893-71334ea83ea4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6932e946-8570-4ae3-8584-cef7d28b2e32")
 			(effects
 				(font
 					(size 1 1)
@@ -76444,11 +75748,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8a977a00-18d2-4b23-a844-2404845631a9")
+			(uuid "3d484c07-4e89-4358-82eb-eb49239644d5")
 			(effects
 				(font
 					(size 1 1)
@@ -76461,18 +75765,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b9bd5f6e-8f1a-41d6-b3eb-227dcd2e0893")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3d484c07-4e89-4358-82eb-eb49239644d5")
 			(effects
 				(font
 					(size 1 1)
@@ -76706,11 +75998,11 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4980ba40-8c3f-4ffb-a01d-770850b8d9fb")
+			(uuid "f65c104c-ebeb-4eee-bb0b-9cbc39535bb2")
 			(effects
 				(font
 					(size 1 1)
@@ -76723,18 +76015,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c3ea9fb8-5752-48be-899c-97e154382ac1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Nexperia"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f65c104c-ebeb-4eee-bb0b-9cbc39535bb2")
 			(effects
 				(font
 					(size 1 1)
@@ -78763,14 +78043,6 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "cfedcd6a-f782-5f39-aad5-9e9b2234d1b1")
-	)
-	(segment
-		(start 7.75 26.25)
-		(end 8.5 26.25)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "d0a520be-6a9f-5286-a5d0-1c1812d89f4c")
 	)
 	(segment
 		(start 27.75 43.5)
@@ -84939,14 +84211,6 @@
 		(uuid "ad4b3067-bdbb-5007-a821-f903b6e438db")
 	)
 	(segment
-		(start 6.25 25.25)
-		(end 5.5 25.25)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "VLOGIC")
-		(uuid "ad53e18a-289e-556f-b7e9-e4a0e2919f15")
-	)
-	(segment
 		(start 34.25 22.75)
 		(end 33.5 22.75)
 		(width 0.125)
@@ -89187,20 +88451,20 @@
 		(uuid "56c63963-b961-5e78-ab89-9b3c024c5721")
 	)
 	(segment
+		(start 7.725 25.35)
+		(end 7.75 25.325)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L21")
+		(uuid "5915c966-ec00-459b-8213-4f9d324eb195")
+	)
+	(segment
 		(start 3.75 25.25)
 		(end 3.75 24.5)
 		(width 0.125)
 		(layer "F.Cu")
 		(net "/L21")
 		(uuid "72635628-87b7-5819-9642-f51c7195ac71")
-	)
-	(segment
-		(start 7.75 25.25)
-		(end 7.75 24.5)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/L21")
-		(uuid "7e5f5b55-3c8d-5e8d-9faf-e68cbe249e3d")
 	)
 	(segment
 		(start 12.75 56.75)
@@ -89257,6 +88521,22 @@
 		(layer "F.Cu")
 		(net "/L21")
 		(uuid "cfe82c12-3f39-5620-b4c9-3a767342d2a4")
+	)
+	(segment
+		(start 7.5 25.35)
+		(end 7.725 25.35)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L21")
+		(uuid "d8de369a-beb4-4dff-a153-baf650017662")
+	)
+	(segment
+		(start 7.75 25.325)
+		(end 7.75 25.25)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L21")
+		(uuid "e4f6258c-6ded-42e3-87ca-75f1bb96e1cf")
 	)
 	(segment
 		(start 11.75 24.5)
@@ -90925,20 +90205,20 @@
 		(uuid "3644b83d-f49f-5def-a3a7-25ebe1e233ad")
 	)
 	(segment
+		(start 6.5 26.15)
+		(end 6.275 26.15)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L12")
+		(uuid "4ad00262-b60d-48d6-9c1c-610ab043abe0")
+	)
+	(segment
 		(start 10.25 26.25)
 		(end 10.25 27)
 		(width 0.125)
 		(layer "F.Cu")
 		(net "/L12")
 		(uuid "5ca868ac-dbcf-5aea-9b38-36bfa5e46e24")
-	)
-	(segment
-		(start 6.25 26.25)
-		(end 6.25 27)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/L12")
-		(uuid "5d2151a1-db5d-5543-a33b-d5e19ac7ef5f")
 	)
 	(segment
 		(start 14.25 26.25)
@@ -90955,6 +90235,14 @@
 		(layer "F.Cu")
 		(net "/L12")
 		(uuid "67bf3401-6bb0-5539-99b2-874d2239209d")
+	)
+	(segment
+		(start 6.275 26.15)
+		(end 6.25 26.175)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L12")
+		(uuid "6a4ea7b0-7b21-488e-a832-05a602601959")
 	)
 	(segment
 		(start 10 49.5)
@@ -91003,6 +90291,14 @@
 		(layer "F.Cu")
 		(net "/L12")
 		(uuid "c3d5b09c-46cc-580a-bdf0-a55a8b33abf7")
+	)
+	(segment
+		(start 6.25 26.175)
+		(end 6.25 26.25)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "/L12")
+		(uuid "d022e16e-7700-4613-8225-9cb8985d7588")
 	)
 	(segment
 		(start 2.25 26.25)
@@ -126247,14 +125543,6 @@
 		(uuid "5ebf8b71-a675-58dd-a312-6a88f5ec2f20")
 	)
 	(segment
-		(start 6.75 26.25)
-		(end 6.75 27.75)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/L14")
-		(uuid "711b3f9d-84cf-50ec-8c61-6e7128638857")
-	)
-	(segment
 		(start 11.75 36)
 		(end 12 36)
 		(width 0.125)
@@ -126841,14 +126129,6 @@
 		(uuid "9c29e511-f649-5f3d-8f4f-6b0827885aca")
 	)
 	(segment
-		(start 7.25 26.25)
-		(end 7.25 26.75)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(U1-Pad3)")
-		(uuid "b0d13d4d-7da8-5368-914a-8410bd982921")
-	)
-	(segment
 		(start 7.25 26.75)
 		(end 9 26.75)
 		(width 0.125)
@@ -126879,14 +126159,6 @@
 		(layer "F.Cu")
 		(net "/L41")
 		(uuid "3359d96e-3c85-5fb3-99d4-c0fb9ffd1794")
-	)
-	(segment
-		(start 7.25 25.25)
-		(end 7.25 24.5)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/L41")
-		(uuid "37521f54-7f67-527c-a2f1-4fb5004b7d71")
 	)
 	(segment
 		(start 10.25 37.75)
@@ -127549,14 +126821,6 @@
 		(layer "F.Cu")
 		(net "Net-(U1-Pad7)")
 		(uuid "a5ea030c-f833-5635-b9c7-d9b6bffe246b")
-	)
-	(segment
-		(start 6.75 25.25)
-		(end 6.75 24.75)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(U1-Pad7)")
-		(uuid "aceef32c-9a94-5595-a5eb-6128296ae1c9")
 	)
 	(segment
 		(start 46.25 5.75)
