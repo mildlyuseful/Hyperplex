@@ -69337,6 +69337,24 @@
 		(uuid "2862563a-e8c2-5124-8fdf-4e8e551f0952")
 	)
 	(via
+		(at 1.391958 23.584731)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "GND")
+		(uuid "29459bb0-219f-4fa0-a41c-486beb0bfe66")
+	)
+	(via
 		(at 59.5 52.75)
 		(size 0.45)
 		(drill 0.3)
@@ -69891,6 +69909,24 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "ac37bba2-260e-4a25-bcd1-d6be50fa6da5")
+	)
+	(via
+		(at 36.184184 39.75)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "GND")
+		(uuid "ac3a90de-e7fb-4fbb-8c97-6d21c1790dad")
 	)
 	(via
 		(at 37 50.25)
@@ -78659,6 +78695,24 @@
 		(layers "F.Cu" "B.Cu")
 		(net "VLOGIC")
 		(uuid "0c018811-270d-4bc4-bfbd-ce9b0faef37c")
+	)
+	(via
+		(at 26.106626 37.340529)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "VLOGIC")
+		(uuid "0c2b7312-de1b-4906-a795-0b2d54eb2c4a")
 	)
 	(via
 		(at 44.1775 19.0425)
