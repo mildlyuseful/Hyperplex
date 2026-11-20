@@ -100,6 +100,11 @@ def swapped(X, cell):
     return False
 
 
+def decoder_part(cell):
+    # Three shared-sheet cells repeat six times: 18 GX and 42 GT packages per board.
+    return 'schmitt_gx' if cell in (1, 2, 3) else 'schmitt_gt'
+
+
 def led_on_lines(X, cell):
     """'O' or 'I': which pair of lines lights the LED of this cell."""
     return 'I' if swapped(X, cell) else 'O'
@@ -182,6 +187,10 @@ FP = 'Hyperplex:'
 PARTS = {
     'gate':   ('74LVC2G00', FP + 'X2-DFN2010-8_2x1mm_P0.5mm', '74LVC2G00HD4-7', 'Diodes Incorporated', 'C842639',
                'Dual 2-input NAND, X2-DFN2010-8'),
+    'schmitt_gt': ('74AUP2G132', FP + 'X2-DFN2010-8_2x1mm_P0.5mm', '74AUP2G132GT,115', 'Nexperia', 'C546076',
+                   'Dual Schmitt NAND decoder, SOT833-1, 0.5 mm pitch'),
+    'schmitt_gx': ('74AUP2G132', FP + 'X2SON-8_SOT1233-2', '74AUP2G132GXX', 'Nexperia', 'C546077',
+                   'Dual Schmitt NAND decoder, SOT1233-2 with two centre supply lands'),
     'det':    ('MMDT3946', FP + 'SOT-363_SC-70-6', 'MMDT3946-7-F', 'Diodes Incorporated', 'C151354',
                'NPN + PNP transistor pair (3904 + 3906), SOT-363'),
     'mcu':    ('ATtiny1616-MNR', FP + 'VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm', 'ATTINY1616-MNR', 'Microchip', 'C507118',
@@ -209,7 +218,7 @@ PARTS = {
                'P-channel MOSFET 30 V, SOT-23'),
     'usbc':   ('USB-C 5V', FP + 'USB_C_Receptacle_ShouHan_TYPE-C-6P', 'TYPE-C 6P', 'SHOU HAN', 'C456012',
                'USB-C power-only receptacle, 6 pins, top mount'),
-    'ldo':    ('AP2210N-3.3', FP + 'SOT-23', 'AP2210N-3.3TRG1', 'Diodes Incorporated', 'C155508',
+    'ldo':    ('AP2210N-3.3', FP + 'SOT-23_AP2210', 'AP2210N-3.3TRG1', 'Diodes Incorporated', 'C155508',
                '3.3 V 300 mA LDO, 13.2 V input, reverse-current protected, SOT-23-3 (1 GND, 2 VOUT, 3 VIN)'),
     'r5k1':   ('5.1kR', FP + 'R_0402_1005Metric', '0402WGF5101TCE', 'UNI-ROYAL', 'C25905', 'Resistor 0402 1%'),
     'updi':   ('UPDI', FP + 'UPDI_Pads_1x03_P2.54mm', '', '', '', 'UPDI programming holes: 1 UPDI, 2 GND, 3 VBAT (3.3 V)'),

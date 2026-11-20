@@ -1,4 +1,12 @@
-# Update, 17 Nov 2026 (later): changes made after this review
+# Two-board release, 19 November 2026
+
+The current release verdict is in [the purchase review](review.md). The clock firmware is in [firmware](../firmware/README.md). Its 120 emitted commands have been traced through the schematic to their LED anodes. The display test covers all 1,440 times. A host test exercises the normal wake, edit and standby paths and the midnight and RTC-overflow cases.
+
+The transistor vendor's SPICE model reproduced the original receiver problem. With the 3.3 V circuit, 10 kΩ pull-downs and 25 pF assumed load, falling edges at 25 °C averaged 231–235 ns/V across 2.0 to 0.8 V. The original 74LVC2G00 specifies 10 ns/V. The two-board schematic uses 74AUP2G132 Schmitt receivers on all 30 detector lines. Physical crystal startup, accuracy and pixel behavior still require an assembled unit. [Transistor model](https://www.diodes.com/spice/download/2880/MMDT3946.spice.txt) · [Schmitt receiver datasheet](https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf)
+
+The 60 Schmitt decoders are fitted as 42 GT and 18 GX packages per board. All decoder pads are routed. The final 3,578-byte firmware image and both fuses passed an AVRDUDE simulated write and verify. J1 exposes UPDI, ground and the regulated 3.3 V reference. With a board powered through USB, the walking-pixel test is available by holding the side button during power-up. [Programming instructions](../firmware/README.md)
+
+## Historical update, 17 Nov 2026
 
 The person asked for suitable changes within the crossplex concept, and for USB-C power. Done:
 the SR44 cells are replaced by a USB-C input (J2, 5.1 k CC pull-downs, AP2210N-3.3 LDO), which closes

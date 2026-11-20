@@ -15,6 +15,7 @@ Run:  py -3.11 gen_footprints.py
 import os
 import re
 import shutil
+import sexpr
 
 import design as D
 
@@ -122,7 +123,7 @@ def usb_c_6p():
                'USB C Type-C receptacle power-only 6P', 'through_hole', -6.2, 4.2)
     for num, x, w in (('A5', 0.5, 0.7), ('B5', -0.5, 0.7), ('A9', -1.5, 0.7), ('B9', 1.5, 0.7),
                       ('A12', -2.7, 0.8), ('B12', 2.7, 0.8)):
-        o.append('	(pad "%s" smd rect (at %g 2.025) (size %g 1.2) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, w))
+        o.append('	(pad "%s" smd rect (at %g 1.825) (size %g 1.0) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, w))
     for x in (-4.32, 4.32):
         for y in (-2.025, 1.775):
             o.append('	(pad "S1" thru_hole oval (at %g %g) (size 1.1 1.9) (drill oval 0.6 1.4) '
@@ -176,7 +177,7 @@ def x2dfn2010():
         for num, y in ((1 + i, 0.4), (8 - i, -0.4)):
             o.append('\t(pad "%d" smd rect (at %g %g) (size 0.3 0.6) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, y))
     # pin 1 mark: a dot beyond the bottom-left land, and the two end lines of the body
-    o.append('\t(fp_circle (center -1.25 0.85) (end -1.2 0.85) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))')
+    o.append('\t(fp_circle (center -1.25 0.85) (end -1.175 0.85) (stroke (width 0.15) (type solid)) (fill yes) (layer "F.SilkS"))')
     o.append(line(-1.0, -0.5, 1.0, -0.5, 'F.Fab', 0.05))
     o.append(line(1.0, -0.5, 1.0, 0.5, 'F.Fab', 0.05))
     o.append(line(1.0, 0.5, -0.75, 0.5, 'F.Fab', 0.05))
@@ -186,6 +187,22 @@ def x2dfn2010():
     o.append(rect(-1.1, -0.8, 1.1, 0.8, 'F.CrtYd', 0.05))
     o.append('\t(embedded_fonts no)\n)\n')
     return n, '\n'.join(o)
+
+
+def x2son_sot1233():
+    """Eight lands from the GX assembly-library drawing, including the two rotated supply lands."""
+    name = 'X2SON-8_SOT1233-2'
+    o = header(name, 'Nexperia SOT1233-2, X2SON8, body 1.35 x 0.8 mm', '74AUP2G132GX X2SON8', 'smd', -1.7, 1.7)
+    for pin, x, y, angle in [(1,-.5,.4,0),(2,0,.4,0),(3,.5,.4,0),(4,.27,0,45),
+                             (5,.5,-.4,0),(6,0,-.4,0),(7,-.5,-.4,0),(8,-.27,0,45)]:
+        o.append('\t(pad "%d" smd rect (at %g %g %d) (size 0.2 0.2) (layers "F.Cu" "F.Mask" "F.Paste"))'
+                 % (pin, x, y, angle))
+    o.append('\t(fp_circle (center -1.25 0.85) (end -1.175 0.85) (stroke (width 0.15) (type solid)) (fill yes) (layer "F.SilkS"))')
+    o.append(rect(-.675, -.4, .675, .4, 'F.Fab', .05))
+    o.append(rect(-.8, -.6, .8, .6, 'F.CrtYd', .05))
+    o.append(text('${REFERENCE}', 0, 0, 'F.Fab', .4))
+    o.append('\t(embedded_fonts no)\n)\n')
+    return name, '\n'.join(o)
 
 
 def trim_switch(s):
@@ -205,11 +222,77 @@ def trim_switch(s):
 TRIM = {'SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010': trim_switch}
 
 
+def production_legend(name, source):
+    """Keep package outlines on F.Fab and printable orientation marks on silk."""
+    def graphic(match):
+        item = match.group()
+        if '(layer "F.SilkS")' not in item:
+            return item
+        keep = item.startswith('\t(fp_poly') or (
+            name == 'LED_0603_1608Metric' and '(start -1.485 -0.735)' in item
+            and '(end -1.485 0.735)' in item)
+        return item.replace('(width 0.12)', '(width 0.15)') if keep else ''
+    return re.sub(r'^\t\(fp_(?:line|poly|rect|arc|circle)\n.*?^\t\)\n', graphic,
+                  source, flags=re.M | re.S)
+
+
+def regulator_footprint(sot23):
+    """Diodes DS37517 page 28, SOT-23-3 suggested pad layout."""
+    source = sot23.replace('(footprint "SOT-23"', '(footprint "SOT-23_AP2210"')
+    source = source.replace('(at -0.9375 ', '(at -1.3 ').replace('(at 0.9375 ', '(at 1.3 ')
+    source = source.replace('(xy -1.3 -0.38)', '(xy -1.3 -0.28)')
+    for x in ('-1.06', '-1.54'):
+        source = source.replace(f'(xy {x} -0.05)', f'(xy {x} 0.05)')
+    return source.replace('(size 1.475 0.6)', '(size 1 0.7)')
+
+
+# Placement-angle offsets from matching the catalog land patterns to the
+# original footprints. Rebase the footprint itself so a plain KiCad position
+# export is ready for assembly without a second rotation correction.
+ASSEMBLY_DATUM = {
+    'R_Array_Convex_4x0402': -90,
+    'VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm': -90,
+    'USB_C_Receptacle_ShouHan_TYPE-C-6P': 180,
+    'Crystal_SMD_3215-2Pin_3.2x1.5mm': 180,
+    'SOT-363_SC-70-6': 180,
+    'SOT-23': 180,
+    'SOT-23_AP2210': 180,
+}
+
+
+def assembly_datum(name, source):
+    angle = ASSEMBLY_DATUM.get(name, 0)
+    if not angle:
+        return source
+    footprint = sexpr.parse(source)
+    for item in footprint[1:]:
+        if not isinstance(item, list):
+            continue
+        if item[0] == 'model':
+            rot = sexpr.find(sexpr.find(item, 'rotate'), 'xyz')
+            rot[3] = (float(rot[3]) + angle) % 360
+            continue
+        # Coordinates of the primitive artwork inside a custom pad stay local
+        # to that pad. Only rotate its anchor and angle here.
+        coordinates = [node for node in item[1:] if isinstance(node, list)
+                       and node[0] in ('at', 'start', 'end', 'mid', 'center')]
+        pts = sexpr.find(item, 'pts')
+        if pts:
+            coordinates.extend(sexpr.findall(pts, 'xy'))
+        for point in coordinates:
+            x, y = map(float, point[1:3])
+            point[1:3] = (y, -x) if angle == -90 else (-x, -y)
+            if point[0] == 'at':
+                old = float(point[3]) if len(point) == 4 else 0
+                point[3:] = [(old - angle) % 360]
+    return sexpr.dump(footprint) + '\n'
+
+
 def write_one(fn):
     """Write a single drawn footprint into Hyperplex.pretty without rebuilding the rest."""
     name, s = fn()
     with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
-        f.write(s)
+        f.write(assembly_datum(name, s))
     return name
 
 
@@ -236,12 +319,16 @@ def main():
         s = re.sub(r'\$\{KICAD\d+_3DMODEL_DIR\}/([^"]+)', model, s)
         if name in TRIM:
             name, s = TRIM[name](s)
+        s = production_legend(name, s)
+        if name == 'SOT-23':
+            write_one(lambda: ('SOT-23_AP2210', regulator_footprint(s)))
+            made.add('SOT-23_AP2210')
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
-            f.write(s)
+            f.write(assembly_datum(name, s))
         made.add(name)
-    for name, s in (usb_c_6p(), updi_pads(), x2dfn2010()):
+    for name, s in (usb_c_6p(), updi_pads(), x2dfn2010(), x2son_sot1233()):
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
-            f.write(s)
+            f.write(assembly_datum(name, s))
         made.add(name)
     with open(os.path.join(ROOT, 'fp-lib-table'), 'w', encoding='utf8', newline='\n') as f:
         f.write('(fp_lib_table\n\t(version 7)\n\t(lib (name "Hyperplex")(type "KiCad")'

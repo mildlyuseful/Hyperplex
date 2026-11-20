@@ -8,6 +8,12 @@ changed by the person on 14 Nov 2026 (see "Design changes of 14 Nov 2026"). The 
 a timepiece, with a way to program the MCU for other behaviours; optimize for a compact board, Economic
 one-sided assembly and the cheapest board options.
 
+## Two-board assembly release, 19 Nov 2026
+
+The release is ready for two front-side assemblies. The board passes DRC, ERC and schematic parity checks. The verified manufacturing files are in `mfg/2026-11-19/`. Program each assembled board through J1 and run the walking-pixel test on first power-up. The [purchase review](.backplane/review.md) records the stock, release evidence and outstanding hardware measurements. Earlier sections below describe previous revisions.
+
+The detector bank drives 74AUP2G132 Schmitt-trigger inputs. The 60 output latches retain the original 74LVC2G00. The manufacturing data includes polarity-correct placement coordinates, revised USB and regulator lands, and printable orientation marks. The ATtiny1616 clock image, programming instructions and walking-pixel diagnostic are in `firmware/`.
+
 ## Design changes of 14 Nov 2026 (all applied to the data, footprints and schematic)
 
 1. **Display:** four 3 × 5 digits of 0603 LEDs, 60 pixels, no colon. n = 6: 6 × C(5, 2) = 60 latches,

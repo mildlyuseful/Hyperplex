@@ -184,7 +184,8 @@ class Sheet:
         fields = {}
         if part:
             value, fp, mpn, mfr, code, desc = D.PARTS[part]
-            fields = [('Footprint', fp), ('Datasheet', ''), ('Description', desc), ('MPN', mpn),
+            datasheet = 'https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf' if part in ('schmitt_gt', 'schmitt_gx') else ''
+            fields = [('Footprint', fp), ('Datasheet', datasheet), ('Description', desc), ('MPN', mpn),
                       ('Manufacturer', mfr), ('LCSC', code)]
         else:
             fields = [('Footprint', ''), ('Datasheet', ''), ('Description', '')]
@@ -359,7 +360,7 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
     X0, Y0, PX, PY = 27.94, 45.72, 104.14, 40.64
     XR = X0 + (COLS - 1) * PX + 101.6
     VIO = (120, 60, 160)
-    sh.box(15.24, 20.32, XR, Y0 + rows * PY - 5.08, 'Latch pixels: decoder (nS, nR) and latch (Q, nQ), one 74LVC2G00 each; '
+    sh.box(15.24, 20.32, XR, Y0 + rows * PY - 5.08, 'Latch pixels: 74AUP2G132 Schmitt decoder (nS, nR), 74LVC2G00 latch (Q, nQ); '
            'LED resistors are elements of the 1 kOhm x4 arrays RN1..RN15', VIO)
     rail_bottom = {}
     for c, a, b in cells:
@@ -375,8 +376,8 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
         sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if sw else ''),
                 cx + 7.62, cy - 8.89, 1.27, False, VIO)
         # decoder package: gate 1 (1, 2 -> 7) = nS, gate 2 (5, 6 -> 3) = nR
-        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part='gate', unit=1, ref=(0, -6.35, 'c'))
-        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part='gate', unit=2, ref=(0, 6.35, 'c'))
+        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part=D.decoder_part(c), unit=1, ref=(0, -6.35, 'c'))
+        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part=D.decoder_part(c), unit=2, ref=(0, 6.35, 'c'))
         # latch package: gate 1 (1, 2 -> 7) = Q = NAND(nS, nQ), gate 2 (5, 6 -> 3) = nQ = NAND(nR, Q).
         # Gate 2 is drawn flipped so that Q enters from above; on the board 7-6 and 3-2 are neighbours.
         Q = sh.sym('74LVC2G00', cx + 55.88, cy + 2.54, UL, part='gate', unit=1, ref=(0, -6.35, 'c'))
@@ -412,14 +413,14 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
     # supply bank: power units and decoupling between two rails
     by = Y0 + rows * PY + 33.02
     sh.box(15.24, by - 25.4, XR, by + 22.86, 'Gate supply and decoupling, switched VLOGIC to GND '
-           '(gates: 74LVC2G00HD4-7; one 100 nF per four packages)', (160, 60, 60))
+           '(one 100 nF per four packages)', (160, 60, 60))
     yt, yb = by - 10.16, by + 10.16
     xs = []
     for c, a, b in cells:
         for k, fn in enumerate((D.dec_ref, D.latch_ref)):
             x = 30.48 + (2 * (c - 1) + k) * 12.7
             U = [fn(D.PIXEL[(X, c)]) for X in groups]
-            p = sh.sym('74LVC2G00', x, by, U, part='gate', unit=3, ref=(1.27, -7.62, 'l'))
+            p = sh.sym('74LVC2G00', x, by, U, part='gate' if k else D.decoder_part(c), unit=3, ref=(1.27, -7.62, 'l'))
             assert abs(p['8'][1] - yt) < 1e-6 and abs(p['4'][1] - yb) < 1e-6
             xs.append(x)
     caps = [D.group_caps(X) for X in groups]
