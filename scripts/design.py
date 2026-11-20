@@ -157,8 +157,9 @@ MCU_PIN = {'PA0': '19', 'PA1': '20', 'PA2': '1', 'PA3': '2', 'PA4': '5', 'PA5': 
            'PA7': '8', 'PB0': '14', 'PB1': '13', 'PB2': '12', 'PB3': '11', 'PB4': '10', 'PB5': '9',
            'PC0': '15', 'PC1': '16', 'PC2': '17', 'PC3': '18', 'VCC': '4', 'GND': '3', 'EP': '21'}
 MCU_SPARE = ('PA7', 'PB4', 'PB5', 'PC0', 'PC1', 'PC3')
-# 74LVC2G00: gate 1 = pads 1, 2 -> 7; gate 2 = pads 5, 6 -> 3; VCC 8, GND 4
-G1, G2 = ('1', '2', '7'), ('5', '6', '3')
+# TI DYY0014A, top view. Gates 1 and 2 decode; gates 3 and 4 store Q and nQ.
+G1, G2 = ('1', '2', '3'), ('4', '5', '6')
+G3, G4 = ('9', '10', '8'), ('12', '13', '11')
 
 
 def dec_ref(p):
@@ -185,6 +186,8 @@ USB_REF, LDO_REF, R_CC, C_VBUS, C_LDO = 'J2', 'U122', ('R4', 'R5'), 'C37', 'C38'
 # key: (value, footprint, MPN, manufacturer, order code, description)
 FP = 'Hyperplex:'
 PARTS = {
+    'pixel': ('SN74HCS00', FP + 'SOT-23-THIN-14_DYY0014A', 'SN74HCS00DYYR',
+              'Texas Instruments', 'C5217356', 'Quad Schmitt-input NAND, DYY0014A'),
     'gate':   ('74LVC2G00', FP + 'X2-DFN2010-8_2x1mm_P0.5mm', '74LVC2G00HD4-7', 'Diodes Incorporated', 'C842639',
                'Dual 2-input NAND, X2-DFN2010-8'),
     'schmitt_gt': ('74AUP2G132', FP + 'X2-DFN2010-8_2x1mm_P0.5mm', '74AUP2G132GT,115', 'Nexperia', 'C546076',
@@ -304,23 +307,21 @@ def netlist():
     for X in PINS:
         for c, a, b in group_cells(X):
             n = PIXEL[(X, c)]
-            ud, ul, d = dec_ref(n), latch_ref(n), 'D%d' % n
+            u, d = dec_ref(n), 'D%d' % n
             pa, pb = PARTNERS[X][a - 1], PARTNERS[X][b - 1]
             on = (net_L(X, pa), net_L(X, pb))          # O lines
             off = (net_L(pa, X), net_L(pb, X))         # I lines
             if swapped(X, c):
                 on, off = off, on
-            # decoder: gate 1 = nS = NAND(on lines), gate 2 = nR = NAND(off lines)
-            add(on[0], ud, G1[0]); add(on[1], ud, G1[1]); add(ul + '.nS', ud, G1[2])
-            add(off[0], ud, G2[0]); add(off[1], ud, G2[1]); add(ul + '.nR', ud, G2[2])
-            # latch: gate 1 = Q = NAND(nS, nQ), gate 2 = nQ = NAND(nR, Q).
-            # Q joins the neighbouring pads 7 and 6, nQ the neighbouring pads 3 and 2.
-            add(ul + '.nS', ul, G1[0]); add(ul + '.nQ', ul, G1[1]); add(ul + '.Q', ul, G1[2])
-            add(ul + '.nR', ul, G2[0]); add(ul + '.Q', ul, G2[1]); add(ul + '.nQ', ul, G2[2])
-            for u in (ud, ul):
-                add('VLOGIC', u, 8)
-                add('GND', u, 4)
-            res(ul + '.Q', d + '.A', *LED_RES[n])
+            for pins, inputs, out in ((G1, on, 'nS'), (G2, off, 'nR'),
+                                      (G3, (u + '.nS', u + '.nQ'), 'Q'),
+                                      (G4, (u + '.nR', u + '.Q'), 'nQ')):
+                add(inputs[0], u, pins[0])
+                add(inputs[1], u, pins[1])
+                add(u + '.' + out, u, pins[2])
+            add('VLOGIC', u, 14)
+            add('GND', u, 7)
+            res(u + '.Q', d + '.A', *LED_RES[n])
             add(d + '.A', d, 2)
             add('LED_K', d, 1)
         for cref in group_caps(X):

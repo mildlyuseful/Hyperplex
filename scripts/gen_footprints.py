@@ -205,6 +205,27 @@ def x2son_sot1233():
     return name, '\n'.join(o)
 
 
+def sot23_thin_dyy14():
+    """TI drawing 4224643/D, DYY0014A, example board and stencil layouts."""
+    name = 'SOT-23-THIN-14_DYY0014A'
+    out = header(name, 'Texas Instruments DYY0014A, 4.2 x 2.0 mm body, 0.5 mm pitch',
+                 'SOT-23-THIN-14 SN74HCS00DYYR', 'smd', -3.0, 3.0)
+    for y_index in range(7):
+        y = (y_index - 3) * 0.5
+        for number, x in ((y_index + 1, -1.5), (14 - y_index, 1.5)):
+            out.append(f'\t(pad "{number}" smd roundrect (at {x} {y}) (size 1.05 0.3) '
+                       '(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.166667))')
+    # A chamfer and a silk dot both identify lead 1 on the leaded package.
+    outline = [(-0.6,-2.1), (1,-2.1), (1,2.1), (-1,2.1), (-1,-1.7), (-0.6,-2.1)]
+    for a, b in zip(outline, outline[1:]):
+        out.append(line(*a, *b, 'F.Fab', 0.1))
+    out.append(circle(0.075, 'F.SilkS', 0.15, -1.5, -2.05))
+    out.append(rect(-2.15, -2.25, 2.15, 2.25, 'F.CrtYd', 0.05))
+    out.append(text('${REFERENCE}', 0, 0, 'F.Fab', 0.85))
+    out.append('\t(embedded_fonts no)\n)\n')
+    return name, '\n'.join(out)
+
+
 def trim_switch(s):
     """Alps' own land pattern puts the two outer terminal lands 0.075 mm from the guide-boss holes.
     A fab keeps copper 0.2 mm from an unplated hole, so the lands are shortened by 0.4 mm at the
@@ -326,7 +347,7 @@ def main():
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(assembly_datum(name, s))
         made.add(name)
-    for name, s in (usb_c_6p(), updi_pads(), x2dfn2010(), x2son_sot1233()):
+    for name, s in (usb_c_6p(), updi_pads(), x2dfn2010(), x2son_sot1233(), sot23_thin_dyy14()):
         with open(os.path.join(PRETTY, name + '.kicad_mod'), 'w', encoding='utf8', newline='\n') as f:
             f.write(assembly_datum(name, s))
         made.add(name)

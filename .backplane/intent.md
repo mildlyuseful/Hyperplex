@@ -11,9 +11,10 @@ Hyperplex: a USB-C powered clock with four 3 × 5 digits of red 0603 LEDs (60 la
 - Powered from a USB-C port on the front side (17 Nov 2026), replacing the SR44 cells; the keyring hole was dropped for it. 5 V only (5.1 k CC pull-downs), no PD negotiation; time is lost when unplugged.
 - Primarily a timepiece; behaviours are reprogrammed over UPDI (three holes on the board).
 - Optimize for a compact board, Economic one-sided assembly and the cheapest board options.
+- Apply additional savings over $10 across the two assembled boards when they preserve quality.
 - Started from the "Crossplex keychain: 20 × 5 LED panel" build plan (13 Nov 2026). Changed on 14 Nov 2026: four 3 × 5 digits instead of 20 × 5 (n = 6 on PA1–PA6, exactly 60 latches, none spare).
 - The optos are replaced by NPN + PNP detectors with no series diode (the smaller sneak-current margin is accepted); VLOGIC is switched on the high side by a P-FET.
-- Each pixel uses a Schmitt-input NAND decoder and a 74LVC2G00HD4-7 latch. LED resistors are 1 kΩ ×4 arrays.
+- Use one TI SN74HCS00DYYR per pixel for its two decoder gates and cross-coupled latch to reduce the cost of two boards. LED resistors are 1 kΩ ×4 arrays.
 - Digits are evenly spaced: one empty column between every pair of digits, no extra gap between hours and minutes. Pixel pitch 3.0 mm (chosen by the agent).
 - No extended-part fees are dropped: the selected 7 pF crystal stays; substitutions must meet both the MCU's crystal-load and ESR limits.
 - The design originated in `scripts/design.py`; the routed canonical board is now edited live through KiCad. Do not regenerate over it.

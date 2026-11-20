@@ -1,43 +1,38 @@
-# Hyperplex purchase review
+# Hyperplex quad NAND purchase review
 
-**Ready to order two front-side assembled boards for the first hardware build.** The order manifest specifies a 62 × 64 mm, four-layer, 1.6 mm FR-4 board with 1 oz copper, green solder mask and HASL. The fab’s Economic assembly profile supports this board and quantity. Review completed 19 November 2026, Pacific time.
+**Hold the order for this revision.** The canonical board uses one SN74HCS00DYYR per pixel. The independent KiCad DRC on the saved board reports 112 open connections. The earlier Gerbers in `mfg/2026-11-19/` belong to the two-chip design.
 
-## Fabrication and assembly
+The new schematic has 247 fitted components per board and passes ERC. All 120 firmware addresses match its physical pinout. Two boards use 120 TI packages, with an estimated $62.56 direct parts saving. The other 16 BOM lines total $9.33 in parts for both boards. No additional quality-equivalent set of replacements exceeding $10 including Economic assembly loading fees was verified. The final release files will follow the routed-board audit.
 
-- The saved board has zero reported DRC violations, unconnected items or schematic parity errors. The schematic has zero ERC findings under the project’s configured checks. Backplane’s order review found zero mandatory changes. Board revision `21a8280`, SHA-256 `fb725a9ab124cdf0ff856b1ada52501a522e51ead1e635cd2c7a0bbdd3728ea8`.
-- The release archive contains eleven Gerbers, the Gerber job file and both plated and nonplated drill files. The plotted outline forms one closed loop. The smallest plated drill is 0.30 mm. The narrowest trace is 0.125 mm, above the fab’s 0.09 mm base-price minimum and slightly below Backplane’s 0.127 mm recommendation. [Fabrication archive](../mfg/2026-11-19/Hyperplex-Gerbers.zip)
-- This KiCad version can miss shorts in filled zones. An independent geometric intersection check on the actual four copper plots, including all 119 fill regions, found zero contacts between different nets. A separate check of plotted pads, traces and vias found no violations of the tested pad spacing, pad-to-track and via-hole-to-track limits.
-- Checks on both faces found no mask web below 0.10 mm and no silkscreen stroke within 0.15 mm of a mask opening. All 458 plotted silk strokes are 0.15 mm wide. The fab’s current text rules are active alongside the project’s lower general text defaults.
-- The placement file and BOM agree on all 307 front-side components per board. All 1,767 electrical pad/net assignments agree with the schematic, and every surface-mount land has corresponding paste. Component centers, rotations, pad mapping and physical LED cathodes were checked against the fab’s component footprints. J1 is a three-hole UPDI programming connection and requires no fitted header. [Assembly BOM](../mfg/2026-11-19/Hyperplex-BOM.csv) · [Placement file](../mfg/2026-11-19/Hyperplex-CPL.csv)
 
-## Parts for two assemblies
+# Design review
 
-The fab’s live stock was checked at 22:52 Pacific on 19 November. Quantities below cover both boards before assembly loss. The tightest item is the GT decoder, with 100 available for 84 fitted. All 19 order codes are listed for Economic assembly. Ten extended items can incur loading fees. Availability and the final price are determined at checkout.
+ok · scope order · 0 must change, 2 should, 10 notes
 
-| Manufacturer part number | Needed for two | Fab stock | Stock class |
-| --- | ---: | ---: | --- |
-| CL05B104KO5NNNC | 64 | 34,132,086 | basic |
-| CL10A106KP8NNNC | 8 | 10,100,705 | basic |
-| 0402CG6R8C500NT | 4 | 212,466 | preferred |
-| KT-0603R | 120 | 8,535,548 | basic |
-| TYPE-C 6P | 2 | 956,565 | extended |
-| MMDT3946-7-F | 60 | 5,237 | extended |
-| AO3401A | 2 | 1,329,522 | basic |
-| AO3400A | 2 | 1,567,034 | basic |
-| 0402WGF1003TCE | 6 | 8,317,357 | basic |
-| 0402WGF5101TCE | 4 | 4,118,368 | basic |
-| 4D02WGJ0102TCE | 34 | 78,472 | extended |
-| 4D02WGJ0103TCE | 60 | 68,258 | preferred |
-| SKRTLAE010 | 2 | 30,105 | extended |
-| 74AUP2G132GXX | 36 | 67 | extended |
-| 74AUP2G132GT,115 | 84 | 100 | extended |
-| 74LVC2G00HD4-7 | 120 | 889 | extended |
-| ATTINY1616-MNR | 2 | 7,617 | extended |
-| AP2210N-3.3TRG1 | 2 | 61,768 | extended |
-| Q13FC13500002 | 2 | 53,243 | extended |
+DRC: This KiCad build's DRC can miss a short inside a zone fill (fixed in Backplane KiCad bp.12.1); get a second opinion before ordering.
 
-## Clock operation and first power-up
+## Should
 
-The 60 pixel decoders now use Schmitt-trigger inputs to accommodate the detector’s slow falling edge. Each board uses 42 GT and 18 GX packages. The 60 output latches retain the 74LVC2G00. The firmware discharges the detector lines between address commands. The compiled image was traced through the schematic for all 120 set/clear addresses. Host tests passed all 1,440 clock times and the button, standby and rollover cases. An AVRDUDE dry run verified the 3,578-byte flash image and both fuse writes. [Functional review](functional-review.md) · [Decoder datasheet](https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf)
+- **This KiCad build's DRC can miss a short inside a zone fill (fixed in Backplane KiCad bp.12.1); get a second opinion before ordering** (stockdrc) The check can leave real fill copper out, so a track of another net inside a filled zone passes it; the copper and Gerbers are right, only the check is wrong. Fix: Install stock KiCad 10.0 (its kicad-cli) for the review's second opinion, or update Backplane KiCad to bp.12.1 or later.
+- **The outputs in mfg\2026-11-19 are older than the board: B_Cu, B_Mask, F_Cu, F_Mask, In1_Cu, In2_Cu differ** (outputs: mfg\2026-11-19) A fresh export of the saved board draws these layers differently. Fix: Export the Gerbers and drill files again from the saved board (a buy thread exports fresh ones when it orders).
 
-Assembly alone does not program the clock. Flash the supplied image through J1 on each board. Holding the side button while connecting USB power runs the 60-pixel walking test. Crystal startup, timekeeping accuracy and powered display operation remain to be confirmed on the assembled boards. The clock loses its time when unplugged. [Firmware and programming instructions](../firmware/README.md) · [Flash image](../firmware/Hyperplex.hex)
+## Notes
+
+- **Board setup minimum min_text_height is 0.8 mm, the fab's is 1.0 mm** (fab) Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-20. The fab's section in the DRC rules already checks it; raising the board setup's own minimum keeps it if the section is ever removed. Fix: The person applies it from the Fab panel (Apply); an agent names it, never changes the board setup itself.
+- **Board setup minimum min_text_thickness is 0.08 mm, the fab's is 0.15 mm** (fab) Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-20. The fab's section in the DRC rules already checks it; raising the board setup's own minimum keeps it if the section is ever removed. Fix: The person applies it from the Fab panel (Apply); an agent names it, never changes the board setup itself.
+- **The narrowest track, 0.125 mm meets the fab's 0.09 mm, under the recommended 0.127 mm** (fab: /VBUS) Not a must-change. Source of the fab's limit: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-20. Fix: Widen it where there is room.
+- **J2 (TYPE-C 6P) is an extended part of the fab's stock** (bom: J2) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25, Q26, Q27, Q28, Q29, Q30 (MMDT3946-7-F) is an extended part of the fab's stock** (bom: Q1, Q2, Q3, Q4) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **RN1, RN2, RN3, RN4, RN5, RN6, RN7, RN8, RN9, RN10, RN11, RN12, RN13, RN14, RN15, RN16, RN17 (4D02WGJ0102TCE) is an extended part of the fab's stock** (bom: RN1, RN2, RN3, RN4) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **SW1 (SKRTLAE010) is an extended part of the fab's stock** (bom: SW1) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **U121 (ATTINY1616-MNR) is an extended part of the fab's stock** (bom: U121) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **U122 (AP2210N-3.3TRG1) is an extended part of the fab's stock** (bom: U122) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+- **Y1 (Q13FC13500002) is an extended part of the fab's stock** (bom: Y1) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
+
+## Not checked
+
+- BOM stock: lookup pending for U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, U11, U12, U13, U14, U15, U16, U17, U18, U19, U20, U21, U22, U23, U24, U25, U26, U27, U28, U29, U30, U31, U32, U33, U34, U35, U36, U37, U38, U39, U40, U41, U42, U43, U44, U45, U46, U47, U48, U49, U50, U51, U52, U53, U54, U55, U56, U57, U58, U59, U60
+
+## The reviewer's notes
+
+Quad NAND revision in progress for two assemblies. Routing and final manufacturing-file checks are pending.

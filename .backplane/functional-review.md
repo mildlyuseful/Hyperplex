@@ -1,4 +1,10 @@
-# Two-board release, 19 November 2026
+# Quad NAND revision, 20 November 2026
+
+Each of the 60 pixels now uses one SN74HCS00DYYR. Gates A and B decode the two detector pairs. Gates C and D form the latch and Q drives the existing 1 kΩ LED resistor. The 426-net schematic export matches the design model. All 120 addresses in the compiled 3,578-byte flash image were traced through the physical MCU, transistor, quad-gate and resistor-array pins to their intended LED and state. The 1,440 display frames and the button and standby tests passed.
+
+TI's SCLM150B IBIS output model was checked against a 950 Ω load, the low end of a 1 kΩ ±5% resistor. With a 1.8 V LED assumption the nominal 3.3 V model gives Q = 3.24 V and 1.52 mA. Even with zero LED forward voltage, the weak 3.0 V, 150 °C model gives Q = 2.82 V, above the input model's 2.3 V high criterion. These are modeled results. Actual brightness and timekeeping still require assembled hardware. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf) · [TI IBIS model](https://www.ti.com/lit/zip/sclm150)
+
+## Earlier two-chip release, 19 November 2026
 
 The current release verdict is in [the purchase review](review.md). The clock firmware is in [firmware](../firmware/README.md). Its 120 emitted commands have been traced through the schematic to their LED anodes. The display test covers all 1,440 times. A host test exercises the normal wake, edit and standby paths and the midnight and RTC-overflow cases.
 

@@ -96,6 +96,32 @@ def build_lib():
     _setprop(g, 'Datasheet', 'https://www.diodes.com/assets/Datasheets/74LVC2G00.pdf')
     assert {p[1]: p[0] for p in kilib.pins(g)} == {'1': 1, '2': 1, '7': 1, '5': 2, '6': 2, '3': 2, '8': 3, '4': 3}
 
+    # Preserve the established gate geometry and match the TI DYY pin table.
+    quad = copy.deepcopy(g)
+    kilib.rename(quad, 'SN74HCS00')
+    _setprop(quad, 'Value', 'SN74HCS00')
+    _setprop(quad, 'Datasheet', 'https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf')
+    _setprop(quad, 'Description', 'Four 2-input Schmitt NAND gates')
+    originals = findall(quad, 'symbol')
+    for sub in originals:
+        quad.remove(sub)
+    for new, old, mapping in ((1,1,dict(zip(('1','2','7'),D.G1))),
+                              (2,2,dict(zip(('5','6','3'),D.G2))),
+                              (3,1,dict(zip(('1','2','7'),D.G3))),
+                              (4,2,dict(zip(('5','6','3'),D.G4))),
+                              (5,3,{'8':'14','4':'7'})):
+        for orig in originals:
+            _, source_unit, style = orig[1].rsplit('_', 2)
+            if int(source_unit) != old:
+                continue
+            sub = copy.deepcopy(orig)
+            sub[1] = f'SN74HCS00_{new}_{style}'
+            for pin in findall(sub, 'pin'):
+                number = find(pin, 'number')
+                number[1] = mapping[number[1]]
+            quad.insert(-1, sub)
+    L['SN74HCS00'] = quad
+
     # MMDT3946: unit 1 = NPN (pads 1 E, 2 B, 6 C), unit 2 = PNP (pads 4 E, 5 B, 3 C).  The stock
     # symbol numbers the transistors the other way round from the Diodes datasheet, so name the
     # pins plainly.
@@ -184,7 +210,7 @@ class Sheet:
         fields = {}
         if part:
             value, fp, mpn, mfr, code, desc = D.PARTS[part]
-            datasheet = 'https://assets.nexperia.com/documents/data-sheet/74AUP2G132.pdf' if part in ('schmitt_gt', 'schmitt_gx') else ''
+            datasheet = 'https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf' if part == 'pixel' else ''
             fields = [('Footprint', fp), ('Datasheet', datasheet), ('Description', desc), ('MPN', mpn),
                       ('Manufacturer', mfr), ('LCSC', code)]
         else:
@@ -360,7 +386,7 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
     X0, Y0, PX, PY = 27.94, 45.72, 104.14, 40.64
     XR = X0 + (COLS - 1) * PX + 101.6
     VIO = (120, 60, 160)
-    sh.box(15.24, 20.32, XR, Y0 + rows * PY - 5.08, 'Latch pixels: 74AUP2G132 Schmitt decoder (nS, nR), 74LVC2G00 latch (Q, nQ); '
+    sh.box(15.24, 20.32, XR, Y0 + rows * PY - 5.08, 'SN74HCS00 pixels: gates A/B decode, gates C/D latch. '
            'LED resistors are elements of the 1 kOhm x4 arrays RN1..RN15', VIO)
     rail_bottom = {}
     for c, a, b in cells:
@@ -368,30 +394,26 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
         cx, cy = X0 + col * PX, Y0 + row * PY
         px = [D.PIXEL[(X, c)] for X in groups]
         UD = [D.dec_ref(p) for p in px]
-        UL = [D.latch_ref(p) for p in px]
         RN = [D.LED_RES[p][0] for p in px]
         RU = [D.LED_RES[p][1] for p in px]
         Dr = ['D%d' % p for p in px]
         sw = D.swapped(groups[0], c)
         sh.text('cell %d: partners %d, %d%s' % (c, a, b, ' (swapped: I lines light it)' if sw else ''),
                 cx + 7.62, cy - 8.89, 1.27, False, VIO)
-        # decoder package: gate 1 (1, 2 -> 7) = nS, gate 2 (5, 6 -> 3) = nR
-        A = sh.sym('74LVC2G00', cx + 20.32, cy, UD, part=D.decoder_part(c), unit=1, ref=(0, -6.35, 'c'))
-        B = sh.sym('74LVC2G00', cx + 20.32, cy + 17.78, UD, part=D.decoder_part(c), unit=2, ref=(0, 6.35, 'c'))
-        # latch package: gate 1 (1, 2 -> 7) = Q = NAND(nS, nQ), gate 2 (5, 6 -> 3) = nQ = NAND(nR, Q).
-        # Gate 2 is drawn flipped so that Q enters from above; on the board 7-6 and 3-2 are neighbours.
-        Q = sh.sym('74LVC2G00', cx + 55.88, cy + 2.54, UL, part='gate', unit=1, ref=(0, -6.35, 'c'))
-        NQ = sh.sym('74LVC2G00', cx + 55.88, cy + 15.24, UL, part='gate', unit=2, ref=(0, 6.35, 'c'), mirror='x')
+        A = sh.sym('SN74HCS00', cx + 20.32, cy, UD, part='pixel', unit=1, ref=(0, -6.35, 'c'))
+        B = sh.sym('SN74HCS00', cx + 20.32, cy + 17.78, UD, part='pixel', unit=2, ref=(0, 6.35, 'c'))
+        Q = sh.sym('SN74HCS00', cx + 55.88, cy + 2.54, UD, part='pixel', unit=3, ref=(0, -6.35, 'c'))
+        NQ = sh.sym('SN74HCS00', cx + 55.88, cy + 15.24, UD, part='pixel', unit=4, ref=(0, 6.35, 'c'), mirror='x')
         on, off = ('I', 'O') if sw else ('O', 'I')
         sh.hlabel('%s%d' % (on, a), *A[D.G1[0]])
         sh.hlabel('%s%d' % (on, b), *A[D.G1[1]])
         sh.hlabel('%s%d' % (off, a), *B[D.G2[0]])
         sh.hlabel('%s%d' % (off, b), *B[D.G2[1]])
-        sh.wire(A[D.G1[2]], Q[D.G1[0]])                 # nS
-        sh.wire(B[D.G2[2]], NQ[D.G2[0]])                # nR
-        qo, nqo = Q[D.G1[2]], NQ[D.G2[2]]
+        sh.wire(A[D.G1[2]], Q[D.G3[0]])
+        sh.wire(B[D.G2[2]], NQ[D.G4[0]])
+        qo, nqo = Q[D.G3[2]], NQ[D.G4[2]]
         qx = qo[0] + 2.54
-        qin, nqin = NQ[D.G2[1]], Q[D.G1[1]]
+        qin, nqin = NQ[D.G4[1]], Q[D.G3[1]]
         # Q: latch gate 1 output -> gate 2 input, and on to the LED
         sh.wire(qo, (qx, qo[1]), (qx, cy + 7.62), (qin[0] - 2.54, cy + 7.62), (qin[0] - 2.54, qin[1]), qin)
         # nQ: latch gate 2 output -> gate 1 input
@@ -413,16 +435,15 @@ def pixel_sheet(fname, groups, sheet_uuids, title):
     # supply bank: power units and decoupling between two rails
     by = Y0 + rows * PY + 33.02
     sh.box(15.24, by - 25.4, XR, by + 22.86, 'Gate supply and decoupling, switched VLOGIC to GND '
-           '(one 100 nF per four packages)', (160, 60, 60))
+           '(one 100 nF per two pixel packages)', (160, 60, 60))
     yt, yb = by - 10.16, by + 10.16
     xs = []
     for c, a, b in cells:
-        for k, fn in enumerate((D.dec_ref, D.latch_ref)):
-            x = 30.48 + (2 * (c - 1) + k) * 12.7
-            U = [fn(D.PIXEL[(X, c)]) for X in groups]
-            p = sh.sym('74LVC2G00', x, by, U, part='gate' if k else D.decoder_part(c), unit=3, ref=(1.27, -7.62, 'l'))
-            assert abs(p['8'][1] - yt) < 1e-6 and abs(p['4'][1] - yb) < 1e-6
-            xs.append(x)
+        x = 30.48 + (c - 1) * 25.4
+        U = [D.dec_ref(D.PIXEL[(X, c)]) for X in groups]
+        p = sh.sym('SN74HCS00', x, by, U, part='pixel', unit=5, ref=(1.27, -7.62, 'l'))
+        assert abs(p['14'][1] - yt) < 1e-6 and abs(p['7'][1] - yb) < 1e-6
+        xs.append(x)
     caps = [D.group_caps(X) for X in groups]
     x0 = 30.48 + 2 * len(cells) * 12.7
     for i in range(len(caps[0])):
