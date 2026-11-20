@@ -1030,6 +1030,460 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Hyperplex:SN74HCS00"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 2.54 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74HCS00"
+				(at 7.62 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Four 2-input Schmitt NAND gates"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Dual Gate NAND LVC CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SSOP* VSSOP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SN74HCS00_1_1"
+				(arc
+					(start 0 5.08)
+					(mid 5.0579 0)
+					(end 0 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy -7.62 -5.08) (xy -7.62 5.08) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SN74HCS00_2_1"
+				(arc
+					(start 0 5.08)
+					(mid 5.0579 0)
+					(end 0 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy -7.62 -5.08) (xy -7.62 5.08) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SN74HCS00_3_1"
+				(arc
+					(start 0 5.08)
+					(mid 5.0579 0)
+					(end 0 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy -7.62 -5.08) (xy -7.62 5.08) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output inverted
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SN74HCS00_4_1"
+				(arc
+					(start 0 5.08)
+					(mid 5.0579 0)
+					(end 0 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy -7.62 -5.08) (xy -7.62 5.08) (xy 0 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output inverted
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.54 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SN74HCS00_5_0"
+				(rectangle
+					(start -5.08 -5.08)
+					(end 5.08 5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "SN74HCS00_5_1"
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Hyperplex:VLOGIC"
 			(power global)
 			(pin_numbers
@@ -4568,6 +5022,157 @@
 		)
 	)
 	(symbol
+		(lib_name "Hyperplex:SN74HCS00")
+		(lib_id "Hyperplex:SN74HCS00")
+		(at 83.82 60.96 0)
+		(mirror x)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "01255ae2-131e-439d-973d-6b5d5719d8f9")
+		(property "Reference" "U49"
+			(at 83.82 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74HCS00"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Hyperplex:SOT-23-THIN-14_DYY0014A"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Quad Schmitt-input NAND, TI DYY0014A"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HCS00DYYR"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217356"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa8b3eb4-53cd-40a9-8ed2-a2573ad50396")
+		)
+		(pin "2"
+			(uuid "61ae0ea5-d268-41c9-adaa-6c8c224f8eea")
+		)
+		(pin "3"
+			(uuid "35901962-a028-4b18-9cb0-41eb73e1d56a")
+		)
+		(pin "4"
+			(uuid "bb908d49-601e-444b-96bb-25b2695d52bc")
+		)
+		(pin "5"
+			(uuid "7655132a-807c-4517-af21-31a40a11c184")
+		)
+		(pin "6"
+			(uuid "a406bd0a-c024-4355-ba99-3f602a064ea5")
+		)
+		(pin "8"
+			(uuid "87e4ad05-3326-4a9b-8f8e-b7ba1d41496f")
+		)
+		(pin "9"
+			(uuid "d938aa1a-f9c0-4952-8ca6-7b309937b17e")
+		)
+		(pin "10"
+			(uuid "779b955f-14f9-4d6e-aab1-a978e83360c2")
+		)
+		(pin "11"
+			(uuid "ee6a2c03-48c4-481c-86e8-0893ef731376")
+		)
+		(pin "12"
+			(uuid "4adf96aa-da6e-4e2c-8fdf-27a1603159cc")
+		)
+		(pin "13"
+			(uuid "06448e0a-81b2-4063-8f88-f8fbf5f33684")
+		)
+		(pin "7"
+			(uuid "c2217493-5f56-47ef-8581-d772a25849ba")
+		)
+		(pin "14"
+			(uuid "fd47efd3-07eb-4710-90d0-2318ab570ce5")
+		)
+		(instances
+			(project "Hyperplex"
+				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
+					(reference "U49")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Hyperplex:R_Pack04_Split")
 		(at 106.68 88.9 270)
 		(unit 2)
@@ -5889,6 +6494,157 @@
 				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
 					(reference "U74")
 					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "Hyperplex:SN74HCS00")
+		(lib_id "Hyperplex:SN74HCS00")
+		(at 30.48 160.02 0)
+		(unit 5)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "189eb166-bab0-441e-baf4-2844f45381f2")
+		(property "Reference" "U49"
+			(at 31.75 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74HCS00"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Hyperplex:SOT-23-THIN-14_DYY0014A"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Quad Schmitt-input NAND, TI DYY0014A"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HCS00DYYR"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217356"
+			(at 30.48 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a51f6d07-cb8a-48b1-a017-fdafbb35b234")
+		)
+		(pin "2"
+			(uuid "74aeaa7b-8a5e-4920-98b2-cdc7c1a2b340")
+		)
+		(pin "3"
+			(uuid "74e05421-e39a-492b-ac53-e0ac0690b8eb")
+		)
+		(pin "4"
+			(uuid "d6162937-e623-4128-a277-b465b54b0cc3")
+		)
+		(pin "5"
+			(uuid "c7e75789-0d0a-4746-8ccd-f25b667a2d8b")
+		)
+		(pin "6"
+			(uuid "6e838170-247c-4bfc-b719-63271984bb3c")
+		)
+		(pin "8"
+			(uuid "0a5a50b0-c379-4289-8a75-fe4a5dcec138")
+		)
+		(pin "9"
+			(uuid "f911a2e5-8b3e-405e-a05e-b58a4f3b0bec")
+		)
+		(pin "10"
+			(uuid "02329f5b-7c1e-4f29-a27b-c977291e261a")
+		)
+		(pin "11"
+			(uuid "2f22b070-9873-4651-a744-32d3cf51cd0e")
+		)
+		(pin "12"
+			(uuid "ab67e392-3251-4d19-be95-b35da25aef0a")
+		)
+		(pin "13"
+			(uuid "731f51c7-fe34-47a0-a978-bfec71ce8783")
+		)
+		(pin "7"
+			(uuid "6ed36354-6647-490d-bdf9-7f8f7502e1af")
+		)
+		(pin "14"
+			(uuid "0a48cd99-b62f-4697-92ef-3f9b151a598d")
+		)
+		(instances
+			(project "Hyperplex"
+				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
+					(reference "U49")
+					(unit 5)
 				)
 			)
 		)
@@ -10101,6 +10857,156 @@
 		)
 	)
 	(symbol
+		(lib_name "Hyperplex:SN74HCS00")
+		(lib_id "Hyperplex:SN74HCS00")
+		(at 83.82 48.26 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7763c9ec-2f31-49da-baa7-066fbe08d0f7")
+		(property "Reference" "U49"
+			(at 83.82 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74HCS00"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Hyperplex:SOT-23-THIN-14_DYY0014A"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Quad Schmitt-input NAND, TI DYY0014A"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HCS00DYYR"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217356"
+			(at 83.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "999ae943-5441-4839-bb81-31d2139979eb")
+		)
+		(pin "2"
+			(uuid "8e918306-8b18-47ea-8b85-31c87731a187")
+		)
+		(pin "3"
+			(uuid "ed90e90a-bb6a-425d-9c45-4f1b2cf2225a")
+		)
+		(pin "4"
+			(uuid "48f573b3-1ed2-45b7-adb8-46e84c8a6f0f")
+		)
+		(pin "5"
+			(uuid "78b23689-b785-482d-a392-bcdd3ebfce1f")
+		)
+		(pin "6"
+			(uuid "32345a2d-58da-4155-aa36-50ddfb447372")
+		)
+		(pin "8"
+			(uuid "5f3e17d1-259b-47cb-be64-80da4ed2bf43")
+		)
+		(pin "9"
+			(uuid "50888136-cba9-40f9-b616-abff59dedba3")
+		)
+		(pin "10"
+			(uuid "b3b2d70f-7a19-47c8-bfc6-8c6f0901c8d4")
+		)
+		(pin "11"
+			(uuid "784162fa-f52b-49bb-abff-8b16af492b0f")
+		)
+		(pin "12"
+			(uuid "11412f22-2313-46af-86f7-77c4abdb52dd")
+		)
+		(pin "13"
+			(uuid "47c4e2f9-ecf7-4683-878f-541ffd1abb05")
+		)
+		(pin "7"
+			(uuid "23abb90c-eb61-4825-b580-750e5d5e32a3")
+		)
+		(pin "14"
+			(uuid "da1f8408-5704-43df-b681-ab3095278aea")
+		)
+		(instances
+			(project "Hyperplex"
+				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
+					(reference "U49")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Hyperplex:74LVC2G00")
 		(at 396.24 101.6 0)
 		(mirror x)
@@ -10835,6 +11741,156 @@
 				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
 					(reference "U50")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "Hyperplex:SN74HCS00")
+		(lib_id "Hyperplex:SN74HCS00")
+		(at 48.26 63.5 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84f0f44e-2f9b-4d08-be8d-b8261dd134aa")
+		(property "Reference" "U49"
+			(at 48.26 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74HCS00"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Hyperplex:SOT-23-THIN-14_DYY0014A"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Quad Schmitt-input NAND, TI DYY0014A"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HCS00DYYR"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217356"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8afc1e90-7671-4541-beb0-9e1b352378ff")
+		)
+		(pin "2"
+			(uuid "c5485c6c-5f20-44fa-a4e3-4cdc174d8200")
+		)
+		(pin "3"
+			(uuid "01f33391-1894-4198-bb57-706641dd1bb5")
+		)
+		(pin "4"
+			(uuid "33f875ce-6b71-4cfc-948b-d8b25fea6c27")
+		)
+		(pin "5"
+			(uuid "a82cc878-23e1-4d72-96ba-ffb30b179316")
+		)
+		(pin "6"
+			(uuid "e126998d-8996-4fdb-9097-d9d69ab7bc8a")
+		)
+		(pin "8"
+			(uuid "2df50ee2-2ace-425c-912e-c6b68c90567e")
+		)
+		(pin "9"
+			(uuid "5330c9aa-df11-4c6e-a307-5b158cae3ba4")
+		)
+		(pin "10"
+			(uuid "721c470c-9575-468e-9ca1-4feb752ad35f")
+		)
+		(pin "11"
+			(uuid "f034bbf5-a95a-4f06-8e6e-83f4b45f49ce")
+		)
+		(pin "12"
+			(uuid "97a9499f-d5ea-43cc-ac7e-c69ca29c362d")
+		)
+		(pin "13"
+			(uuid "8720126a-6802-4af7-aa32-0e36b681d8a4")
+		)
+		(pin "7"
+			(uuid "1fcd4390-dafb-4968-b306-1b7c82afd9ec")
+		)
+		(pin "14"
+			(uuid "5212d784-cb5b-498b-b38e-ee6133b847b2")
+		)
+		(instances
+			(project "Hyperplex"
+				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
+					(reference "U49")
+					(unit 2)
 				)
 			)
 		)
@@ -13467,6 +14523,156 @@
 				)
 				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
 					(reference "U14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "Hyperplex:SN74HCS00")
+		(lib_id "Hyperplex:SN74HCS00")
+		(at 48.26 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c76dde02-ab17-4738-af30-1a9b8e416ac9")
+		(property "Reference" "U49"
+			(at 48.26 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74HCS00"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Hyperplex:SOT-23-THIN-14_DYY0014A"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Quad Schmitt-input NAND, TI DYY0014A"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HCS00DYYR"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217356"
+			(at 48.26 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d49c63d2-30eb-44b1-870b-4a87b6e06e7d")
+		)
+		(pin "2"
+			(uuid "271f4efa-e34e-4635-ac2a-101d0a2e6542")
+		)
+		(pin "3"
+			(uuid "b61b518f-fe2b-4dc1-96c6-0c13d5557d67")
+		)
+		(pin "4"
+			(uuid "a1b0b913-8265-40ef-8d28-e69e893f35b2")
+		)
+		(pin "5"
+			(uuid "21d00406-0b9c-4fde-97fe-71487d96f0a7")
+		)
+		(pin "6"
+			(uuid "db1347ab-9dee-4030-97da-76e91a777158")
+		)
+		(pin "8"
+			(uuid "b4a15ca6-0ea7-4348-8d8b-eb93ca2d1023")
+		)
+		(pin "9"
+			(uuid "03528e11-a581-4d4e-9f66-6245dc68857d")
+		)
+		(pin "10"
+			(uuid "6ae44ad5-efd8-472d-b8cd-7b532348f849")
+		)
+		(pin "11"
+			(uuid "840c1858-b715-4b08-aa07-ade28356c70e")
+		)
+		(pin "12"
+			(uuid "079821eb-0f90-4ed6-bcb0-e1f15aad17f2")
+		)
+		(pin "13"
+			(uuid "13fb289c-f48d-4984-8b90-d86c2ce6f5c6")
+		)
+		(pin "7"
+			(uuid "e4dda8a2-24fa-49a9-8335-79bc69decd4a")
+		)
+		(pin "14"
+			(uuid "5be718c6-e849-46f1-9001-a515d9b8d63b")
+		)
+		(instances
+			(project "Hyperplex"
+				(path "/6ee62bb2-73b4-48c8-9b40-8bcdcd06e942/f5161d11-d05a-5b9b-af35-880fc619e34c"
+					(reference "U49")
 					(unit 1)
 				)
 			)
