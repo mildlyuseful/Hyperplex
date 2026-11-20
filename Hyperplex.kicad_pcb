@@ -75313,6 +75313,14 @@
 		(uuid "49e58b62-eea6-4421-bba2-887098116a9c")
 	)
 	(segment
+		(start 29.06 42.8875)
+		(end 29.06 42.535)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "49fadb7c-9f1c-4b57-870d-2f6d4986ad4a")
+	)
+	(segment
 		(start 54.4825 19.3225)
 		(end 53.895 19.3225)
 		(width 0.125)
@@ -75921,6 +75929,14 @@
 		(uuid "75e49ee4-d4bf-5c23-b8dc-569e5013242e")
 	)
 	(segment
+		(start 33.7775 40.6725)
+		(end 33.8775 40.7725)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "75ff76de-84c8-4cd2-9b1c-cafa06610fc9")
+	)
+	(segment
 		(start 25.1175 25.2975)
 		(end 25 25.415)
 		(width 0.125)
@@ -76105,6 +76121,22 @@
 		(uuid "84e9cf91-2113-473e-87a6-901a02ec19dc")
 	)
 	(segment
+		(start 29.06 42.535)
+		(end 29.295 42.3)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "85c64ec0-8bc2-4462-ba2d-141a7c47b71c")
+	)
+	(segment
+		(start 54.975 12.455)
+		(end 54.975 11.75)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "8691c45b-c321-48cb-bdb2-d8a1f71ea7b9")
+	)
+	(segment
 		(start 5 25.65)
 		(end 4.265 25.65)
 		(width 0.125)
@@ -76143,6 +76175,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "88569fb7-48fc-4d42-9156-ffef06acde0d")
+	)
+	(segment
+		(start 33.8775 42.535)
+		(end 33.76 42.6525)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "88b141a6-481c-4b2f-9e7e-44363d6ab5b6")
 	)
 	(segment
 		(start 10 42.3)
@@ -76551,6 +76591,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "a446d210-e915-57b2-aad2-35c339c377d8")
+	)
+	(segment
+		(start 33.8775 40.7725)
+		(end 33.8775 42.535)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "a5009fcc-a805-496b-b365-5d98019334ee")
 	)
 	(segment
 		(start 6.48 34.77)
@@ -77335,6 +77383,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "ddabd972-8734-46e3-bf85-b65b0eafc0b3")
+	)
+	(segment
+		(start 29.295 42.3)
+		(end 30 42.3)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "ddde3c2a-f4b8-469f-8a2b-25f37f912fdd")
 	)
 	(segment
 		(start 4.13 42.435)
@@ -78391,6 +78447,14 @@
 		(uuid "47fd9354-bda4-4ea8-9a78-73fc785552a5")
 	)
 	(via
+		(at 33.76 42.6525)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "VLOGIC")
+		(uuid "488722f3-b2af-401e-8d85-b4ea3691d4af")
+	)
+	(via
 		(at 44.2475 36.7675)
 		(size 0.45)
 		(drill 0.3)
@@ -78959,6 +79023,14 @@
 		(uuid "a4259579-8495-42f2-8d43-adc492f4df92")
 	)
 	(via
+		(at 29.06 42.8875)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "VLOGIC")
+		(uuid "a66b1910-3b7a-4226-b84b-47f86ad85a21")
+	)
+	(via
 		(at 42.5 52.75)
 		(size 0.45)
 		(drill 0.3)
@@ -79087,6 +79159,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "VLOGIC")
 		(uuid "afdfce65-5304-4847-bc56-8760f026fdae")
+	)
+	(via
+		(at 54.975 12.455)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "VLOGIC")
+		(uuid "b1332a07-29fa-4975-801d-72b1c096618c")
 	)
 	(via
 		(at 57.42 41.025)
@@ -80005,6 +80085,14 @@
 		(uuid "8b36c4f5-4197-59c4-9894-94386585b175")
 	)
 	(segment
+		(start 56.75 12)
+		(end 56.295 12.455)
+		(width 0.125)
+		(layer "B.Cu")
+		(net "VLOGIC")
+		(uuid "92f796cc-0edc-4b55-9ce1-095ca186bf81")
+	)
+	(segment
 		(start 6.25 52.75)
 		(end 6.25 51.5)
 		(width 0.125)
@@ -80083,6 +80171,14 @@
 		(layer "B.Cu")
 		(net "VLOGIC")
 		(uuid "a181aa9a-52c1-5033-b18d-ad4aacaf605f")
+	)
+	(segment
+		(start 56.295 12.455)
+		(end 54.975 12.455)
+		(width 0.125)
+		(layer "B.Cu")
+		(net "VLOGIC")
+		(uuid "a181cf14-9a0c-4451-9820-d39697ccc577")
 	)
 	(segment
 		(start 36.5 49.75)
@@ -80853,6 +80949,14 @@
 		(uuid "2405dcbe-bdf9-5703-a75b-c58db807b25f")
 	)
 	(segment
+		(start 29.4125 43.24)
+		(end 29.06 42.8875)
+		(width 0.125)
+		(layer "In2.Cu")
+		(net "VLOGIC")
+		(uuid "270d15c6-ef09-45bb-969e-2fa70bd3abb0")
+	)
+	(segment
 		(start 15.25 58.5)
 		(end 15.25 60.5)
 		(width 0.125)
@@ -80875,6 +80979,14 @@
 		(layer "In2.Cu")
 		(net "VLOGIC")
 		(uuid "2bc540f9-a8e8-4557-a41f-b4994bda70a5")
+	)
+	(segment
+		(start 33.1725 43.24)
+		(end 29.4125 43.24)
+		(width 0.125)
+		(layer "In2.Cu")
+		(net "VLOGIC")
+		(uuid "34495f6b-cead-4fbf-8d7d-b242053c2cd0")
 	)
 	(segment
 		(start 45 48)
@@ -81051,6 +81163,14 @@
 		(layer "In2.Cu")
 		(net "VLOGIC")
 		(uuid "7c16a3b5-9d7c-573b-b216-76bb71ea9c79")
+	)
+	(segment
+		(start 33.76 42.6525)
+		(end 33.1725 43.24)
+		(width 0.125)
+		(layer "In2.Cu")
+		(net "VLOGIC")
+		(uuid "80a78356-6de2-4b7e-89e8-ece3dc636d13")
 	)
 	(segment
 		(start 16 58.5)
