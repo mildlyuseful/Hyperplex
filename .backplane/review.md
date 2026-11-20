@@ -1,6 +1,6 @@
 # Hyperplex quad NAND purchase review
 
-**Hold the order for this revision.** The canonical board uses one SN74HCS00DYYR per pixel. The independent KiCad DRC on the saved board reports 112 open connections. The earlier Gerbers in `mfg/2026-11-19/` belong to the two-chip design.
+**Hold the order for this revision.** The canonical board uses one SN74HCS00DYYR per pixel. KiCad's check of the saved board reports 78 open connections, 11 dangling tracks and one dangling via. It reports zero shorts, clearance violations or schematic mismatches. The Gerbers in `mfg/2026-11-19/` belong to the earlier two-chip design.
 
 The new schematic has 247 fitted components per board and passes ERC. All 120 firmware addresses match its physical pinout. Two boards use 120 TI packages, with an estimated $62.56 direct parts saving. The other 16 BOM lines total $9.33 in parts for both boards. No additional quality-equivalent set of replacements exceeding $10 including Economic assembly loading fees was verified. The final release files will follow the routed-board audit.
 
