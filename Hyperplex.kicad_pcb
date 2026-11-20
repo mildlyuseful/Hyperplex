@@ -114173,7 +114173,7 @@
 	(segment
 		(start 33.21449 22.80126)
 		(end 33.28952 22.72623)
-		(width 0.075)
+		(width 0.125)
 		(layer "B.Cu")
 		(net "Net-(RN6C-R3.1)")
 		(uuid "5aaf453a-7875-4277-ad4e-980d024570d6")
@@ -114197,7 +114197,7 @@
 	(segment
 		(start 33.28952 22.72623)
 		(end 33.28952 22.69927)
-		(width 0.075)
+		(width 0.125)
 		(layer "B.Cu")
 		(net "Net-(RN6C-R3.1)")
 		(uuid "6ae4877a-1e61-4672-9d50-df9ca52898f7")
