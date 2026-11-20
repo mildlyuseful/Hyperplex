@@ -124528,6 +124528,27 @@
 	)
 	(zone
 		(net "GND")
+		(layer "F.Cu")
+		(uuid "005b6299-5421-495f-9db1-4360f898b2db")
+		(name "Pixel ground return")
+		(hatch edge 0.1)
+		(connect_pads
+			(clearance 0.127)
+		)
+		(min_thickness 0.125)
+		(fill
+			(thermal_gap 0.15)
+			(thermal_bridge_width 0.15)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0.7 18) (xy 61.3 18) (xy 61.3 47) (xy 0.7 47)
+			)
+		)
+	)
+	(zone
+		(net "GND")
 		(layers "B.Cu" "In1.Cu")
 		(uuid "a7705658-79a5-40f7-8efd-cb99cd782d48")
 		(name "GND pour")
