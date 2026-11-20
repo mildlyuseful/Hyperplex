@@ -121478,6 +121478,27 @@
 	)
 	(zone
 		(net "GND")
+		(layer "F.Cu")
+		(uuid "2180aca4-5930-4eeb-9ac9-368b12e53e90")
+		(name "Top-side ground return")
+		(hatch edge 0.1)
+		(connect_pads
+			(clearance 0.2)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.17)
+			(thermal_bridge_width 0.16)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0 0) (xy 62 0) (xy 62 67) (xy 0 67)
+			)
+		)
+	)
+	(zone
+		(net "GND")
 		(layers "B.Cu" "In1.Cu")
 		(uuid "a7705658-79a5-40f7-8efd-cb99cd782d48")
 		(name "GND pour")
