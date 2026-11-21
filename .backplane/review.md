@@ -2,7 +2,7 @@
 
 **Hold the order for this revision.** The saved board measures 80 × 76 mm and uses one SN74HCS00DYYR per pixel. The pixel routing is being rebuilt on the larger layout. The Gerbers in `mfg/2026-11-19/` belong to the earlier two-chip design.
 
-The new schematic has 247 fitted components per board and passes ERC. All 120 firmware addresses match its physical pinout. Two boards use 120 TI packages, with an estimated $62.56 direct parts saving. The other 16 BOM lines total $9.33 in parts for both boards. No additional quality-equivalent set of replacements exceeding $10 including Economic assembly loading fees was verified. The final release files will follow the routed-board audit.
+The schematic has 247 fitted components per board and passes ERC. All 120 firmware addresses match its physical pinout. The fab's stock on November 20 covered all 17 BOM lines for two assemblies. It showed 260 TI quad NANDs available for the 120 required, at $17.38 for both boards. The other 16 lines total $9.35 at the listed quantity breaks. The earlier comparison estimated about $62.56 in direct parts savings from the single-package pixel design. No further quality-equivalent substitutions saving over $10, including assembly loading fees, have been verified.
 
 
 # Design review
