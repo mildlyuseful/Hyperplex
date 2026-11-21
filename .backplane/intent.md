@@ -2,7 +2,7 @@
 Hyperplex: a USB-C powered clock with four 3 × 5 digits of red 0603 LEDs (60 latched pixels on a 6-pin crossplex). It shows 24-hour time (HHMM, no colon) and can be reprogrammed to show other frames and behaviours.
 
 # Parts
-- The main board (`Hyperplex.kicad_pro`) measures 62 × 64 mm. It has an ATtiny1616, a 32.768 kHz crystal, 60 latched LED pixels and 30 two-transistor current detectors. The USB-C port opens on the left edge near the bottom and supplies a 3.3 V regulator from 5 V. Order two boards with all components fitted on the front.
+- The main board (`Hyperplex.kicad_pro`) measures 80 × 76 mm. It has an ATtiny1616, a 32.768 kHz crystal, 60 latched LED pixels and 30 two-transistor current detectors. The USB-C port opens on the left edge near the bottom and supplies a 3.3 V regulator from 5 V. Order two boards with all components fitted on the front.
 
 # Notes
 - Deliver a programmable clock image and resolve purchase-review findings for two assembled boards.

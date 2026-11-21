@@ -11,8 +11,8 @@
     "copper_oz": 1
   },
   "features": {
-    "width_mm": 62,
-    "height_mm": 64,
+    "width_mm": 80,
+    "height_mm": 76,
     "min_drill_mm": 0.3
   }
 }
