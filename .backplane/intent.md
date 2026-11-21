@@ -10,7 +10,7 @@ Hyperplex: a USB-C powered clock with four 3 × 5 digits of red 0603 LEDs (60 la
 - First-build functionality is the priority: the user has no time for a second PCB iteration and wants the board ready for the fab; routing changes are authorized.
 - Powered from a USB-C port on the front side (17 Nov 2026), replacing the SR44 cells; the keyring hole was dropped for it. 5 V only (5.1 k CC pull-downs), no PD negotiation; time is lost when unplugged.
 - Primarily a timepiece; behaviours are reprogrammed over UPDI (three holes on the board).
-- Optimize for a compact board, Economic one-sided assembly and the cheapest board options.
+- Prefer a compact board. Enlarge it if the 62 × 64 mm layout cannot be fully routed. Keep Economic one-sided assembly and the lowest-cost suitable board options.
 - Apply additional savings over $10 across the two assembled boards when they preserve quality.
 - Started from the "Crossplex keychain: 20 × 5 LED panel" build plan (13 Nov 2026). Changed on 14 Nov 2026: four 3 × 5 digits instead of 20 × 5 (n = 6 on PA1–PA6, exactly 60 latches, none spare).
 - The optos are replaced by NPN + PNP detectors with no series diode (the smaller sneak-current margin is accepted); VLOGIC is switched on the high side by a P-FET.
