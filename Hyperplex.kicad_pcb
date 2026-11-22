@@ -68857,24 +68857,6 @@
 		(uuid "0d4ba500-f9cd-59e9-819f-da7de0c59610")
 	)
 	(via
-		(at 0.55 30)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "GND")
-		(uuid "0e9f5797-67dc-4b9b-add3-89a204ea00f0")
-	)
-	(via
 		(at 16 71.25)
 		(size 0.45)
 		(drill 0.3)
@@ -83557,6 +83539,25 @@
 		(layer "F.Cu")
 		(net "/X2")
 		(uuid "fde112a9-5835-49d1-9ee4-7840770d5273")
+	)
+	(via
+		(at 0.55 30)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "/X2")
+		(uuid "0e9f5797-67dc-4b9b-add3-89a204ea00f0")
 	)
 	(via
 		(at 25.9286 68.5117)
