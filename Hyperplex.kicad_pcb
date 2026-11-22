@@ -91779,24 +91779,6 @@
 		(uuid "db4ddb9d-729e-45d1-a0ad-1b280aa6aac4")
 	)
 	(via
-		(at 12.7339 12.8574)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "/X6")
-		(uuid "f396323b-957b-48fa-8dcd-0786b05aae3d")
-	)
-	(via
 		(at 29.25 62.1937)
 		(size 0.45)
 		(drill 0.3)
@@ -96873,24 +96855,6 @@
 		(uuid "bf6c02d4-a1fa-5ee4-925d-b193e0904fcb")
 	)
 	(via
-		(at 12.8977 51.2465)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "/L64")
-		(uuid "c75d2151-c4b2-43e8-99db-028cde5655af")
-	)
-	(via
 		(at 38.4375 61.83)
 		(size 0.45)
 		(drill 0.3)
@@ -98105,14 +98069,6 @@
 		(layer "In1.Cu")
 		(net "/L26")
 		(uuid "e3d563ee-8dc2-4c07-a874-b6548e55a7e3")
-	)
-	(segment
-		(start 50.09 28.1851)
-		(end 52.2334 30.3285)
-		(width 0.11)
-		(layer "In1.Cu")
-		(net "/L26")
-		(uuid "e8e2931a-fbb6-402b-b2a7-e7307da117ac")
 	)
 	(segment
 		(start 35.715 39.44)
