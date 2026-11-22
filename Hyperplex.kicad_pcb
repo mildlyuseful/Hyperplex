@@ -81443,14 +81443,6 @@
 		(uuid "5e1e4862-ae94-443c-990b-292a7d4b6291")
 	)
 	(segment
-		(start 25.2525 68.99)
-		(end 25.9725 69.71)
-		(width 0.09)
-		(layer "F.Cu")
-		(net "/L31")
-		(uuid "60e58260-6009-49cb-bb8c-71a7321823c5")
-	)
-	(segment
 		(start 25.9725 69.71)
 		(end 25.9725 70.7)
 		(width 0.09)
