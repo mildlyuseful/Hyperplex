@@ -121373,14 +121373,6 @@
 		(uuid "74fba537-ca73-4394-951e-ad3da59e9efd")
 	)
 	(segment
-		(start 20.6828 14.5411)
-		(end 21.01662 14.54113)
-		(width 0.125)
-		(layer "In1.Cu")
-		(net "Net-(D1-A)")
-		(uuid "c2d23ec3-9d80-49f2-9357-28b03e61b3d2")
-	)
-	(segment
 		(start 76.421875 29.5)
 		(end 74.921875 28)
 		(width 0.125)
