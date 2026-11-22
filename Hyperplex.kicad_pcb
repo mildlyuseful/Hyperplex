@@ -121374,14 +121374,6 @@
 	)
 	(segment
 		(start 20.6828 14.5411)
-		(end 20.6828 14.6462)
-		(width 0.125)
-		(layer "In1.Cu")
-		(net "Net-(D1-A)")
-		(uuid "167e458b-0d81-459c-9068-4495c801f5dc")
-	)
-	(segment
-		(start 20.6828 14.5411)
 		(end 21.01662 14.54113)
 		(width 0.125)
 		(layer "In1.Cu")
