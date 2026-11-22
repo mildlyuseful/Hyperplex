@@ -1,18 +1,20 @@
 # Hyperplex purchase review for two assemblies
 
-**Hold fabrication.** The 80 by 76 mm board in commit `67cd57b` has 39 open connections across 29 signal nets. Both KiCad and an independent check of the four plotted copper layers found the same count. The remaining connections include display resistor arrays and detector inputs.
+**Hold fabrication.** The 80 by 76 mm board at `01199c5` has 12 open connections across 11 signal nets. KiCad and a fresh independent check of all four plotted copper layers agree. The plots showed zero shorts, including in the filled planes. KiCad reported zero other design-rule findings and zero schematic mismatches.
 
-KiCad reported zero other design-rule findings and zero schematic parity errors. The four copper plots showed zero shorts, including the filled zones. The power nets are connected. All seven schematic sheets passed electrical rules checks. All 1,647 electrical pads matched the schematic netlist in the placement audit. The outline is closed, and the smallest plated drill is 0.30 mm.
+The remaining connections are on X2, X3, X6, L13, L14, L26, L34, L61 and the fourth resistors of RN4, RN11 and RN14. L26 has two opens. All power nets are connected. The remaining low-current lines use a 0.11 mm nominal trace, 0.11 mm clearance and the existing 0.45 mm via with a 0.30 mm drill.
 
-The [assembly BOM](../mfg/quad-nand/Hyperplex-BOM.csv) lists 17 part numbers. The [placement file](../mfg/quad-nand/Hyperplex-CPL.csv) lists all 247 fitted top-side parts per board. The previous assembly review checked land patterns, rotations, paste, solder-mask webs and silkscreen. The November 20 stock check covered both assemblies. The 120 quad NAND packages totaled $17.38 at the listed quantity price, and the remaining 16 lines totaled $9.35 before assembly fees.
+All seven schematic sheets passed electrical rules checks. The assembly audit matched all 1,647 electrical pads to the schematic and checked the fitted land patterns, rotations, stencil, solder-mask webs and silkscreen. The outline is closed. All 247 fitted parts are on top.
 
-The November 19 fabrication archive belongs to an earlier circuit revision. Release new Gerbers and drills after the saved design and its manufacturing plots both pass connectivity checks.
+The [assembly BOM](../mfg/quad-nand/Hyperplex-BOM.csv) lists 17 part numbers. The [placement file](../mfg/quad-nand/Hyperplex-CPL.csv) lists 247 placements per board. The fab's November 21 catalog showed enough of all 17 parts for two assemblies. A November 22 live check showed 260 quad NAND packages available for the 120 required. Listed component prices totaled $26.73 for both boards, including $17.38 for the NAND packages. Assembly, fabrication, shipping and taxes are additional.
 
-The automated order report below still lists the RN12 channel C connection. That connection passed the fresh native and plotted-copper checks on the saved board.
+The November 19 fabrication files are for a superseded circuit. The fabrication release for this board is pending connectivity verification.
 
-# Automated design checks
+The automated order report below lists 39 DRC findings from an earlier board revision. The fresh native DRC and plated-copper checks above apply to `01199c5`.
 
-issues · scope order · 40 must change, 2 should, 12 notes
+# Automated order checks
+
+issues · scope order · 39 must change, 2 should, 12 notes
 
 DRC: This KiCad build's DRC can miss a short inside a zone fill (fixed in Backplane KiCad bp.12.1); get a second opinion before ordering.
 
@@ -37,7 +39,6 @@ DRC: This KiCad build's DRC can miss a short inside a zone fill (fixed in Backpl
 - **Missing connection between items** (drc: /L26, U34) Track [/L26] on F.Cu, length 0.9263 mm; Pad 4 [/L26] of U34 on F.Cu Fix: Route the missing connection (or refill the zones if a zone should join them).
 - **Missing connection between items** (drc: /L62, /L62) Track [/L62] on F.Cu, length 2.8249 mm; Track [/L62] on F.Cu, length 4.8189 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
 - **Missing connection between items** (drc: U31, /L62) Pad 5 [/L62] of U31 on F.Cu; Track [/L62] on F.Cu, length 0.7000 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
-- **Missing connection between items** (drc: RN12, Net-(RN12C-R3.1)) Pad 3 [Net-(RN12C-R3.1)] of RN12 on F.Cu; Track [Net-(RN12C-R3.1)] on F.Cu, length 0.6637 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
 - **Missing connection between items** (drc: U6, /L42) Pad 4 [/L42] of U6 on F.Cu; Track [/L42] on B.Cu, length 1.5275 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
 - **Missing connection between items** (drc: U6, /L24) Pad 1 [/L24] of U6 on F.Cu; Track [/L24] on F.Cu, length 0.6175 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
 - **Missing connection between items** (drc: U35, /L36) Pad 2 [/L36] of U35 on F.Cu; Track [/L36] on In2.Cu, length 2.3500 mm Fix: Route the missing connection (or refill the zones if a zone should join them).
@@ -68,7 +69,7 @@ DRC: This KiCad build's DRC can miss a short inside a zone fill (fixed in Backpl
 
 - **Board setup minimum min_text_height is 0.8 mm, the fab's is 1.0 mm** (fab) Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-21. The fab's section in the DRC rules already checks it; raising the board setup's own minimum keeps it if the section is ever removed. Fix: The person applies it from the Fab panel (Apply); an agent names it, never changes the board setup itself.
 - **Board setup minimum min_text_thickness is 0.08 mm, the fab's is 0.15 mm** (fab) Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-21. The fab's section in the DRC rules already checks it; raising the board setup's own minimum keeps it if the section is ever removed. Fix: The person applies it from the Fab panel (Apply); an agent names it, never changes the board setup itself.
-- **The narrowest track, 0.0937 mm meets the fab's 0.09 mm, under the recommended 0.127 mm** (fab: Net-(RN5B-R2.1)) Not a must-change. Source of the fab's limit: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-21. Fix: Widen it where there is room.
+- **The narrowest track, 0.09 mm meets the fab's 0.09 mm, under the recommended 0.127 mm** (fab: /L23) Not a must-change. Source of the fab's limit: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-21. Fix: Widen it where there is room.
 - **J2 (TYPE-C 6P) is an extended part of the fab's stock** (bom: J2) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
 - **Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25, Q26, Q27, Q28, Q29, Q30 (MMDT3946-7-F) is an extended part of the fab's stock** (bom: Q1, Q2, Q3, Q4) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
 - **RN1, RN2, RN3, RN4, RN5, RN6, RN7, RN8, RN9, RN10, RN11, RN12, RN13, RN14, RN15, RN16, RN17 (4D02WGJ0102TCE) is an extended part of the fab's stock** (bom: RN1, RN2, RN3, RN4) The fab charges a loading fee per extended part. Fix: A basic or preferred equivalent saves the fee (pcbparts jlc_find_alternatives).
@@ -81,4 +82,4 @@ DRC: This KiCad build's DRC can miss a short inside a zone fill (fixed in Backpl
 
 ## The reviewer's notes
 
-Hold fabrication. Board 67cd57b has 39 open connections across 29 signal nets, verified in KiCad and the newly plotted four copper layers.
+Hold fabrication. KiCad and the four copper plots agree that revision 01199c5 has 12 open connections across 11 signal nets. The current checks found zero shorts, spacing violations, unused ends or schematic mismatches.
