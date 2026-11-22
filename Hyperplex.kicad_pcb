@@ -121364,14 +121364,6 @@
 		(net "Net-(D1-A)")
 		(uuid "f6e08515-b94c-560c-ae3f-ba2d19d8f20f")
 	)
-	(via
-		(at 21.01662 14.54113)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "Net-(D1-A)")
-		(uuid "74fba537-ca73-4394-951e-ad3da59e9efd")
-	)
 	(segment
 		(start 76.421875 29.5)
 		(end 74.921875 28)
