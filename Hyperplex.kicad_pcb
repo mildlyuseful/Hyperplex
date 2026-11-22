@@ -118633,7 +118633,7 @@
 	(segment
 		(start 53.517525 41.534907)
 		(end 58.460483 46.477864)
-		(width 0.125)
+		(width 0.1)
 		(layer "B.Cu")
 		(net "Net-(RN13C-R3.1)")
 		(uuid "ee1ea00c-0a86-4aa3-97ba-8d9c68ca9743")
