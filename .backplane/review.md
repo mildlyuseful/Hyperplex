@@ -1,6 +1,6 @@
 # Hyperplex purchase review for two assemblies
 
-**Hold fabrication.** The 80 ? 76 mm board in commit `ea8f0f7` has 44 open connections across 34 signal nets. Both KiCad and an independent check of the four plotted copper layers found the same count. The remaining connections include display resistor arrays and detector inputs.
+**Hold fabrication.** The 80 by 76 mm board in commit `ea8f0f7` has 44 open connections across 34 signal nets. Both KiCad and an independent check of the four plotted copper layers found the same count. The remaining connections include display resistor arrays and detector inputs.
 
 KiCad reported zero other design-rule findings and zero schematic parity errors. The four copper plots showed zero shorts, including the filled zones. The power nets are connected. All seven schematic sheets passed electrical rules checks. All 1,647 electrical pads matched the schematic netlist in the placement audit. The outline is closed, and the smallest plated drill is 0.30 mm.
 
