@@ -107243,6 +107243,24 @@
 		(uuid "f4f66d61-dd0c-43cb-aa11-f58b704e914a")
 	)
 	(via
+		(at 53.3991 50.3954)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN9D-R4.1)")
+		(uuid "09fa4985-64db-446a-9022-29ca74ff6d0e")
+	)
+	(via
 		(at 45.757117 53.520469)
 		(size 0.45)
 		(drill 0.3)
@@ -107789,6 +107807,24 @@
 		(filling no)
 		(net "Net-(RN6D-R4.1)")
 		(uuid "05378866-3853-4d62-a986-6d59d670482a")
+	)
+	(via
+		(at 36.0867 18.7492)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN6D-R4.1)")
+		(uuid "0d6a6474-0be9-4c54-9886-85e56b84ae12")
 	)
 	(via
 		(at 47.436831 44.978541)
@@ -108499,6 +108535,24 @@
 		(layer "F.Cu")
 		(net "Net-(RN7A-R1.1)")
 		(uuid "f97b34d5-9821-450c-a69b-462931fc6c04")
+	)
+	(via
+		(at 36.6682 18.8512)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN7A-R1.1)")
+		(uuid "38f8477b-c85f-4200-a013-b394b0c80865")
 	)
 	(via
 		(at 35.673281 23.763906)
@@ -115002,6 +115056,24 @@
 		(net "Net-(RN6B-R2.1)")
 		(uuid "b1d5fcfe-c944-4ee2-a58b-7ed56686d65a")
 	)
+	(via
+		(at 34.4401 19.0126)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN6B-R2.1)")
+		(uuid "f3ee0fe7-7b6f-4006-ad12-808224a48e01")
+	)
 	(segment
 		(start 34.5626 18.881)
 		(end 34.5717 18.881)
@@ -118823,6 +118895,24 @@
 		(uuid "55b0a6e8-aeca-4774-ae2c-6ea5e5cd72b4")
 	)
 	(via
+		(at 37.5047 18.5917)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN7B-R2.1)")
+		(uuid "e7bc0e72-2faf-401a-8ba8-27a6a9028870")
+	)
+	(via
 		(at 44.16 31.855)
 		(size 0.45)
 		(drill 0.3)
@@ -119319,6 +119409,24 @@
 		(uuid "d05cfe1f-c8e8-42e8-b403-d35c583eaa39")
 	)
 	(via
+		(at 29.0518 28.8444)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN7D-R4.1)")
+		(uuid "e76fa18a-d98c-4341-8426-fd78aff44682")
+	)
+	(via
 		(at 32.557117 53.520469)
 		(size 0.45)
 		(drill 0.3)
@@ -119335,6 +119443,24 @@
 		(filling no)
 		(net "Net-(RN7D-R4.1)")
 		(uuid "e9b3641b-d8f9-420f-be42-7df281e53b3f")
+	)
+	(via
+		(at 29.0772 21.5617)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN7D-R4.1)")
+		(uuid "ed78c804-e244-4f3c-ba7e-260c6cb514a1")
 	)
 	(segment
 		(start 29.0518 21.5871)
@@ -120339,6 +120465,24 @@
 		(uuid "ee704ce3-e53b-4b06-a2d8-f5f98a2c2fd9")
 	)
 	(via
+		(at 33.6738 43.6065)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN8D-R4.1)")
+		(uuid "6f0bca94-3291-43ef-8c23-71ddba4e9706")
+	)
+	(via
 		(at 35.649133 50.088906)
 		(size 0.45)
 		(drill 0.3)
@@ -120373,6 +120517,24 @@
 		(filling no)
 		(net "Net-(RN8D-R4.1)")
 		(uuid "c2a2d36e-f99b-4c1a-9090-7726660f83ea")
+	)
+	(via
+		(at 33.8307 37.0514)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN8D-R4.1)")
+		(uuid "dfca822c-5d6b-45ea-8a69-d7c3a1126e80")
 	)
 	(segment
 		(start 33.5088 37.3733)
@@ -125757,6 +125919,24 @@
 		(layer "F.Cu")
 		(net "Net-(U12-Pad12)")
 		(uuid "f6af233c-caa3-4825-89db-80cfada08cf1")
+	)
+	(via
+		(at 73.8957 49.4936)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(U12-Pad12)")
+		(uuid "9a45aac2-56d3-48af-a762-1d6c32828825")
 	)
 	(via
 		(at 75.4538 48.7031)
