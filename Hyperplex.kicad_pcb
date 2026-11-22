@@ -102415,6 +102415,14 @@
 		(uuid "90674cbe-99d8-416d-924e-75d25e11726e")
 	)
 	(segment
+		(start 78.7392 25.7572)
+		(end 78.7392 31.0492)
+		(width 0.125)
+		(layer "In2.Cu")
+		(net "/L36")
+		(uuid "9ed7c41c-8038-421d-8a73-e4165f049686")
+	)
+	(segment
 		(start 73.7628 23.5142)
 		(end 76.0058 25.7572)
 		(width 0.125)
@@ -102445,6 +102453,14 @@
 		(layer "In2.Cu")
 		(net "/L36")
 		(uuid "c7b040d6-287f-4722-908a-a5232963d63c")
+	)
+	(segment
+		(start 78.7392 31.0492)
+		(end 78.5805 31.2079)
+		(width 0.125)
+		(layer "In2.Cu")
+		(net "/L36")
+		(uuid "e5bc2b56-9cb6-4f9a-88fd-3567546d58c3")
 	)
 	(segment
 		(start 63.4475 37.4625)
