@@ -121333,14 +121333,6 @@
 		(uuid "587db9b5-45a1-5afd-a216-27359e94b1a1")
 	)
 	(segment
-		(start 20.75 15.5)
-		(end 21.01662 15.23338)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(D1-A)")
-		(uuid "65a81c4f-afa8-4506-8096-5115fc13f667")
-	)
-	(segment
 		(start 20.75 2.75)
 		(end 20.75 15.5)
 		(width 0.125)
