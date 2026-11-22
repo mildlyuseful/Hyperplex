@@ -87324,6 +87324,42 @@
 		(net "Net-(U55-Pad3)")
 		(uuid "ec93728d-5adc-4ef5-b57c-3d868a49d8e3")
 	)
+	(via
+		(at 30.2354 50.3301)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(U55-Pad3)")
+		(uuid "5d94121d-6d48-480e-9d95-cbe93c9106ae")
+	)
+	(via
+		(at 27.2127 46.0099)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(U55-Pad3)")
+		(uuid "ed9ed68f-c485-491a-b93f-203eba71d578")
+	)
 	(segment
 		(start 30.2354 49.0326)
 		(end 30.2354 50.3301)
