@@ -103123,7 +103123,7 @@
 	(segment
 		(start 24.277173 19.079702)
 		(end 23.933423 19.423452)
-		(width 0.11)
+		(width 0.098)
 		(layer "F.Cu")
 		(net "Net-(RN3B-R2.1)")
 		(uuid "c051156b-8f06-4970-b1ea-c669bf085961")
