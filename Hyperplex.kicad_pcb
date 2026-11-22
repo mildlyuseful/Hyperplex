@@ -74327,6 +74327,14 @@
 		(uuid "050f9ebc-ea10-5736-9b12-89680567e205")
 	)
 	(segment
+		(start 18.7 53)
+		(end 20.005 53)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "05ddfd41-7b91-483c-9d8f-9abc429873a1")
+	)
+	(segment
 		(start 34.9 30.5)
 		(end 33.4 30.5)
 		(width 0.125)
@@ -74407,6 +74415,14 @@
 		(uuid "10e6c0c2-cda6-5e47-a092-1376600e9372")
 	)
 	(segment
+		(start 18.635 57.74)
+		(end 18.635 59.0325)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "11c504b5-f96d-4f2f-8551-c4aca9eb9595")
+	)
+	(segment
 		(start 13 71.25)
 		(end 13.5 71.25)
 		(width 0.125)
@@ -74469,6 +74485,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "14f3c7e9-687e-5e6a-9de7-d41aab7bcba9")
+	)
+	(segment
+		(start 20.75 55.625)
+		(end 18.635 57.74)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "152d0f0f-d8c9-486b-bb97-1b631610f225")
 	)
 	(segment
 		(start 30.75 67.5)
@@ -75037,6 +75061,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "3de4cc69-757e-4b73-8d5a-e5748d560138")
+	)
+	(segment
+		(start 20.005 53)
+		(end 20.75 53.745)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "3e4ce2bd-ce88-4afb-8b79-286918a4a0c8")
 	)
 	(segment
 		(start 61.3 30.5)
@@ -75919,6 +75951,14 @@
 		(uuid "8bc0a4dd-e218-5be4-9505-16d3ddfa55b2")
 	)
 	(segment
+		(start 20.75 53.745)
+		(end 20.75 55.625)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "8c4decef-0fa9-4825-92e3-175e415f792d")
+	)
+	(segment
 		(start 21.7 45.5)
 		(end 20.2 45.5)
 		(width 0.125)
@@ -76575,6 +76615,14 @@
 		(uuid "c63bf0fe-82a7-5b48-a140-d2808c8756a4")
 	)
 	(segment
+		(start 18.635 59.0325)
+		(end 18.4 59.2675)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "c69393b9-a381-4a00-9dc3-b9016883efb0")
+	)
+	(segment
 		(start 34.9 38)
 		(end 33.4 38)
 		(width 0.125)
@@ -76813,6 +76861,14 @@
 		(layer "F.Cu")
 		(net "VLOGIC")
 		(uuid "d911c8a6-caef-4fb5-9baf-5700eab4a333")
+	)
+	(segment
+		(start 18.4 59.2675)
+		(end 18.4 59.5025)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "VLOGIC")
+		(uuid "da2973fc-9825-4f8c-a807-6ee3bebb5f65")
 	)
 	(segment
 		(start 38 65.5)
