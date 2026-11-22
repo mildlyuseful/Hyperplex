@@ -100759,24 +100759,6 @@
 		(uuid "ae2011ed-e1bf-4e25-8a29-5c3d13370ca7")
 	)
 	(via
-		(at 25.6938 20.7291)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "/L61")
-		(uuid "b7707d67-dcc0-4db4-aa65-d3af4eab30fd")
-	)
-	(via
 		(at 14.79 34.0025)
 		(size 0.45)
 		(drill 0.3)
@@ -121421,14 +121403,6 @@
 		(layer "In1.Cu")
 		(net "Net-(D1-A)")
 		(uuid "2d01c308-3dd5-453a-8e64-f891ef8e6915")
-	)
-	(segment
-		(start 18.47 16.5023)
-		(end 19.2516 15.7207)
-		(width 0.125)
-		(layer "In1.Cu")
-		(net "Net-(D1-A)")
-		(uuid "9c7727d1-36e3-4a6d-84b9-553a6746eb0d")
 	)
 	(segment
 		(start 19.2516 15.7207)
