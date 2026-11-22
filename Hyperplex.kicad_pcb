@@ -121341,14 +121341,6 @@
 		(uuid "65a81c4f-afa8-4506-8096-5115fc13f667")
 	)
 	(segment
-		(start 21.01662 15.23338)
-		(end 21.01662 14.54113)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(D1-A)")
-		(uuid "69012fc8-8292-4fc9-bb3e-741b9c1be37e")
-	)
-	(segment
 		(start 20.75 2.75)
 		(end 20.75 15.5)
 		(width 0.125)
