@@ -91371,14 +91371,6 @@
 		(uuid "5aff236e-bb98-49c0-bd30-6ea552331858")
 	)
 	(segment
-		(start 10.9623 12)
-		(end 11.1762 12.2139)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "/X6")
-		(uuid "5b07cab7-c384-4694-a59e-a75c493215bd")
-	)
-	(segment
 		(start 39.6125 64)
 		(end 40.0675 64)
 		(width 0.125)
