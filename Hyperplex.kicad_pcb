@@ -92003,14 +92003,6 @@
 		(uuid "8ca0919e-f703-4227-987a-eed9f5da2cfc")
 	)
 	(segment
-		(start 59.43 58.74)
-		(end 59.32 58.63)
-		(width 0.11)
-		(layer "F.Cu")
-		(net "/X6")
-		(uuid "8eee71d1-f1bc-4376-b2e5-0ed765ae2a13")
-	)
-	(segment
 		(start 52.8911 63.9382)
 		(end 54.0507 63.9382)
 		(width 0.125)
