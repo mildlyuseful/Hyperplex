@@ -115052,14 +115052,6 @@
 		(uuid "1a9e2dcc-9f4e-46f1-8689-9a130b7ea076")
 	)
 	(segment
-		(start 64.804844 17.304844)
-		(end 59.773594 17.304844)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(RN14A-R1.1)")
-		(uuid "431a9d6d-1c2e-4466-b7d9-2c43247c4178")
-	)
-	(segment
 		(start 66.6775 19.1775)
 		(end 64.804844 17.304844)
 		(width 0.125)
@@ -121060,14 +121052,6 @@
 		(layer "F.Cu")
 		(net "Net-(U45-Pad12)")
 		(uuid "f14eebd3-7d6c-4585-a7b0-24d578db50bb")
-	)
-	(segment
-		(start 52.130327 17.317827)
-		(end 50.020952 17.317827)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(RN11B-R2.1)")
-		(uuid "2dce5240-bc7b-4cfc-899b-7d6034a3067f")
 	)
 	(segment
 		(start 49.75 17.58878)
