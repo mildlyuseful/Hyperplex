@@ -121247,6 +121247,14 @@
 		(uuid "de2fd521-1d56-5104-b1cd-93f9acb47d87")
 	)
 	(segment
+		(start 28 17.75)
+		(end 28 18.9054)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "Net-(RN4C-R3.1)")
+		(uuid "23672ad3-d556-4280-b941-2b4dacf0418a")
+	)
+	(segment
 		(start 9.171899 42.5)
 		(end 8.5 42.5)
 		(width 0.125)
@@ -121263,6 +121271,14 @@
 		(uuid "5f7a35df-3fd5-4f18-9425-2d00be131ce1")
 	)
 	(segment
+		(start 27.8277 19.0777)
+		(end 28 18.9054)
+		(width 0.125)
+		(layer "F.Cu")
+		(net "Net-(RN4C-R3.1)")
+		(uuid "6649d047-e709-45b6-8f05-120b8edf9456")
+	)
+	(segment
 		(start 8.5 45)
 		(end 8.477133 44.977133)
 		(width 0.125)
@@ -121277,6 +121293,24 @@
 		(layer "F.Cu")
 		(net "Net-(RN4C-R3.1)")
 		(uuid "dc270793-1e30-4625-9bbf-9ae1d0160e14")
+	)
+	(via
+		(at 27.8277 19.0777)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(RN4C-R3.1)")
+		(uuid "5434b65e-c7ef-4c46-92d6-99bd3c4adaeb")
 	)
 	(via
 		(at 7.836698 44.977133)
