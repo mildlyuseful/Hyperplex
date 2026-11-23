@@ -92277,14 +92277,6 @@
 		(uuid "585450f3-487d-44e2-ba08-f65f3394bf81")
 	)
 	(via
-		(at 59.43 58.74)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "/X6")
-		(uuid "6aee395c-1459-4c21-ad05-d61356d0b3fb")
-	)
-	(via
 		(at 52.7511 68.429)
 		(size 0.45)
 		(drill 0.3)
