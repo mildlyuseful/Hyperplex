@@ -92463,14 +92463,6 @@
 		(uuid "4eb2bace-2373-44db-9dac-b90df8a9a45e")
 	)
 	(segment
-		(start 78.9 33)
-		(end 78.9 38.39)
-		(width 0.11)
-		(layer "B.Cu")
-		(net "/X6")
-		(uuid "66ab6e41-f00a-4dfd-b1bf-4009db40c50b")
-	)
-	(segment
 		(start 2.91 28.91)
 		(end 2.91 40.24)
 		(width 0.11)
@@ -98564,25 +98556,6 @@
 		(net "Net-(RN4D-R4.1)")
 		(uuid "99ffd219-cb8a-4863-849b-c4873d4977d6")
 	)
-	(via
-		(at 28.59316 18.401965)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "Net-(RN4D-R4.1)")
-		(uuid "afc624ae-f073-46a4-a8c7-65abc62020a5")
-	)
 	(segment
 		(start 15.84913 43.720133)
 		(end 17.27913 42.290133)
@@ -98974,14 +98947,6 @@
 		(layer "F.Cu")
 		(net "/L26")
 		(uuid "8ca966c8-508c-4508-8b50-129280d9bb7a")
-	)
-	(segment
-		(start 65.474 44.25)
-		(end 67.03545 44.25)
-		(width 0.11)
-		(layer "F.Cu")
-		(net "/L26")
-		(uuid "95e1ff34-0737-49cb-a394-c656364b1a0a")
 	)
 	(segment
 		(start 40 71.75)
@@ -99458,14 +99423,6 @@
 		(uuid "f32000e8-4218-4bb1-8f91-08820e5ea79a")
 	)
 	(segment
-		(start 53.4 56)
-		(end 53.1146 56)
-		(width 0.11)
-		(layer "B.Cu")
-		(net "/L26")
-		(uuid "fe36c3a6-464b-4d04-84fb-c45428d58a2d")
-	)
-	(segment
 		(start 36.0371 47.0248)
 		(end 36.0825 47.0248)
 		(width 0.125)
@@ -99760,14 +99717,6 @@
 		(layer "In2.Cu")
 		(net "/L26")
 		(uuid "55d61fc6-a772-4e64-8ad1-66c357425a02")
-	)
-	(segment
-		(start 62.974809 43.6294)
-		(end 64.8534 43.6294)
-		(width 0.11)
-		(layer "In2.Cu")
-		(net "/L26")
-		(uuid "5fc08f94-6f40-40e8-be6b-1507ba655f3b")
 	)
 	(segment
 		(start 55.9553 44.377099)
@@ -109446,14 +109395,6 @@
 		(layer "B.Cu")
 		(net "Net-(RN3C-R3.1)")
 		(uuid "ac4a7804-28e2-4a8b-953f-ba355a56f196")
-	)
-	(segment
-		(start 27.982745 17.79155)
-		(end 23.452825 17.79155)
-		(width 0.11)
-		(layer "B.Cu")
-		(net "Net-(RN3C-R3.1)")
-		(uuid "b905a4e5-9120-487f-ad3f-f5ca22f4983d")
 	)
 	(segment
 		(start 16.384864 35.975485)
