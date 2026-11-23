@@ -121247,14 +121247,6 @@
 		(uuid "de2fd521-1d56-5104-b1cd-93f9acb47d87")
 	)
 	(segment
-		(start 28 17.75)
-		(end 28 18.9054)
-		(width 0.125)
-		(layer "F.Cu")
-		(net "Net-(RN4C-R3.1)")
-		(uuid "23672ad3-d556-4280-b941-2b4dacf0418a")
-	)
-	(segment
 		(start 9.171899 42.5)
 		(end 8.5 42.5)
 		(width 0.125)
