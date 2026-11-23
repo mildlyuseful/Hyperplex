@@ -92179,6 +92179,15 @@
 		(uuid "ff6a6d57-7d31-435c-989a-27e152cc388c")
 	)
 	(via
+		(at 1.18 58.3)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "/X6")
+		(uuid "11f84015-990f-47a2-bf14-a4fe13eeab1d")
+	)
+	(via
 		(at 31.3483 66.0537)
 		(size 0.45)
 		(drill 0.3)
@@ -92229,15 +92238,6 @@
 		(filling no)
 		(net "/X6")
 		(uuid "767eb3d6-37fa-4127-b7ee-c7d32e853048")
-	)
-	(via
-		(at 1.26 31)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(free yes)
-		(net "/X6")
-		(uuid "7e94655b-ac56-4c1f-a47c-2d3e311f7283")
 	)
 	(via
 		(at 47.1434 68.7699)
