@@ -92487,14 +92487,6 @@
 		(uuid "faf65e09-d62b-48e6-bb0c-6f5ecd99ca73")
 	)
 	(segment
-		(start 65.7 58.74)
-		(end 59.43 58.74)
-		(width 0.11)
-		(layer "In1.Cu")
-		(net "/X6")
-		(uuid "2149aab3-79fb-4098-885c-0d205b6f7085")
-	)
-	(segment
 		(start 29.25 64.1408)
 		(end 31.1629 66.0537)
 		(width 0.125)
