@@ -97945,6 +97945,14 @@
 		(uuid "fe670e18-0250-474c-a8e6-5c43c3e49f9c")
 	)
 	(segment
+		(start 28.5 17.97)
+		(end 28.5 18.308805)
+		(width 0.11)
+		(layer "F.Cu")
+		(net "Net-(RN4D-R4.1)")
+		(uuid "0672795a-51a9-414c-a0bf-29db76e1e2e1")
+	)
+	(segment
 		(start 28.5 17.805987)
 		(end 28.5 17.75)
 		(width 0.125)
@@ -97967,6 +97975,14 @@
 		(layer "F.Cu")
 		(net "Net-(RN4D-R4.1)")
 		(uuid "35373546-3015-4652-b6cc-b52b1c14bde0")
+	)
+	(segment
+		(start 28.5 18.308805)
+		(end 28.59316 18.401965)
+		(width 0.11)
+		(layer "F.Cu")
+		(net "Net-(RN4D-R4.1)")
+		(uuid "3aacfb0b-80b2-432e-9f32-323e2417eb53")
 	)
 	(segment
 		(start 17.934867 55.900571)
