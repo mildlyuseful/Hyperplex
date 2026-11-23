@@ -91875,14 +91875,6 @@
 		(uuid "4ddc8520-ca81-4c7c-9fde-3e046aad012d")
 	)
 	(segment
-		(start 59.32 58.63)
-		(end 54.1221 58.63)
-		(width 0.11)
-		(layer "F.Cu")
-		(net "/X6")
-		(uuid "5034ffee-9e64-40e8-a9c0-f37c4ada6fc8")
-	)
-	(segment
 		(start 53.6308 70.5)
 		(end 54.1125 70.5)
 		(width 0.125)
