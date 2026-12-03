@@ -20,7 +20,9 @@ avrdude -c serialupdi -p t1616 -P COMx -b 230400 -U fuse1:w:0x45:m -U fuse2:w:0x
 
 ## Rebuilding and testing
 
-Run `python firmware/build.py` from the project root with an AVR GCC toolchain that supports the ATtiny1616. Set `AVR_GCC` to the compiler path if needed. The build generates all 120 set/clear addresses from the design mapping. Each command drives three pins for 100 µs, releases all six for 10 µs, then drives all six low for at least 88 µs to discharge the detector nodes. It releases them for 2 µs before the next command. The application clears every latch before enabling LED PWM.
+Run `python firmware/build.py` from the project root with an AVR GCC toolchain that supports the ATtiny1616. Set `AVR_GCC` to the compiler path if needed. The build generates all 120 set/clear addresses from the design mapping and a seven-write bulk sequence that clears every latch. The CPU runs at 10 MHz.
+
+Each command drives three pins and leaves three floating. On the first assembled board the floating nodes settle at about 1.4 V during a set and 2.2 V during a clear. If they start at 0 V, they charge through other detectors when the command begins, and those pulses write other latches. Each command therefore starts with all six pins low. It releases them and raises all six nodes together with interleaved 100 ns pull-up pulses under ADC control. It stops just below the settled level measured for that command, drives the three pins for 100 µs, then releases all six before pulling them low. Each wake measures all 120 settled levels and clears the display with bulk writes that drive all six pins while the LEDs are off. These steps take about 50 ms. The intermediate bulk writes light a few pixels for about a millisecond, so the firmware runs them only with the LEDs off.
 
 Edit `firmware/playlist.h` to add timed bitmaps or scrolling text. A short press advances the playlist while the display is awake. The supplied playlist shows the 24-hour clock. The host test covers all 1,440 displayed times and both edit masks. It runs with a C11 compiler.
 

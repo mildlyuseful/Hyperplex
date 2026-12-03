@@ -10,11 +10,18 @@
 enum { LED = PIN0_bm, POWER_N = PIN1_bm, BUTTON = PIN2_bm };
 enum { ADDRESS_PINS = 0x7e };  /* PA1..PA6; PA0 remains UPDI. */
 enum { ACTIVE_MS = 10000, LONG_MS = 2000, DEBOUNCE_MS = 25, DUTY = 76 };
+/* ADC counts (VDD / 1024). Pre-charge aims this far below the measured floating level and
+   stops within STOP_COUNTS of the aim; levels outside the sane range use the group mean. */
+enum { MARGIN_COUNTS = 20, STOP_COUNTS = 4, LEVEL_MIN = 200, LEVEL_MAX = 950 };
 #define DAY_SECONDS 86400UL
+#define PULL_ON  (PORT_PULLUPEN_bm | PORT_ISC_INPUT_DISABLE_gc)
+#define PULL_OFF PORT_ISC_INPUT_DISABLE_gc
 
 static volatile uint16_t ticks;
 static volatile uint32_t seconds_at_zero;
 static Frame latched;
+/* Where the three floating crossplex nodes settle during each pixel's set [0] and clear [1]. */
+static uint16_t level[60][2];
 static const char fault_message[] PROGMEM = "ERR";
 
 ISR(TCB0_INT_vect) {
@@ -80,22 +87,127 @@ static bool start_crystal(void) {
     return true;
 }
 
+/* Crossplex writes.
+ *
+ * A command drives three pins and leaves three floating. Each floating node settles between
+ * the driven levels (about 1.4 V for a set, 2.2 V for a clear on the first board). If it starts
+ * from 0 V it charges through other detectors and their pulses write other latches, so every
+ * command first raises all six nodes together, with short pull-up pulses under ADC control, to
+ * just below that level. Bulk writes drive all six pins and are used to clear the display.
+ * Pins change together only through single VPORTA stores, and the lines are released before
+ * they are pulled low so no floating node is ever left far above a driven one. */
+static void lines_low(void) {
+    VPORTA.OUT = 0;
+    VPORTA.DIR = ADDRESS_PINS;
+    _delay_us(20);
+}
+
+static void release_then_low(void) {
+    VPORTA.DIR = 0;
+    _delay_us(10);
+    lines_low();
+}
+
+static uint16_t adc_read(uint8_t pin) {
+    ADC0.MUXPOS = pin;
+    ADC0.COMMAND = ADC_STCONV_bm;
+    while (!(ADC0.INTFLAGS & ADC_RESRDY_bm)) {}
+    return ADC0.RES;
+}
+
+static void bulk(uint8_t high) {
+    lines_low();
+    VPORTA.OUT = high;
+    _delay_us(100);
+    VPORTA.OUT = 0;
+    _delay_us(30);
+}
+
+/* Old-style write from all-low: it disturbs other latches, so only with the LEDs off. */
+static uint16_t settle_level(uint8_t high, uint8_t low) {
+    lines_low();
+    VPORTA.DIR = 0;
+    _delay_us(2);
+    VPORTA.OUT = high;
+    VPORTA.DIR = high | low;
+    _delay_us(200);
+    uint16_t sum = 0;
+    uint8_t count = 0;
+    for (uint8_t pin = 1; pin <= 6; ++pin) {
+        if ((high | low) & (1 << pin)) continue;
+        adc_read(pin);
+        sum += adc_read(pin);
+        ++count;
+    }
+    release_then_low();
+    return sum / count;
+}
+
+static void calibrate(void) {
+    uint32_t total[2] = {0, 0};
+    uint8_t good[2] = {0, 0};
+    for (uint8_t pixel = 0; pixel < 60; ++pixel) {
+        uint8_t single = pgm_read_byte(&addresses[pixel][0]);
+        uint8_t pair = pgm_read_byte(&addresses[pixel][1]);
+        level[pixel][0] = settle_level(single, pair);
+        level[pixel][1] = settle_level(pair, single);
+        for (uint8_t kind = 0; kind < 2; ++kind) {
+            uint16_t v = level[pixel][kind];
+            if (v >= LEVEL_MIN && v <= LEVEL_MAX) { total[kind] += v; ++good[kind]; }
+        }
+    }
+    for (uint8_t kind = 0; kind < 2; ++kind) {
+        uint16_t mean = good[kind] ? total[kind] / good[kind] : 0;
+        for (uint8_t pixel = 0; pixel < 60; ++pixel) {
+            uint16_t v = level[pixel][kind];
+            if (v < LEVEL_MIN || v > LEVEL_MAX) level[pixel][kind] = mean;
+        }
+    }
+}
+
+static void clear_all(void) {
+    for (uint8_t i = 0; i < sizeof bulk_clear; ++i) bulk(pgm_read_byte(&bulk_clear[i]));
+}
+
+static inline void pullup_pulse(uint8_t pin) {
+    volatile uint8_t *ctrl = &PORTA.PIN0CTRL + pin;
+    /* Two consecutive single-cycle stores: the pull-up is on for one 100 ns cycle. */
+    __asm__ __volatile__("st %a0, %1\n\tst %a0, %2"
+                         :: "z"(ctrl), "r"((uint8_t)PULL_ON), "r"((uint8_t)PULL_OFF) : "memory");
+}
+
+/* From all-low, raise the six floating nodes together to target. Pulses are interleaved so no
+   node gets more than one pulse ahead of another. */
+static void precharge(uint16_t target) {
+    lines_low();
+    VPORTA.DIR = 0;
+    for (uint8_t round = 0; round < 250; ++round) {
+        uint8_t pulses[7] = {0};
+        bool any = false;
+        for (uint8_t pin = 1; pin <= 6; ++pin) {
+            uint16_t v = adc_read(pin);
+            if (v + STOP_COUNTS < target) {
+                uint16_t gap = target - v;
+                pulses[pin] = gap > 300 ? 4 : gap > 120 ? 2 : 1;
+                any = true;
+            }
+        }
+        if (!any) return;
+        for (uint8_t k = 0; k < 4; ++k)
+            for (uint8_t pin = 1; pin <= 6; ++pin)
+                if (pulses[pin] > k) pullup_pulse(pin);
+    }
+}
+
 static void command_pixel(uint8_t pixel, bool on) {
     uint8_t single = pgm_read_byte(&addresses[pixel][0]);
     uint8_t pair = pgm_read_byte(&addresses[pixel][1]);
-    /* Release the common low idle level before selecting the next three pins. */
-    VPORTA.DIR = 0;
-    _delay_us(2);
-    VPORTA.OUT = on ? single : pair;
-    VPORTA.DIR = single | pair;
+    uint16_t floating = level[pixel][on ? 0 : 1];
+    precharge(floating > MARGIN_COUNTS ? floating - MARGIN_COUNTS : 0);
+    VPORTA.OUT = on ? single : pair;  /* no effect yet: all six are inputs */
+    VPORTA.DIR = single | pair;       /* one store */
     _delay_us(100);
-    VPORTA.DIR = 0;
-    _delay_us(10);
-    /* A long high-Z gap lets the unused detector nodes charge and can write
-       other latches at the next edge. Discharge all six together. */
-    VPORTA.OUT = 0;
-    VPORTA.DIR = ADDRESS_PINS;
-    _delay_us(88);
+    release_then_low();
 }
 
 static void write_frame(const Frame *next, bool force) {
@@ -121,15 +233,18 @@ static void power_on(void) {
     VPORTA.DIR = ADDRESS_PINS;
     PORTB.OUTCLR = LED | POWER_N;
     _delay_ms(100);  /* 100 kOhm and 100 nF on the high-side FET gate. */
-    Frame clear = {0};
-    write_frame(&clear, true);
+    ADC0.CTRLC = ADC_SAMPCAP_bm | ADC_REFSEL_VDDREF_gc | ADC_PRESC_DIV8_gc;
+    ADC0.CTRLA = ADC_ENABLE_bm;
+    calibrate();     /* LEDs are still off */
+    clear_all();
+    latched = (Frame){0};
 }
 
 static void lights_on(void) {
     TCA0.SINGLE.PER = 255;
     TCA0.SINGLE.CMP0 = 0;
     TCA0.SINGLE.CTRLB = TCA_SINGLE_CMP0EN_bm | TCA_SINGLE_WGMODE_SINGLESLOPE_gc;
-    TCA0.SINGLE.CTRLA = TCA_SINGLE_CLKSEL_DIV8_gc | TCA_SINGLE_ENABLE_bm;
+    TCA0.SINGLE.CTRLA = TCA_SINGLE_CLKSEL_DIV16_gc | TCA_SINGLE_ENABLE_bm;
     fade(true);
 }
 
@@ -140,6 +255,7 @@ static void power_off(void) {
     PORTB.OUTCLR = LED;
     VPORTA.DIR = 0;
     VPORTA.OUT = 0;
+    ADC0.CTRLA = 0;
     PORTB.OUTSET = POWER_N;
 }
 
@@ -261,7 +377,8 @@ static void show_session(bool woke_by_button) {
 }
 
 int main(void) {
-    _PROTECTED_WRITE(CLKCTRL.MCLKCTRLB, CLKCTRL_PDIV_6X_gc | CLKCTRL_PEN_bm);
+    /* 10 MHz: the 100 ns pull-up pulses set the pre-charge resolution. */
+    _PROTECTED_WRITE(CLKCTRL.MCLKCTRLB, CLKCTRL_PDIV_2X_gc | CLKCTRL_PEN_bm);
     init_io();
     sei();
     _delay_ms(DEBOUNCE_MS);
