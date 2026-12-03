@@ -193,9 +193,13 @@ static void precharge(uint16_t target) {
             }
         }
         if (!any) return;
-        for (uint8_t k = 0; k < 4; ++k)
-            for (uint8_t pin = 1; pin <= 6; ++pin)
-                if (pulses[pin] > k) pullup_pulse(pin);
+        /* An interrupt between a pulse's two stores would hold that pull-up on for the whole
+           handler, lifting one node volts above the rest. The burst lasts about 12 us. */
+        ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+            for (uint8_t k = 0; k < 4; ++k)
+                for (uint8_t pin = 1; pin <= 6; ++pin)
+                    if (pulses[pin] > k) pullup_pulse(pin);
+        }
     }
 }
 
